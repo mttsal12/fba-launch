@@ -617,6 +617,72 @@ body[data-look="vivid"] .seasons b{color:#FAFAF7}
 .tile:hover .go,.tile:focus-visible .go{opacity:1;transform:none}
 @media (max-width:760px){.board{grid-template-columns:1fr}}
 
+
+:root{--c-sales:#2F6BFF;--c-profit:#3D9A00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-sales:#5B8CFF;--c-profit:#5FA51C}}
+:root[data-theme="dark"]{--c-sales:#5B8CFF;--c-profit:#5FA51C}
+body[data-look="warehouse"],body[data-look="chart"]{--c-sales:#5B8CFF;--c-profit:#5FA51C}
+.chart-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.chart-card{padding:20px 20px 12px;border-radius:20px;display:flex;flex-direction:column;gap:10px}
+.chart-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.chart-totals{display:flex;gap:26px;flex-wrap:wrap}
+.chart-totals div{display:flex;flex-direction:column}
+.chart-totals span{font-size:13px;color:var(--ink-2);font-weight:600}
+.chart-totals b{font-family:var(--display);font-size:30px;font-weight:800;line-height:1.1}
+.chart-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--ink-2)}
+.chart-legend span{display:inline-flex;align-items:center;gap:7px}
+.chart-legend i{width:18px;height:3px;border-radius:2px;display:inline-block}
+.chart-legend i.dash{background:repeating-linear-gradient(90deg,var(--ink-2) 0 5px,transparent 5px 9px)}
+.chart-wrap{position:relative;width:100%}
+#chart{display:block;width:100%;height:320px;overflow:visible;touch-action:pan-y}
+#chart text{font-family:var(--body);font-size:12px;fill:var(--ink-2);font-variant-numeric:tabular-nums}
+#chart .lab{font-size:12.5px;font-weight:700;fill:var(--ink)}
+.ctip{position:absolute;top:0;pointer-events:none;background:#0E1430;color:#fff;border-radius:10px;padding:10px 12px;font-size:13px;min-width:150px;box-shadow:0 12px 30px -12px rgba(0,0,0,.5);z-index:3}
+.ctip b{display:block;font-size:12px;opacity:.75;margin-bottom:4px;font-weight:600}
+.ctip .r{display:flex;justify-content:space-between;gap:14px;font-variant-numeric:tabular-nums}
+.ctip .r i{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px}
+.ctip .big{font-size:16px;font-weight:800}
+.logact{display:flex;gap:6px;justify-content:flex-end}
+.logact button{background:none;border:1.5px solid var(--line);border-radius:8px;padding:4px 10px;font:inherit;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer}
+.logact button:hover{border-color:var(--ink)}
+.logact button.confirm{border-color:var(--bad);color:var(--bad)}
+.logact button:disabled{opacity:.5;cursor:not-allowed}
+/* welcome questions */
+.wiz{width:min(520px,100%);gap:16px}
+.wiz-dots{display:flex;gap:6px}
+.wiz-dots i{height:8px;width:8px;border-radius:999px;background:var(--line)}
+.wiz-dots i.on{width:26px;background:var(--blue)}
+.wiz-dots i.done{background:color-mix(in srgb,var(--blue) 45%,var(--line))}
+.wiz h2{font-size:28px}
+.wiz .q-sub{color:var(--ink-2);font-size:15px;margin-top:-6px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.choice{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);cursor:pointer;font-weight:600;font-size:14.5px;background:var(--surface);color:var(--ink);text-align:left}
+.choice input{appearance:none;width:18px;height:18px;border:2px solid var(--ink-2);border-radius:50%;margin:0;flex:none;display:grid;place-content:center}
+.choice input[type=checkbox]{border-radius:5px}
+.choice input:checked{border-color:var(--blue);background:var(--blue)}
+.choice input:checked::after{content:"";width:6px;height:6px;border-radius:50%;background:#fff}
+.choice input[type=checkbox]:checked::after{width:9px;height:5px;border-radius:0;background:none;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.choice:has(input:checked){border-color:var(--blue);background:color-mix(in srgb,var(--blue) 8%,var(--surface))}
+.choice.other{grid-column:1/-1}
+.other-text{grid-column:1/-1}
+.other-text input{width:100%}
+.wiz-err{color:var(--bad);font-size:13.5px;font-weight:600}
+.wiz-nav{display:flex;gap:10px;align-items:center}
+.wiz-nav .btn{padding:11px 16px}
+.prof-chips{display:flex;flex-wrap:wrap;gap:6px}
+.prof-chips span{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--line-2);color:var(--ink-2)}
+@media (prefers-reduced-motion:no-preference){
+  #chart .ln{stroke-dasharray:1;stroke-dashoffset:0}
+  #chart.draw .ln{animation:drawLine 1100ms var(--ease-out) both}
+  @keyframes drawLine{from{stroke-dashoffset:1}}
+  #chart.draw .ar{animation:fadeIn 900ms var(--ease-out) both 300ms}
+  .wiz-step{animation:riseIn 320ms var(--ease-out)}
+  .wiz-dots i{transition:width 300ms var(--ease-io),background-color 300ms}
+  .choice{transition:border-color 150ms,background-color 150ms,transform 150ms}
+  .choice:active{transform:scale(.98)}
+}
+@media (max-width:560px){.choices{grid-template-columns:1fr}#chart{height:260px}.chart-totals b{font-size:24px}}
+
 /* ===== Motion system (from 5 reference videos): one easing family, short travel, reveal once ===== */
 :root{--ease-out:cubic-bezier(.16,1,.3,1);--ease-in:cubic-bezier(.55,.05,.67,.19);--ease-io:cubic-bezier(.65,0,.35,1);--spring:cubic-bezier(.34,1.56,.64,1);--t-micro:150ms;--t-ui:260ms;--t-reveal:640ms}
 .marquee{overflow:hidden;border-block:1px solid var(--line);padding-block:12px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
@@ -830,8 +896,23 @@ body[data-look="warehouse"]{--nav-active:var(--sticker)} body[data-look="chart"]
 
   <!-- SCORE -->
   <section class="page" id="view-score" hidden>
-    <div class="page-head"><h2>Scorecard</h2><p id="scoreIntro">Enter your real numbers from Seller Central once a week. The tick mark on each bar is the target for your next checkpoint.</p></div>
-    <div class="panel" id="scoreList"></div>
+    <div class="page-head"><h2>Your progress</h2><p id="scoreIntro">Everyone starts at $0. Log each week's numbers and watch your line climb toward the goal pace.</p></div>
+    <div class="chart-tools">
+      <div class="seg" role="group" aria-label="Chart measure" id="chartMode"><button type="button" data-cm="money" aria-pressed="true">Money</button><button type="button" data-cm="units" aria-pressed="false">Units</button></div>
+      <button type="button" class="btn" id="logBtn2" data-edit>Log this week</button>
+    </div>
+    <div class="panel chart-card">
+      <div class="chart-top"><div class="chart-totals" id="chartTotals"></div><div class="chart-legend" id="chartLegend"></div></div>
+      <div class="chart-wrap" id="chartWrap"><svg id="chart" role="img" aria-label="Progress chart"></svg><div class="ctip" id="ctip" hidden></div></div>
+    </div>
+    <div class="row-gap">
+      <h3>Weekly log</h3>
+      <div class="panel tbl"><table><thead><tr><th>Week</th><th class="amt">Sales</th><th class="amt">Profit</th><th class="amt">Units</th><th class="amt">Running sales</th><th>Logged</th><th><span class="sr">Actions</span></th></tr></thead><tbody id="logRows"></tbody></table></div>
+    </div>
+    <div class="row-gap">
+      <h3>Other numbers</h3>
+      <div class="panel" id="scoreList"></div>
+    </div>
   </section>
 
   <!-- PLAYBOOK -->
@@ -908,13 +989,11 @@ body[data-look="warehouse"]{--nav-active:var(--sticker)} body[data-look="chart"]
     </div>
   </div>
   <div class="modal" id="nameModal" hidden>
-    <form class="modal-card" id="nameForm" aria-labelledby="nameTitle">
-      <h2 id="nameTitle" style="font-size:30px">Who's working on this?</h2>
-      <p>Your name shows next to the tasks you check off, so everyone knows who did what.</p>
-      <label for="nameInput">Your name</label>
-      <input id="nameInput" maxlength="40" autocomplete="name" required>
-      <p class="privacy">The people who own this site can see your name and when you visit.</p>
-      <div style="display:flex;gap:10px;justify-content:flex-end"><button type="button" class="btn ghost" id="nameCancel" hidden>Cancel</button><button class="btn" id="nameSave">Continue</button></div>
+    <form class="modal-card wiz" id="nameForm" aria-labelledby="wizTitle" novalidate>
+      <div class="wiz-dots" id="wizDots" aria-hidden="true"></div>
+      <div id="wizBody"></div>
+      <p class="privacy" id="wizPrivacy">The people who own this site can see your name, your answers, and when you visit.</p>
+      <div class="wiz-nav"><button type="button" class="btn ghost" id="wizBack">Back</button><span style="flex:1"></span><button type="button" class="btn ghost" id="wizSkip">Skip</button><button class="btn" id="wizNext">Next</button></div>
     </form>
   </div>
 
@@ -1000,7 +1079,7 @@ var BUDGET=[
  {k:"buf",name:"Buffer for mistakes and returns",when:"Reserve",lean:50,rec:150,note:"About 10% of inventory",color:"#C2342F"},
  {k:"tax",name:"Texas sales tax permit",when:"One-time",lean:0,rec:0,note:"Free, and lets you buy inventory tax-free",color:"#2F855A"}
 ];
-var METRICS=[{k:"units",how:"Fills in when you log a week on Home. Or add up units ordered since Day 1 in Business Reports.",name:"Units sold, total",t:[5,20,50],fmt:"n"},{k:"sales",how:"Fills in when you log a week on Home. Or use the Sales card in Seller Central for the last 30 days.",name:"Sales, last 4 weeks",t:[150,500,1000],fmt:"$"},{k:"roi",how:"Your tracking sheet: total profit divided by total cost, times 100.",name:"Average ROI",t:[25,25,30],fmt:"%"},{k:"inv",how:"Your tracking sheet: what you paid for every unit not yet sold.",name:"Inventory at cost",t:[300,800,1500],fmt:"$"},{k:"listings",how:"Seller Central: Inventory, then Manage All Inventory, filtered to Active.",name:"Products listed",t:[8,25,30],fmt:"n"}];
+var METRICS=[{k:"roi",how:"Your tracking sheet: total profit divided by total cost, times 100.",name:"Average ROI",t:[25,25,30],fmt:"%"},{k:"inv",how:"Your tracking sheet: what you paid for every unit not yet sold.",name:"Inventory at cost",t:[300,800,1500],fmt:"$"},{k:"listings",how:"Seller Central: Inventory, then Manage All Inventory, filtered to Active.",name:"Products listed",t:[8,25,30],fmt:"n"}];
 var LADDER=[
  {lvl:"$0 to $1k",sub:"Learn",items:["Source everything yourself with small test buys","Use month 1 for account history and getting ungated, not profit","Goal: prove your buying rules make money"]},
  {lvl:"$1k to $10k",sub:"Unlock",items:["Get ungated early. Flips4Miles credits it for his jump from about $3k to $30k a month","Reverse sourcing: when an item works, study the other sellers' storefronts","Fixed sourcing hours, stacked cash back, a lead tool"]},
@@ -1024,7 +1103,7 @@ var VIDEOS=[
 function todayISO(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 var DEFAULTS={start:todayISO(),checks:{},kpi:{},tier:"lean",spent:{},log:[],feed:[]};
 function clone(o){return JSON.parse(JSON.stringify(o))}
-function merge(d){var s=clone(DEFAULTS);if(d&&typeof d==="object"){if(typeof d.start==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d.start))s.start=d.start;if(d.checks&&typeof d.checks==="object")s.checks=Object.assign({},d.checks);if(d.kpi&&typeof d.kpi==="object")s.kpi=Object.assign({},d.kpi);if(d.tier==="rec"||d.tier==="lean")s.tier=d.tier;if(d.spent&&typeof d.spent==="object")s.spent=Object.assign({},d.spent);if(Array.isArray(d.log))s.log=d.log.filter(function(x){return x&&typeof x==="object"&&isFinite(x.w)}).slice(0,60).map(function(x){return {w:Number(x.w),sales:Number(x.sales)||0,profit:Number(x.profit)||0,units:Number(x.units)||0,at:Number(x.at)||0}});if(Array.isArray(d.feed))s.feed=d.feed.filter(function(x){return x&&typeof x==="object"}).slice(0,12).map(function(x){return {who:String(x.who||"Someone").slice(0,40),what:String(x.what||"").slice(0,140),at:Number(x.at)||0}})}return s}
+function merge(d){var s=clone(DEFAULTS);if(d&&typeof d==="object"){if(typeof d.start==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d.start))s.start=d.start;if(d.checks&&typeof d.checks==="object")s.checks=Object.assign({},d.checks);if(d.kpi&&typeof d.kpi==="object")s.kpi=Object.assign({},d.kpi);if(d.tier==="rec"||d.tier==="lean")s.tier=d.tier;if(d.tierSet===true)s.tierSet=true;if(d.spent&&typeof d.spent==="object")s.spent=Object.assign({},d.spent);if(Array.isArray(d.log))s.log=d.log.filter(function(x){return x&&typeof x==="object"&&isFinite(x.w)}).slice(0,60).map(function(x){return {w:Number(x.w),sales:Number(x.sales)||0,profit:Number(x.profit)||0,units:Number(x.units)||0,at:Number(x.at)||0}});if(Array.isArray(d.feed))s.feed=d.feed.filter(function(x){return x&&typeof x==="object"}).slice(0,12).map(function(x){return {who:String(x.who||"Someone").slice(0,40),what:String(x.what||"").slice(0,140),at:Number(x.at)||0}})}return s}
 var state=clone(DEFAULTS);
 
 // access: "pending" until the store answers; "edit", "view" or "local"
@@ -1055,18 +1134,56 @@ var started=false,freshFeed=false;
 function beginSession(){
   if(started)return;started=true;
   var now=Date.now(),prev=vData||{};
-  vData={name:me.name,first:prev.first||now,last:now,count:(prev.count||0)+1,page:curPage,action:"Opened the site",sessions:[{start:now,end:now,pages:[curPage],actions:[]}].concat(Array.isArray(prev.sessions)?prev.sessions:[]).slice(0,20)};
+  vData={name:me.name,profile:me.profile||prev.profile||null,first:prev.first||now,last:now,count:(prev.count||0)+1,page:curPage,action:"Opened the site",sessions:[{start:now,end:now,pages:[curPage],actions:[]}].concat(Array.isArray(prev.sessions)?prev.sessions:[]).slice(0,20)};
   saveVisit();
 }
-function askName(cancellable){$("nameInput").value=me.name||"";$("nameCancel").hidden=!cancellable;$("nameModal").hidden=false;setTimeout(function(){$("nameInput").focus()},30)}
-$("nameForm").addEventListener("submit",function(e){
-  e.preventDefault();var n=$("nameInput").value.replace(/\s+/g," ").trim().slice(0,40);if(!n)return;
-  var first=!me.name;me.name=n;try{localStorage.setItem("fba-name",n)}catch(er){}
-  $("nameModal").hidden=true;setAccess();sayHere();
-  if(vRef&&!started)beginSession();else touch({name:n,action:first?"Added their name":"Changed their name to "+n});
-});
-$("nameCancel").addEventListener("click",function(){$("nameModal").hidden=true});
-$("meBtn").addEventListener("click",function(){askName(!!me.name)});
+var QUESTIONS=[
+ {k:"name",title:"What should we call you?",sub:"A first name or nickname is fine. It shows in your greeting and next to the tasks you finish.",type:"text"},
+ {k:"budget",title:"How much do you plan to spend on your first inventory?",sub:"This sets your budget plan and the Money left tile.",type:"one",opts:[["u250","Under $250"],["250_1k","$250 to $1,000"],["1k_2500","$1,000 to $2,500"],["2500p","More than $2,500"]]},
+ {k:"niches",title:"Which product categories interest you?",sub:"Pick as many as you like. They show on your dashboard.",type:"many",opts:[["home","Home and kitchen"],["toys","Toys and games"],["beauty","Beauty and personal care"],["health","Health and household"],["grocery","Grocery"],["pets","Pet supplies"],["office","Office and school"],["sports","Sports and outdoors"]]},
+ {k:"hours",title:"How many hours a week can you put in?",sub:"This sets your weekly pace.",type:"one",opts:[["u5","Under 5"],["5_10","5 to 10"],["10_15","10 to 15"],["15p","More than 15"]]},
+ {k:"exp",title:"Have you sold online before?",sub:"This decides where the guide starts you.",type:"one",opts:[["never","Never"],["resale","On eBay, Mercari or Facebook"],["amazon","On Amazon"]]},
+ {k:"goal",title:"What's your 90-day goal?",sub:"This sets the goal line on your progress graph.",type:"one",opts:[["first","Make my first few sales"],["500","$500 a month in sales"],["1000","$1,000 a month in sales"],["2500","$2,500 a month in sales"]]}
+];
+function cleanProfile(p){if(!p||typeof p!=="object")return null;var o={};QUESTIONS.forEach(function(q){if(q.k==="name")return;var v=p[q.k];if(q.type==="many"){if(Array.isArray(v))o[q.k]=v.filter(function(x){return typeof x==="string"}).slice(0,10).map(function(x){return x.slice(0,60)})}else if(typeof v==="string")o[q.k]=v.slice(0,60);var ot=p[q.k+"Other"];if(typeof ot==="string")o[q.k+"Other"]=ot.slice(0,60)});return o}
+try{me.profile=cleanProfile(JSON.parse(localStorage.getItem("fba-profile")||"null"))}catch(e){me.profile=null}
+function optLabel(q,v,p){if(v==="other")return (p&&p[q.k+"Other"])||"Other";var f=q.opts.find(function(o){return o[0]===v});return f?f[1]:""}
+function profileSummary(p){if(!p)return [];var out=[];QUESTIONS.forEach(function(q){if(q.k==="name"||p[q.k]==null)return;if(q.type==="many"){(p[q.k]||[]).forEach(function(v){out.push(optLabel(q,v,p))})}else out.push(optLabel(q,p[q.k],p))});return out.filter(Boolean)}
+function goalMonthly(){var p=me.profile;if(!p||!p.goal)return 1000;if(p.goal==="first")return 300;if(p.goal==="other"){var n=parseFloat(String(p.goalOther||"").replace(/[^0-9.]/g,""));return n>=50?Math.min(n,100000):1000}return Number(p.goal)||1000}
+function salesTargets(){var g=goalMonthly();return [Math.round(g*.15),Math.round(g*.5),g]}
+var wiz={step:0,ans:{},cancellable:false};
+function askName(cancellable,startStep){wiz.cancellable=!!cancellable;wiz.ans=Object.assign({name:me.name||""},me.profile||{});wiz.step=startStep||0;$("nameModal").hidden=false;renderWiz()}
+function renderWiz(){var q=QUESTIONS[wiz.step],b=$("wizBody");b.textContent="";
+  var dots=$("wizDots");dots.textContent="";QUESTIONS.forEach(function(_,i){dots.appendChild(el("i",{class:i===wiz.step?"on":i<wiz.step?"done":""}))});
+  var step=el("div",{class:"wiz-step"},[el("p",{class:"small muted",text:"Question "+(wiz.step+1)+" of "+QUESTIONS.length,style:"font-weight:700"}),el("h2",{id:"wizTitle",text:q.title}),el("p",{class:"q-sub",text:q.sub})]);
+  if(q.type==="text"){var inp=el("input",{id:"nameInput",maxlength:"40",autocomplete:"given-name",placeholder:"Your name","aria-label":"Your name",style:"width:100%;font-size:17px;padding:11px 12px"});inp.value=wiz.ans.name||"";step.appendChild(inp);setTimeout(function(){inp.focus()},30)}
+  else{var box=el("div",{class:"choices",role:q.type==="one"?"radiogroup":"group","aria-labelledby":"wizTitle"}),cur=wiz.ans[q.k],sel=q.type==="many"?(Array.isArray(cur)?cur:[]):cur;
+    q.opts.concat([["other","Other"]]).forEach(function(o){var ip=el("input",{type:q.type==="one"?"radio":"checkbox",name:"q-"+q.k,value:o[0]});ip.checked=q.type==="many"?sel.indexOf(o[0])>=0:sel===o[0];
+      ip.addEventListener("change",function(){if(q.type==="one")wiz.ans[q.k]=o[0];else{var a=(Array.isArray(wiz.ans[q.k])?wiz.ans[q.k]:[]).filter(function(x){return x!==o[0]});if(ip.checked)a.push(o[0]);wiz.ans[q.k]=a}ot.hidden=!(q.type==="one"?wiz.ans[q.k]==="other":(wiz.ans[q.k]||[]).indexOf("other")>=0);if(!ot.hidden)ot.querySelector("input").focus()});
+      box.appendChild(el("label",{class:"choice"+(o[0]==="other"?" other":"")},[ip,el("span",{text:o[1]})]))});
+    var oi=el("input",{placeholder:"Type your answer",maxlength:"60","aria-label":"Other answer"});oi.value=wiz.ans[q.k+"Other"]||"";oi.addEventListener("input",function(){wiz.ans[q.k+"Other"]=oi.value});
+    var ot=el("div",{class:"other-text"},[oi]);ot.hidden=!(q.type==="one"?cur==="other":(Array.isArray(cur)&&cur.indexOf("other")>=0));box.appendChild(ot);step.appendChild(box)}
+  step.appendChild(el("p",{class:"wiz-err",id:"wizErr",hidden:""}));
+  b.appendChild(step);
+  $("wizBack").hidden=wiz.step===0&&!wiz.cancellable;$("wizBack").textContent=wiz.step===0?"Cancel":"Back";
+  $("wizSkip").hidden=q.k==="name";$("wizNext").textContent=wiz.step===QUESTIONS.length-1?"Finish":"Next";
+}
+function wizErr(t){var e=$("wizErr");e.textContent=t;e.hidden=false}
+$("nameForm").addEventListener("submit",function(e){e.preventDefault();var q=QUESTIONS[wiz.step];
+  if(q.k==="name"){var n=($("nameInput").value||"").replace(/\s+/g," ").trim().slice(0,40);if(!n){wizErr("Add a name to continue.");return}wiz.ans.name=n}
+  else{var v=wiz.ans[q.k],isOther=q.type==="one"?v==="other":(Array.isArray(v)&&v.indexOf("other")>=0);if(isOther&&!String(wiz.ans[q.k+"Other"]||"").trim()){wizErr("Type your answer for Other, or pick another option.");return}}
+  if(wiz.step<QUESTIONS.length-1){wiz.step++;renderWiz()}else finishWiz()});
+$("wizSkip").addEventListener("click",function(){if(wiz.step<QUESTIONS.length-1){wiz.step++;renderWiz()}else finishWiz()});
+$("wizBack").addEventListener("click",function(){if(wiz.step===0){$("nameModal").hidden=true;return}wiz.step--;renderWiz()});
+function finishWiz(){var n=(wiz.ans.name||me.name||"").slice(0,40),first=!me.name,hadProfile=!!me.profile;
+  me.name=n;me.profile=cleanProfile(wiz.ans)||{};try{localStorage.setItem("fba-name",n);localStorage.setItem("fba-profile",JSON.stringify(me.profile))}catch(er){}
+  $("nameModal").hidden=true;
+  if(mode==="local"&&me.profile.budget&&!state.tierSet){state.tier=(me.profile.budget==="1k_2500"||me.profile.budget==="2500p")?"rec":"lean";persist()}
+  if(vData)vData.profile=me.profile;
+  setAccess();sayHere();renderAll();
+  if(vRef&&!started)beginSession();else touch({name:n,action:first?"Added their name":hadProfile?"Updated their answers":"Answered the welcome questions"});
+  toast(first||!hadProfile?"You're all set, "+firstName(n)+".":"Answers saved.")}
+$("meBtn").addEventListener("click",function(){askName(true,0)});
 
 // ---- live presence ----
 var room=null,peers=[],visitors=[];
@@ -1096,8 +1213,9 @@ function renderTeam(){
       el("td",{class:"amt",text:String(v.count||0)}),
       el("td",{text:PAGE_NAMES[v.page]||"Home"}),
       el("td",{class:"muted",text:typeof v.action==="string"?v.action.slice(0,120):""})]);
+    var vp=profileSummary(cleanProfile(v.profile));
     var sess=Array.isArray(v.sessions)?v.sessions.slice(0,8):[];
-    var det=el("tr",{class:"vdetail",hidden:""},[el("td",{colspan:"6"},[sess.length?el("ul",null,sess.map(function(s){var pages=(Array.isArray(s.pages)?s.pages:[]).map(function(x){return PAGE_NAMES[x]||"Home"});var mins=Math.max(1,Math.round(((s.end||s.start)-s.start)/60000));return el("li",{text:when(s.start)+" for about "+mins+" min. Viewed "+pages.join(", ")+(s.actions&&s.actions.length?". Did: "+s.actions.slice(-5).join("; "):"")})})):el("span",{text:"No sessions saved."})])]);
+    var det=el("tr",{class:"vdetail",hidden:""},[el("td",{colspan:"6"},[vp.length?el("div",{class:"prof-chips",style:"margin-bottom:8px"},vp.map(function(t){return el("span",{text:t})})):el("p",{class:"small muted",text:"No welcome answers yet."}),sess.length?el("ul",null,sess.map(function(s){var pages=(Array.isArray(s.pages)?s.pages:[]).map(function(x){return PAGE_NAMES[x]||"Home"});var mins=Math.max(1,Math.round(((s.end||s.start)-s.start)/60000));return el("li",{text:when(s.start)+" for about "+mins+" min. Viewed "+pages.join(", ")+(s.actions&&s.actions.length?". Did: "+s.actions.slice(-5).join("; "):"")})})):el("span",{text:"No sessions saved."})])]);
     function tog(){det.hidden=!det.hidden;tr.setAttribute("aria-expanded",String(!det.hidden))}
     tr.addEventListener("click",tog);tr.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();tog()}});
     rows.appendChild(tr);rows.appendChild(det);
@@ -1184,7 +1302,8 @@ function renderHome(){
   $("dhDate").textContent=new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
   var fn=firstName(me.name);$("greet").textContent=greetWord()+(fn?", "+fn:"");
   $("dhSub").textContent=cw<1?"Your 90-day run starts soon. Set Day 1 when you're ready.":"Week "+Math.min(13,cw)+" of 13: "+show.m.title.toLowerCase()+". "+show.m.goal;
-  var pb=$("dhPills");if(pb){var bud=BUDGET.reduce(function(a,x){return a+x[state.tier]},0),spn=BUDGET.reduce(function(a,x){return a+(Number(state.spent[x.k])||0)},0),bought=(typeof deals!=="undefined"?deals:[]).filter(function(x){return x.status==="bought"}).length,prof=state.log.reduce(function(a,x){return a+x.profit},0);pb.textContent="";[["Spent",money(spn),"Budget",money(bud)],["Profit",money(prof),"Bought",bought+" deal"+(bought===1?"":"s")],["Logged",state.log.length+" wk"+(state.log.length===1?"":"s"),"Day",Math.max(0,Math.min(90,d))+" of 90"]].forEach(function(q){pb.appendChild(el("span",{class:"spill"},[el("span",null,[q[0]+" ",el("b",{text:q[1]})]),el("i"),el("span",null,[q[2]+" ",el("b",{text:q[3]})])]))})}
+  var pb=$("dhPills");if(pb){var bud=BUDGET.reduce(function(a,x){return a+x[state.tier]},0),spn=BUDGET.reduce(function(a,x){return a+(Number(state.spent[x.k])||0)},0),bought=(typeof deals!=="undefined"?deals:[]).filter(function(x){return x.status==="bought"}).length,prof=state.log.reduce(function(a,x){return a+x.profit},0);pb.textContent="";if(me.profile&&me.profile.niches&&me.profile.niches.length){var nq=QUESTIONS[2],nl=me.profile.niches.map(function(v){return optLabel(nq,v,me.profile)});pb.appendChild(el("span",{class:"spill"},[el("span",null,["Niches ",el("b",{text:nl.slice(0,2).join(", ")+(nl.length>2?" +"+(nl.length-2):"")})])]))}
+  [["Goal",money(goalMonthly())+"/mo","Spent",money(spn)],["Budget",money(bud),"Profit",money(prof)],["Bought",bought+" deal"+(bought===1?"":"s"),"Logged",state.log.length+" wk"+(state.log.length===1?"":"s")],].forEach(function(q){pb.appendChild(el("span",{class:"spill"},[el("span",null,[q[0]+" ",el("b",{text:q[1]})]),el("i"),el("span",null,[q[2]+" ",el("b",{text:q[3]})])]))})}
   // progress ring
   var pct=total?done/total:0,R=70,C=2*Math.PI*R;
   $("ring").innerHTML='<svg viewBox="0 0 168 168" aria-hidden="true"><circle cx="84" cy="84" r="'+R+'" fill="none" stroke="var(--line-2)" stroke-width="14"/><circle class="prog" cx="84" cy="84" r="'+R+'" fill="none" stroke="var(--lime)" stroke-width="14" stroke-linecap="round" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+(C*(1-pct)).toFixed(1)+'"/></svg><div><div class="rv" data-count="'+Math.round(pct*100)+'" data-fmt="pct">'+Math.round(pct*100)+'%</div><div class="rl">'+done+' of '+total+' tasks</div></div>';
@@ -1193,7 +1312,7 @@ function renderHome(){
   var w4=Math.max(1,Math.min(13,cw)),from=Math.max(1,w4-3),ci=d<=30?0:d<=60?1:2;
   var sales=sumLast("sales",from,w4),prevSales=sumLast("sales",Math.max(1,from-4),from-1),profit=sumLast("profit",from,w4),prevProfit=sumLast("profit",Math.max(1,from-4),from-1);
   var hasLog=state.log.length>0,units=hasLog?state.log.reduce(function(a,x){return a+x.units},0):(Number(state.kpi.units)||0);
-  var salesGoal=[150,500,1000][ci],unitsGoal=50,roi=state.kpi.roi,budget=BUDGET.reduce(function(a,x){return a+x[state.tier]},0),spent=BUDGET.reduce(function(a,x){return a+(Number(state.spent[x.k])||0)},0),left=budget-spent,behind=tasksExpected();
+  var salesGoal=salesTargets()[ci],unitsGoal=50,roi=state.kpi.roi,budget=BUDGET.reduce(function(a,x){return a+x[state.tier]},0),spent=BUDGET.reduce(function(a,x){return a+(Number(state.spent[x.k])||0)},0),left=budget-spent,behind=tasksExpected();
   var cum=0,unitsSeries=logSeries("units",8).map(function(v){cum+=v;return cum});
   var T=[
     {k:"sales",go:"score",lbl:"Sales, last 4 wks",tc:"var(--lime)",tci:"var(--lime-ink)",val:hasLog?money(sales):"—",cnt:hasLog?sales:null,fmt:"money",spark:logSeries("sales",8),bar:Math.min(1,sales/salesGoal),sub:hasLog?(money(Math.max(0,salesGoal-sales))+" to the "+money(salesGoal)+" goal"):"Log a week to start",chip:hasLog&&sales>=salesGoal?["ok","Goal hit"]:null},
@@ -1249,17 +1368,18 @@ function renderQuick(){var c=parseFloat($("qCost").value),sv=parseFloat($("qSell
 ["qCost","qSell"].forEach(function(id){$(id).addEventListener("input",renderQuick)});
 $("qOpen").addEventListener("click",function(e){var c=$("qCost").value,sv=$("qSell").value;if(c)$("dCost").value=c;if(sv)$("dSell").value=sv;if(c||sv){$("dName").value="Quick check";$("dealForm").dispatchEvent(new Event("input"))}});
 // log a week
-function openLog(){if(!canEdit())return;var w=Math.max(1,Math.min(13,curWeek())),e=state.log.find(function(x){return x.w===w});$("logTitle").textContent="Log week "+w;$("lgSales").value=e?e.sales:"";$("lgProfit").value=e?e.profit:"";$("lgUnits").value=e?e.units:"";$("logModal").hidden=false;setTimeout(function(){$("lgSales").focus()},30)}
-$("logBtn").addEventListener("click",openLog);
+var logWeek=1;
+function openLog(wk){if(!canEdit())return;var w=typeof wk==="number"?wk:Math.max(1,Math.min(13,curWeek()));logWeek=w;var e=state.log.find(function(x){return x.w===w});$("logTitle").textContent="Log week "+w;$("lgSales").value=e?e.sales:"";$("lgProfit").value=e?e.profit:"";$("lgUnits").value=e?e.units:"";$("logModal").hidden=false;setTimeout(function(){$("lgSales").focus()},30)}
+$("logBtn").addEventListener("click",function(){openLog()});$("logBtn2").addEventListener("click",function(){openLog()});
 $("logCancel").addEventListener("click",function(){$("logModal").hidden=true});
 $("logModal").addEventListener("click",function(e){if(e.target===$("logModal"))$("logModal").hidden=true});
-$("logForm").addEventListener("submit",function(e){e.preventDefault();if(!canEdit())return;var w=Math.max(1,Math.min(13,curWeek()));
+$("logForm").addEventListener("submit",function(e){e.preventDefault();if(!canEdit())return;var w=logWeek;
   var en={w:w,sales:Math.max(0,Number($("lgSales").value)||0),profit:Number($("lgProfit").value)||0,units:Math.max(0,Math.round(Number($("lgUnits").value)||0)),at:Date.now()};
   var before=sumLast("sales",Math.max(1,w-3),w);
   state.log=state.log.filter(function(x){return x.w!==w});state.log.push(en);state.log.sort(function(a,b){return a.w-b.w});
   state.kpi.units=state.log.reduce(function(a,x){return a+x.units},0);state.kpi.sales=Math.round(sumLast("sales",Math.max(1,w-3),w));
   $("logModal").hidden=true;touch({action:"Logged week "+w+": "+money(en.sales)+" in sales"});persist();renderAll();
-  var d=dayNum(),goal=[150,500,1000][d<=30?0:d<=60?1:2],after=sumLast("sales",Math.max(1,w-3),w);
+  var d=dayNum(),goal=salesTargets()[d<=30?0:d<=60?1:2],after=sumLast("sales",Math.max(1,w-3),w);
   if(after>=goal&&before<goal){toast("Sales goal reached. Nice work!");burst()}else toast("Week "+w+" saved.")});
 // confetti burst in the palette (skipped for reduced motion)
 function burst(){if(reduced())return;var cv=$("fx"),cx=cv.getContext("2d"),W=cv.width=innerWidth*devicePixelRatio,H=cv.height=innerHeight*devicePixelRatio,cols=["#FFD60A","#2F6BFF","#FF3D81","#8BE000"],ps=[];
@@ -1271,7 +1391,7 @@ var cmdSel=0,cmdItems=[];
 function cmdCommands(){var pages=[["home","Go to Home"],["plan","Go to the 90-day guide"],["deal","Go to the Deal checker"],["budget","Go to the Budget"],["score","Go to the Scorecard"],["playbook","Go to the Playbook"]];
   var out=pages.map(function(p,i){return {label:p[1],hint:String(i+1),run:function(){location.hash=p[0]}}});
   if(me.admin)out.push({label:"Go to Team",hint:"",run:function(){location.hash="team"}});
-  if(canEdit()){out.push({label:"Log this week's numbers",hint:"L",run:openLog});out.push({label:"Check a new deal",hint:"",run:function(){location.hash="deal";setTimeout(function(){$("dName").focus();$("dName").select()},60)}});out.push({label:"Save the current deal",hint:"",run:function(){$("saveDeal").click()}});out.push({label:"Log money spent",hint:"",run:function(){location.hash="budget";setTimeout(function(){$("sp-inv").focus()},60)}})}
+  if(canEdit()){out.push({label:"Log this week's numbers",hint:"L",run:function(){openLog()}});out.push({label:"Check a new deal",hint:"",run:function(){location.hash="deal";setTimeout(function(){$("dName").focus();$("dName").select()},60)}});out.push({label:"Save the current deal",hint:"",run:function(){$("saveDeal").click()}});out.push({label:"Log money spent",hint:"",run:function(){location.hash="budget";setTimeout(function(){$("sp-inv").focus()},60)}})}
   out.push({label:"Change design",hint:"",run:function(){$("looks").open=true;$("looks").querySelector("summary").focus()}});
   out.push({label:"Change your name",hint:"",run:function(){askName(!!me.name)}});
   allWeeks().forEach(function(x){x.wk.tasks.forEach(function(t,i){out.push({label:t,hint:"Week "+x.wk.w+(state.checks[tid(x.wk.w,i)]?", done":""),task:true,run:function(){goToGuide(tid(x.wk.w,i),x.wk.w)}})})});
@@ -1292,7 +1412,7 @@ document.addEventListener("keydown",function(e){if((e.metaKey||e.ctrlKey)&&(e.ke
 // keyboard shortcuts
 document.addEventListener("keydown",function(e){if(e.metaKey||e.ctrlKey||e.altKey)return;var t=e.target,tag=t&&t.tagName;if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT"||(t&&t.isContentEditable))return;if(!$("nameModal").hidden||!$("logModal").hidden||!$("cmdk").hidden)return;
   var pages=["home","plan","deal","budget","score","playbook"];if(/^[1-6]$/.test(e.key)){location.hash=pages[Number(e.key)-1];e.preventDefault()}
-  else if(e.key==="l"||e.key==="L"){openLog();e.preventDefault()}
+  else if(e.key==="l"||e.key==="L"){openLog(null);e.preventDefault()}
   else if(e.key==="/"){location.hash="plan";setTimeout(function(){$("gSearch").focus()},50);e.preventDefault()}});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("logModal").hidden)$("logModal").hidden=true});
 function guideText(id,title){var g=GUIDE[id];return (title+" "+(g?g.steps.join(" ")+" "+g.tip+" "+g.time+" "+g.cost:"")).toLowerCase()}
@@ -1440,9 +1560,66 @@ function renderBudget(){
   $("bSpent").textContent="Spent so far: "+money(spentTotal)+" of "+money(total)+(total?" ("+Math.round(spentTotal/total*100)+"%)":"")+(lt<0?". Over budget by "+money(-lt)+".":"");
   $("bMeter").style.width=Math.min(100,total?spentTotal/total*100:0)+"%";$("bMeter").style.background=lt<0?"var(--bad)":"var(--good)";
 }
-document.querySelectorAll(".seg button").forEach(function(b){b.addEventListener("click",function(){if(!canEdit()||state.tier===b.dataset.tier)return;state.tier=b.dataset.tier;persist();renderBudget();touch({action:"Switched the budget to "+(state.tier==="rec"?"Recommended":"Lean")})})});
+document.querySelectorAll(".seg button").forEach(function(b){b.addEventListener("click",function(){if(!canEdit()||state.tier===b.dataset.tier)return;state.tier=b.dataset.tier;state.tierSet=true;persist();renderBudget();touch({action:"Switched the budget to "+(state.tier==="rec"?"Recommended":"Lean")})})});
+
+
+// ---- progress chart: cumulative from $0, week 0 to 13 ----
+var chartMode="money",chartDrawn=false;
+document.querySelectorAll("#chartMode button").forEach(function(b){b.addEventListener("click",function(){chartMode=b.dataset.cm;document.querySelectorAll("#chartMode button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});chartDrawn=false;renderChart()})});
+function cumSeries(key){var out=[0],run=0;for(var w=1;w<=13;w++){var e=state.log.find(function(x){return x.w===w});run+=e?e[key]:0;out.push(run)}return out}
+function goalPath(){var out=[0];if(chartMode==="units"){var pts=[[0,0],[4,5],[9,20],[13,50]];for(var w=1;w<=13;w++){for(var j=1;j<pts.length;j++){if(w<=pts[j][0]){var a=pts[j-1],b=pts[j];out.push(a[1]+(b[1]-a[1])*(w-a[0])/(b[0]-a[0]));break}}}return out}
+  var t=salesTargets(),run=0;for(var w2=1;w2<=13;w2++){run+=w2<=4?t[0]/4:w2<=8?t[1]/4:t[2]/5;out.push(run)}return out}
+function niceMax(v){if(v<=0)return 10;var e=Math.pow(10,Math.floor(Math.log10(v))),f=v/e;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*e}
+function renderChart(){var svg=$("chart");if(!svg||$("view-score").hidden&&chartDrawn)return;
+  var wrap=$("chartWrap"),W=Math.max(300,wrap.clientWidth||800),H=svg.clientHeight||320,L=58,R=96,T=14,B=30;
+  svg.setAttribute("viewBox","0 0 "+W+" "+H);
+  var cw=Math.max(0,Math.min(13,curWeek())),isMoney=chartMode==="money";
+  var series=isMoney?[{k:"sales",name:"Sales",col:"var(--c-sales)",v:cumSeries("sales")},{k:"profit",name:"Profit",col:"var(--c-profit)",v:cumSeries("profit")}]:[{k:"units",name:"Units",col:"var(--c-sales)",v:cumSeries("units")}];
+  var goal=goalPath(),fmt=isMoney?function(x){return x>=1000?"$"+(x/1000).toFixed(x>=10000?0:1).replace(/\.0$/,"")+"k":"$"+Math.round(x)}:function(x){return String(Math.round(x))};
+  var top=niceMax(Math.max.apply(null,goal.concat(series[0].v,series.length>1?series[1].v:[0]))*1.05),bottom=Math.min(0,Math.min.apply(null,series.map(function(s){return Math.min.apply(null,s.v)})));
+  var X=function(w){return L+(W-L-R)*w/13},Y=function(v){return T+(H-T-B)*(1-(v-bottom)/(top-bottom))};
+  var h=[];
+  for(var g=0;g<=4;g++){var v=bottom+(top-bottom)*g/4,y=Y(v);h.push('<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="var(--line)" stroke-width="1"'+(v===0?'':' stroke-dasharray="2 4"')+'/><text x="'+(L-10)+'" y="'+(y+4).toFixed(1)+'" text-anchor="end">'+fmt(v)+'</text>')}
+  var step=W<560?2:1;for(var w=0;w<=13;w+=step)h.push('<text x="'+X(w).toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle">'+(w===0?"Start":"Wk "+w)+'</text>');
+  if(cw>=1)h.push('<line x1="'+X(cw).toFixed(1)+'" x2="'+X(cw).toFixed(1)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="var(--ink-2)" stroke-width="1" stroke-dasharray="3 3" opacity=".5"/><text x="'+(X(cw)+4).toFixed(1)+'" y="'+(T+10)+'" class="lab" style="font-size:11px;fill:var(--ink-2)">Now</text>');
+  var gp=goal.map(function(v,i){return (i?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1)}).join(" ");
+  h.push('<path d="'+gp+'" fill="none" stroke="var(--ink-2)" stroke-width="1.6" stroke-dasharray="6 5" opacity=".7"/>');
+  h.push('<text x="'+(X(13)+8).toFixed(1)+'" y="'+(Y(goal[13])+4).toFixed(1)+'" class="lab" style="fill:var(--ink-2)">Goal '+fmt(goal[13])+'</text>');
+  var end=Math.max(0,cw),labelYs=[];
+  series.forEach(function(s,si){var pts=s.v.slice(0,end+1),d=pts.map(function(v,i){return (i?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1)}).join(" ");
+    if(si===0&&pts.length>1)h.push('<path class="ar" d="'+d+" L"+X(end).toFixed(1)+" "+Y(Math.max(0,bottom)).toFixed(1)+" L"+X(0)+" "+Y(Math.max(0,bottom)).toFixed(1)+' Z" fill="'+s.col+'" opacity=".1"/>');
+    if(pts.length>1)h.push('<path class="ln" pathLength="1" d="'+d+'" fill="none" stroke="'+s.col+'" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>');
+    pts.forEach(function(v,i){if(i===pts.length-1||state.log.some(function(x){return x.w===i}))h.push('<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(v).toFixed(1)+'" r="'+(i===pts.length-1?5:3.5)+'" fill="'+s.col+'" stroke="var(--surface)" stroke-width="2"/>')});
+    var ly=Y(pts[pts.length-1]);labelYs.forEach(function(o){if(Math.abs(o-ly)<16)ly=o+(ly>=o?16:-16)});labelYs.push(ly);
+    h.push('<text x="'+(X(end)+10).toFixed(1)+'" y="'+(ly+4).toFixed(1)+'" class="lab">'+s.name+" "+fmt(pts[pts.length-1])+'</text>')});
+  h.push('<line id="cx" x1="0" x2="0" y1="'+T+'" y2="'+(H-B)+'" stroke="var(--ink)" stroke-width="1" opacity="0"/><rect id="chit" x="'+L+'" y="'+T+'" width="'+(W-L-R)+'" height="'+(H-T-B)+'" fill="transparent"/>');
+  svg.innerHTML=h.join("");
+  svg.setAttribute("aria-label",(isMoney?"Running sales and profit":"Running units sold")+" by week, starting from zero. "+series.map(function(s){return s.name+" "+fmt(s.v[end])}).join(", ")+". Goal by week 13: "+fmt(goal[13])+".");
+  if(!chartDrawn&&!reduced()&&!$("view-score").hidden){svg.classList.remove("draw");void svg.getBoundingClientRect();svg.classList.add("draw");chartDrawn=true}
+  // totals + legend
+  var tt=$("chartTotals");tt.textContent="";(isMoney?[["Total sales",money(series[0].v[13])],["Total profit",money(series[1].v[13])],["Weeks logged",String(state.log.length)]]:[["Units sold",String(series[0].v[13])],["Goal by week 13","50"],["Weeks logged",String(state.log.length)]]).forEach(function(x){tt.appendChild(el("div",null,[el("span",{text:x[0]}),el("b",{text:x[1]})]))});
+  var lg=$("chartLegend");lg.textContent="";series.forEach(function(s){lg.appendChild(el("span",null,[el("i",{style:"background:"+s.col}),s.name]))});lg.appendChild(el("span",null,[el("i",{class:"dash"}),"Goal pace"]));
+  // hover / touch crosshair
+  var hit=$("chit"),cx=$("cx"),tip=$("ctip");
+  function show(evt){var r=svg.getBoundingClientRect(),px=(evt.clientX-r.left)*(W/r.width),w=Math.max(0,Math.min(end,Math.round((px-L)/((W-L-R)/13))));
+    cx.setAttribute("x1",X(w));cx.setAttribute("x2",X(w));cx.setAttribute("opacity",".25");
+    var e=state.log.find(function(x){return x.w===w});tip.textContent="";tip.appendChild(el("b",{text:w===0?"Start":"Week "+w+(e?"":" (not logged)")}));
+    series.forEach(function(s){tip.appendChild(el("div",{class:"r"},[el("span",null,[el("i",{style:"background:"+s.col}),s.name+" so far"]),el("span",{class:"big",text:fmt(s.v[w])})]));if(e)tip.appendChild(el("div",{class:"r",style:"opacity:.75;font-size:12px"},[el("span",{text:"That week"}),el("span",{text:(s.k==="units"?"+":"+")+(isMoney?money(e[s.k]):e[s.k])})]))});
+    tip.appendChild(el("div",{class:"r",style:"opacity:.75;font-size:12px;margin-top:4px"},[el("span",{text:"Goal pace"}),el("span",{text:fmt(goal[w])})]));
+    tip.hidden=false;var tx=X(w)*(r.width/W),tw=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(r.width-tw,tx+12))+"px";tip.style.top="8px"}
+  function hide(){tip.hidden=true;cx.setAttribute("opacity","0")}
+  hit.addEventListener("pointermove",show);hit.addEventListener("pointerdown",show);hit.addEventListener("pointerleave",hide);
+}
+window.addEventListener("resize",function(){if(!$("view-score").hidden){chartDrawn=true;renderChart()}});
+function renderLog(){var rows=$("logRows");if(!rows)return;rows.textContent="";
+  if(!state.log.length){rows.appendChild(el("tr",null,[el("td",{colspan:"7",class:"muted",text:"No weeks logged yet. Everyone starts at $0. Log your first week to start your line."})]));return}
+  var run=0;state.log.slice().sort(function(a,b){return a.w-b.w}).forEach(function(e){run+=e.sales;
+    var ed=el("button",{type:"button",text:"Edit"});ed.disabled=!canEdit();ed.addEventListener("click",function(){openLog(e.w)});
+    var rm=el("button",{type:"button",text:"Remove"});rm.disabled=!canEdit();var armed=false;rm.addEventListener("click",function(){if(!armed){armed=true;rm.textContent="Remove?";rm.classList.add("confirm");setTimeout(function(){armed=false;rm.textContent="Remove";rm.classList.remove("confirm")},3000);return}state.log=state.log.filter(function(x){return x.w!==e.w});state.kpi.units=state.log.reduce(function(a,x){return a+x.units},0);touch({action:"Removed the log for week "+e.w});persist();renderAll();toast("Week "+e.w+" removed.")});
+    rows.appendChild(el("tr",null,[el("td",{text:"Week "+e.w,style:"font-weight:700"}),el("td",{class:"amt",text:money(e.sales)}),el("td",{class:"amt",text:money(e.profit),style:"color:"+(e.profit>=0?"var(--good)":"var(--bad)")}),el("td",{class:"amt",text:String(e.units)}),el("td",{class:"amt",text:money(run)}),el("td",{class:"muted small",text:e.at?new Date(e.at).toLocaleDateString("en-US",{month:"short",day:"numeric"}):""}),el("td",null,[el("div",{class:"logact"},[ed,rm])])]))})}
 
 function renderScore(){
+  renderChart();renderLog();
   var d=dayNum(),ci=d<=30?0:d<=60?1:2,label=["day 30","day 60","day 90"][ci],box=$("scoreList"),f=document.activeElement&&document.activeElement.id;
   METRICS.forEach(function(m){
     var row=$("m-"+m.k);
@@ -1494,11 +1671,11 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")$("looks").o
 var VIEWS=["home","plan","deal","budget","score","playbook","team"];
 function route(){var h=(location.hash||"").slice(1);if(VIEWS.indexOf(h)<0||(h==="team"&&!me.admin))h="home";if(h!==curPage){curPage=h;touch({page:h});sayHere()}if(h==="team")renderTeam();VIEWS.forEach(function(v){$("view-"+v).hidden=v!==h});document.querySelectorAll(".nav a").forEach(function(a){if(a.dataset.view===h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});window.scrollTo(0,0)}
 window.addEventListener("hashchange",function(){route()});
-var _route=route;route=function(){_route();moveInd();reveal(curPage)};
+var _route=route;route=function(){_route();moveInd();reveal(curPage);if(curPage==="score"){chartDrawn=false;renderChart()}};
 $("startDate").addEventListener("change",function(){if(!canEdit()||!$("startDate").value)return;state.start=$("startDate").value;persist();renderAll();touch({action:"Set Day 1 to "+state.start})});
 
 function publicCopy(){
-  if(!PUBLIC)return;document.body.classList.add("public");document.querySelector(".privacy").textContent="Your name only stays in this browser. Nobody else can see it.";$("access").textContent="";if(!me.name)setTimeout(function(){askName(false)},1200);
+  if(!PUBLIC)return;document.body.classList.add("public");$("wizPrivacy").textContent="Your name and answers stay in this browser. Nobody else can see them.";$("access").textContent="";if(!me.name||!me.profile)setTimeout(function(){askName(false,me.name?1:0)},1200);
   $("planIntro").textContent="Thirteen weeks in three phases. Open any task to see how long it takes, what it costs, the exact steps, and a tip. Tick the box when it\u2019s done. Your progress saves in this browser, so go at your own pace.";
   $("dealsIntro").textContent="Deals you saved from the checker, kept in this browser. Click a product name to load it back into the checker.";
   $("budgetIntro").textContent="Most of the money goes into inventory, and you get it back as items sell. Switch tiers to compare, and log what you actually spend to see what\u2019s left.";
@@ -1534,7 +1711,7 @@ renderAll();renderDeal();renderPlaybook();route();if(curPage==="home")playIntro(
   var hasClaude=!PUBLIC&&window.claude&&typeof window.claude.use==="function";
   if(!hasClaude){mode="local";try{var ls=localStorage.getItem("fba-manifest");if(ls)state=merge(JSON.parse(ls));var ld=JSON.parse(localStorage.getItem("fba-deals")||"[]");if(Array.isArray(ld))deals=ld}catch(e){}renderDeals();renderAll();publicCopy();setSave(true,PUBLIC?"Your progress is saved in this browser. Clearing your browser data erases it.":"Preview outside Claude. Changes stay in this browser");return}
   var db=null;try{db=await window.claude.use("db")}catch(e){}
-  if(!db){mode="view";renderAll();setSave(false,"Sign in with an account that has access to make changes");if(!me.name)askName(false);return}
+  if(!db){mode="view";renderAll();setSave(false,"Sign in with an account that has access to make changes");if(!me.name)askName(false,0);return}
   var can=null,user=null;try{user=await window.claude.use("user");if(user){if(typeof user.can==="function")can=await user.can("data.write");if(typeof user.canEdit==="function")me.admin=!!(await user.canEdit());if(typeof user.id==="function")me.id=await user.id()}}catch(e){}
   mode=can===false?"view":"edit";renderAll();route();
   dealsColl=db.collection("deals");
@@ -1542,9 +1719,9 @@ renderAll();renderDeal();renderPlaybook();route();if(curPage==="home")playIntro(
   // name + visit log
   if(me.id){
     vRef=db.doc("visitors/"+me.id);vCan=mode==="edit";
-    try{var vs=await vRef.get();if(vs.exists){var d=vs.data();vData={name:typeof d.name==="string"?d.name:"",first:d.first,count:d.count,sessions:d.sessions};if(!me.name&&vData.name){me.name=vData.name;try{localStorage.setItem("fba-name",me.name)}catch(er){}}}}catch(e){}
+    try{var vs=await vRef.get();if(vs.exists){var d=vs.data();vData={name:typeof d.name==="string"?d.name:"",first:d.first,count:d.count,sessions:d.sessions,profile:cleanProfile(d.profile)};if(!me.profile&&vData.profile){me.profile=vData.profile;try{localStorage.setItem("fba-profile",JSON.stringify(me.profile))}catch(er){}}if(!me.name&&vData.name){me.name=vData.name;try{localStorage.setItem("fba-name",me.name)}catch(er){}}}}catch(e){}
   }
-  if(me.name){if(vRef)beginSession()}else askName(false);
+  if(me.name){if(vRef)beginSession();if(!me.profile)setTimeout(function(){askName(false,1)},900)}else askName(false,0);
   setAccess();
   // owners see everyone's visit records
   if(me.admin){db.collection("visitors").onSnapshot(function(s){visitors=s.docs.map(function(d){var o=Object.assign({},d.data());o.id=d.id;return o});renderTeam()},function(){})}
