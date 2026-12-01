@@ -580,6 +580,43 @@ body[data-look="vivid"] .seasons b{color:#FAFAF7}
   .spill:hover{background:rgba(255,255,255,.26)}
 }
 
+
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.col{background:var(--line-2);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px;min-height:150px;border:2px dashed transparent}
+.col.over{border-color:var(--cc);background:color-mix(in srgb,var(--cc) 14%,var(--line-2))}
+.col-head{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:14px;padding:4px 6px;border-radius:10px;background:color-mix(in srgb,var(--cc) 28%,transparent)}
+.col-head b{font-family:var(--display);font-size:18px}
+.dcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px;cursor:grab;font-size:14px}
+.dcard:active{cursor:grabbing}
+.dcard.dragging{opacity:.45}
+.dcard .dc-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.dcard .dc-nums{display:flex;gap:12px;color:var(--ink-2);font-size:13px}
+.dcard .dc-nums b{color:var(--ink)}
+.dcard .dc-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--ink-2)}
+.col .empty-col{font-size:13px;color:var(--ink-2);padding:8px}
+.cmdk-wrap{place-items:start center;padding-top:12vh}
+.cmdk{width:min(560px,100%);background:var(--surface);color:var(--ink);border-radius:16px;box-shadow:0 30px 80px -20px rgba(0,0,0,.55);overflow:hidden;border:1px solid var(--line)}
+.cmdk input{width:100%;border:none;border-bottom:1px solid var(--line);border-radius:0;padding:16px 18px;font-size:17px;background:transparent}
+.cmdk input:focus{outline:none}
+.cmd-list{max-height:min(380px,55vh);overflow:auto;padding:6px}
+.cmd-item{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 12px;border-radius:10px;cursor:pointer;font-size:15px}
+.cmd-item small{color:var(--ink-2);font-size:12.5px;white-space:nowrap}
+.cmd-item[aria-selected="true"]{background:color-mix(in srgb,var(--blue) 14%,transparent)}
+.cmd-hint{font-size:12px;color:var(--ink-2);padding:8px 16px;border-top:1px solid var(--line-2)}
+.tile .go{font-size:12.5px;font-weight:700;color:var(--tci);opacity:0;transform:translateY(4px);margin-top:-2px}
+@media (prefers-reduced-motion:no-preference){
+  .tiles:hover .tile:not(:hover){opacity:.72}
+  .tile{transition:transform 220ms var(--ease-out),border-color 220ms,box-shadow 220ms,opacity 220ms}
+  .tile .go{transition:opacity 200ms var(--ease-out),transform 200ms var(--ease-out)}
+  .btn:active,.tile:active{animation:jelly 420ms var(--spring)}
+  @keyframes jelly{0%{transform:scale(.94)}55%{transform:scale(1.03)}100%{transform:scale(1)}}
+  .dcard{transition:transform 180ms var(--ease-out),box-shadow 180ms}
+  .dcard:hover{transform:translateY(-2px);box-shadow:0 10px 20px -16px rgba(0,0,0,.5)}
+  .cmdk-wrap:not([hidden]) .cmdk{animation:cardIn 260ms var(--ease-out)}
+}
+.tile:hover .go,.tile:focus-visible .go{opacity:1;transform:none}
+@media (max-width:760px){.board{grid-template-columns:1fr}}
+
 /* ===== Motion system (from 5 reference videos): one easing family, short travel, reveal once ===== */
 :root{--ease-out:cubic-bezier(.16,1,.3,1);--ease-in:cubic-bezier(.55,.05,.67,.19);--ease-io:cubic-bezier(.65,0,.35,1);--spring:cubic-bezier(.34,1.56,.64,1);--t-micro:150ms;--t-ui:260ms;--t-reveal:640ms}
 .marquee{overflow:hidden;border-block:1px solid var(--line);padding-block:12px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
@@ -767,8 +804,10 @@ body[data-look="warehouse"]{--nav-active:var(--sticker)} body[data-look="chart"]
         <div><h3>Saved deals</h3><p class="muted small" id="dealsIntro">Deals you and your team saved from the checker. Click a product name to load it back into the checker.</p></div>
         <button type="button" class="btn" id="saveDeal" data-edit>Save this deal</button>
       </div>
-      <div class="dfilter seg" role="group" aria-label="Show deals"><button type="button" data-df="all" aria-pressed="true">All</button><button type="button" data-df="idea">To decide</button><button type="button" data-df="bought">Bought</button><button type="button" data-df="passed">Passed</button></div>
-      <div class="panel tbl"><table><thead><tr><th>Product</th><th class="amt">Buy</th><th class="amt">Sell</th><th class="amt">Profit</th><th class="amt">ROI</th><th>Verdict</th><th>Saved by</th><th>Status</th><th><span class="sr">Remove</span></th></tr></thead><tbody id="dealRows"></tbody></table></div>
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><div class="dview seg" role="group" aria-label="Deal view"><button type="button" data-dv="board" aria-pressed="true">Board</button><button type="button" data-dv="table" aria-pressed="false">Table</button></div>
+      <div class="dfilter seg" role="group" aria-label="Show deals"><button type="button" data-df="all" aria-pressed="true">All</button><button type="button" data-df="idea">To decide</button><button type="button" data-df="bought">Bought</button><button type="button" data-df="passed">Passed</button></div></div>
+      <div class="board" id="dealBoard"></div>
+      <div class="panel tbl" id="dealTable" hidden><table><thead><tr><th>Product</th><th class="amt">Buy</th><th class="amt">Sell</th><th class="amt">Profit</th><th class="amt">ROI</th><th>Verdict</th><th>Saved by</th><th>Status</th><th><span class="sr">Remove</span></th></tr></thead><tbody id="dealRows"></tbody></table></div>
     </div>
   </section>
 
@@ -861,6 +900,13 @@ body[data-look="warehouse"]{--nav-active:var(--sticker)} body[data-look="chart"]
     </form>
   </div>
   <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="modal cmdk-wrap" id="cmdk" hidden>
+    <div class="cmdk" role="dialog" aria-label="Command bar">
+      <input id="cmdIn" placeholder="Type a command or search tasks" autocomplete="off" aria-label="Command" role="combobox" aria-controls="cmdList" aria-expanded="true">
+      <div class="cmd-list" id="cmdList" role="listbox"></div>
+      <p class="cmd-hint">Enter to run, arrow keys to move, Esc to close</p>
+    </div>
+  </div>
   <div class="modal" id="nameModal" hidden>
     <form class="modal-card" id="nameForm" aria-labelledby="nameTitle">
       <h2 id="nameTitle" style="font-size:30px">Who's working on this?</h2>
@@ -874,7 +920,7 @@ body[data-look="warehouse"]{--nav-active:var(--sticker)} body[data-look="chart"]
 
   <footer class="foot">
     <span><span class="dot" id="saveDot"></span><span id="saveText">Connecting…</span></span>
-    <span>Shortcuts: <kbd>1</kbd>–<kbd>6</kbd> pages, <kbd>L</kbd> log a week, <kbd>/</kbd> search the guide. Fees are estimates as of December 2026.</span>
+    <span>Shortcuts: <kbd>⌘K</kbd> command bar, <kbd>1</kbd>–<kbd>6</kbd> pages, <kbd>L</kbd> log a week, <kbd>/</kbd> search the guide. Fees are estimates as of December 2026.</span>
   </footer>
 </main>
 
@@ -1166,6 +1212,7 @@ function renderHome(){
     if(t.spark){var sp=el("div");sp.innerHTML=sparkSVG(t.spark,t.tci==="var(--warn)"?"var(--warn)":t.tci);b.appendChild(sp)}
     if(t.bar!=null){var gb=el("div",{class:"goalbar"},[el("i",{style:"width:"+(t.bar*100).toFixed(1)+"%"})]);if(t.tick)gb.appendChild(el("b",{style:"position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink);left:"+(t.tick*100)+"%"}));b.appendChild(gb)}
     b.appendChild(el("div",{class:"sub",text:t.sub}));
+    b.appendChild(el("div",{class:"go",text:{score:"Open the scorecard",budget:"Open the budget",plan:behind>0?"Catch up on the guide":"Open the guide"}[t.go]}));
     b.addEventListener("click",function(){if(t.k==="tasks"&&behind>0){var n=nextTask();if(n){goToGuide(tid(n.wk.w,n.i),n.wk.w);return}}location.hash=t.go});
     tb.appendChild(b);
   });
@@ -1218,8 +1265,32 @@ $("logForm").addEventListener("submit",function(e){e.preventDefault();if(!canEdi
 function burst(){if(reduced())return;var cv=$("fx"),cx=cv.getContext("2d"),W=cv.width=innerWidth*devicePixelRatio,H=cv.height=innerHeight*devicePixelRatio,cols=["#FFD60A","#2F6BFF","#FF3D81","#8BE000"],ps=[];
   for(var i=0;i<140;i++)ps.push({x:W/2,y:H*.35,vx:(Math.random()-.5)*22*devicePixelRatio,vy:(-Math.random()*18-6)*devicePixelRatio,r:(4+Math.random()*5)*devicePixelRatio,c:cols[i%4],a:Math.random()*6,s:(Math.random()-.5)*.3});
   var t0=performance.now();(function frame(t){var k=(t-t0)/1600;cx.clearRect(0,0,W,H);if(k>=1)return;ps.forEach(function(p){p.vy+=.55*devicePixelRatio;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.s;cx.save();cx.globalAlpha=1-k;cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore()});requestAnimationFrame(frame)})(t0)}
+
+// ---- command bar (Cmd/Ctrl+K) ----
+var cmdSel=0,cmdItems=[];
+function cmdCommands(){var pages=[["home","Go to Home"],["plan","Go to the 90-day guide"],["deal","Go to the Deal checker"],["budget","Go to the Budget"],["score","Go to the Scorecard"],["playbook","Go to the Playbook"]];
+  var out=pages.map(function(p,i){return {label:p[1],hint:String(i+1),run:function(){location.hash=p[0]}}});
+  if(me.admin)out.push({label:"Go to Team",hint:"",run:function(){location.hash="team"}});
+  if(canEdit()){out.push({label:"Log this week's numbers",hint:"L",run:openLog});out.push({label:"Check a new deal",hint:"",run:function(){location.hash="deal";setTimeout(function(){$("dName").focus();$("dName").select()},60)}});out.push({label:"Save the current deal",hint:"",run:function(){$("saveDeal").click()}});out.push({label:"Log money spent",hint:"",run:function(){location.hash="budget";setTimeout(function(){$("sp-inv").focus()},60)}})}
+  out.push({label:"Change design",hint:"",run:function(){$("looks").open=true;$("looks").querySelector("summary").focus()}});
+  out.push({label:"Change your name",hint:"",run:function(){askName(!!me.name)}});
+  allWeeks().forEach(function(x){x.wk.tasks.forEach(function(t,i){out.push({label:t,hint:"Week "+x.wk.w+(state.checks[tid(x.wk.w,i)]?", done":""),task:true,run:function(){goToGuide(tid(x.wk.w,i),x.wk.w)}})})});
+  return out}
+function renderCmd(){var q=$("cmdIn").value.trim().toLowerCase(),all=cmdCommands();
+  cmdItems=all.filter(function(c){return !q?!c.task:c.label.toLowerCase().indexOf(q)>=0}).slice(0,12);if(cmdSel>=cmdItems.length)cmdSel=0;
+  var L=$("cmdList");L.textContent="";
+  if(!cmdItems.length)L.appendChild(el("p",{class:"empty",text:"Nothing matches. Try another word."}));
+  cmdItems.forEach(function(c,i){var it=el("div",{class:"cmd-item",role:"option",id:"cmd-"+i,"aria-selected":String(i===cmdSel)},[el("span",{text:c.label}),el("small",{text:c.hint})]);it.addEventListener("mousemove",function(){if(cmdSel!==i){cmdSel=i;renderCmd()}});it.addEventListener("click",function(){runCmd(i)});L.appendChild(it)});
+  $("cmdIn").setAttribute("aria-activedescendant",cmdItems.length?"cmd-"+cmdSel:"")}
+function openCmd(){$("cmdIn").value="";cmdSel=0;$("cmdk").hidden=false;renderCmd();setTimeout(function(){$("cmdIn").focus()},20)}
+function closeCmd(){$("cmdk").hidden=true}
+function runCmd(i){var c=cmdItems[i];closeCmd();if(c)c.run()}
+$("cmdIn").addEventListener("input",function(){cmdSel=0;renderCmd()});
+$("cmdIn").addEventListener("keydown",function(e){if(e.key==="ArrowDown"){cmdSel=Math.min(cmdItems.length-1,cmdSel+1);renderCmd();e.preventDefault()}else if(e.key==="ArrowUp"){cmdSel=Math.max(0,cmdSel-1);renderCmd();e.preventDefault()}else if(e.key==="Enter"){runCmd(cmdSel);e.preventDefault()}else if(e.key==="Escape"){closeCmd()}});
+$("cmdk").addEventListener("click",function(e){if(e.target===$("cmdk"))closeCmd()});
+document.addEventListener("keydown",function(e){if((e.metaKey||e.ctrlKey)&&(e.key==="k"||e.key==="K")){e.preventDefault();if($("cmdk").hidden)openCmd();else closeCmd()}});
 // keyboard shortcuts
-document.addEventListener("keydown",function(e){if(e.metaKey||e.ctrlKey||e.altKey)return;var t=e.target,tag=t&&t.tagName;if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT"||(t&&t.isContentEditable))return;if(!$("nameModal").hidden||!$("logModal").hidden)return;
+document.addEventListener("keydown",function(e){if(e.metaKey||e.ctrlKey||e.altKey)return;var t=e.target,tag=t&&t.tagName;if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT"||(t&&t.isContentEditable))return;if(!$("nameModal").hidden||!$("logModal").hidden||!$("cmdk").hidden)return;
   var pages=["home","plan","deal","budget","score","playbook"];if(/^[1-6]$/.test(e.key)){location.hash=pages[Number(e.key)-1];e.preventDefault()}
   else if(e.key==="l"||e.key==="L"){openLog();e.preventDefault()}
   else if(e.key==="/"){location.hash="plan";setTimeout(function(){$("gSearch").focus()},50);e.preventDefault()}});
@@ -1309,8 +1380,30 @@ document.querySelectorAll(".dfilter button").forEach(function(b){b.addEventListe
 function loadDeal(d){[["dName","name"],["dCost","cost"],["dSell","sell"],["dRef","ref"],["dFba","fba"],["dShip","ship"],["dCb","cb"]].forEach(function(p){if(d[p[1]]!==undefined)$(p[0]).value=String(d[p[1]]).slice(0,80)});$("dealForm").dispatchEvent(new Event("input"));window.scrollTo({top:0,behavior:reduced()?"auto":"smooth"});toast("Loaded into the checker.")}
 async function setDealStatus(d,st){if(dealsColl){try{await dealsColl.doc(d.id).update({status:st})}catch(e){toast("Couldn't update the deal.")}}else{d.status=st;saveLocalDeals();renderDeals()}touch({action:"Marked “"+String(d.name).slice(0,60)+"” as "+STATUS[st].toLowerCase()})}
 async function removeDeal(d){if(dealsColl){try{await dealsColl.doc(d.id).delete()}catch(e){toast("Couldn't remove the deal.");return}}else{deals=deals.filter(function(x){return x!==d});saveLocalDeals();renderDeals()}toast("Deal removed.");touch({action:"Removed the deal “"+String(d.name).slice(0,60)+"”"})}
+var dview="board";
+document.querySelectorAll(".dview button").forEach(function(b){b.addEventListener("click",function(){dview=b.dataset.dv;document.querySelectorAll(".dview button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});renderDeals()})});
+function renderBoard(){var bd=$("dealBoard");if(!bd)return;bd.textContent="";
+  var cols=[["idea","To decide","var(--pink)"],["bought","Bought","var(--lime)"],["passed","Passed","var(--ink-2)"]];
+  cols.forEach(function(c){var list=deals.filter(function(d){return (d.status||"idea")===c[0]&&(dfilter==="all"||dfilter===c[0])});
+    var col=el("div",{class:"col",style:"--cc:"+c[2],"data-st":c[0],"aria-label":c[1]+" column"},[el("div",{class:"col-head"},[el("span",{text:c[1]}),el("b",{text:String(list.length)})])]);
+    if(!list.length)col.appendChild(el("p",{class:"empty-col",text:canEdit()?"Drag a deal here":"No deals"}));
+    list.forEach(function(d){var v=VERD[d.verdict]?d.verdict:"pass",profit=Number(d.profit)||0;
+      var card=el("div",{class:"dcard",draggable:canEdit()?"true":"false"},[
+        el("div",{class:"dc-top"},[el("span",{style:"font-weight:700;overflow-wrap:anywhere",text:String(d.name||"Untitled").slice(0,80)}),el("span",{class:"vpill "+v,text:VERD[v]})]),
+        el("div",{class:"dc-nums"},[el("span",null,["Buy ",el("b",{text:money(Number(d.cost)||0,2)})]),el("span",null,["Profit ",el("b",{text:money(profit,2),style:"color:"+(profit>=3?"var(--good)":"var(--bad)")})]),el("span",null,["ROI ",el("b",{text:(Number(d.roi)||0)+"%"})])]),
+        el("div",{class:"dc-foot"},[el("span",{text:String(d.by||"Someone").slice(0,40)}),el("span",{text:d.at?ago(d.at):""})])]);
+      card.addEventListener("dragstart",function(e){card.classList.add("dragging");e.dataTransfer.setData("text/plain",String(d.id));e.dataTransfer.effectAllowed="move"});
+      card.addEventListener("dragend",function(){card.classList.remove("dragging")});
+      card.addEventListener("dblclick",function(){loadDeal(d)});
+      col.appendChild(card)});
+    col.addEventListener("dragover",function(e){if(!canEdit())return;e.preventDefault();col.classList.add("over")});
+    col.addEventListener("dragleave",function(){col.classList.remove("over")});
+    col.addEventListener("drop",function(e){e.preventDefault();col.classList.remove("over");var id=e.dataTransfer.getData("text/plain"),d=deals.find(function(x){return String(x.id)===id});if(d&&(d.status||"idea")!==c[0]){if(!dealsColl)d.status=c[0];setDealStatus(d,c[0]);toast("Moved to "+c[1]+".")}});
+    bd.appendChild(col)});
+}
 function renderDeals(){
   if(typeof renderPipeline==="function")renderPipeline();
+  $("dealBoard").hidden=dview!=="board";$("dealTable").hidden=dview!=="table";renderBoard();
   var rows=$("dealRows");rows.textContent="";
   var list=deals.filter(function(d){return dfilter==="all"||(d.status||"idea")===dfilter});
   if(!list.length){rows.appendChild(el("tr",null,[el("td",{colspan:"9",class:"muted",text:deals.length?"No deals with this status.":"No saved deals yet. Check a product above, then click Save this deal."})]));return}
