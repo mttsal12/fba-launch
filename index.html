@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>FBA Launch Manifest</title>
+<title>Flipline</title>
 <meta name="description" content="A free 90-day guide to starting an Amazon online arbitrage business: weekly steps, a deal checker, budget and scorecard.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%272%27 y=%272%27 width=%2728%27 height=%2728%27 rx=%279%27 fill=%27%232F6BFF%27/%3E%3Cpath d=%27M8.5 21.5l5-5.2 4 3.2 6-8%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3Ccircle cx=%2724%27 cy=%2710.6%27 r=%272.9%27 fill=%27%23FFD60A%27/%3E%3C/svg%3E">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;800&family=Saira+Stencil+One&family=Barlow:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Archivo+Black&family=Archivo:wght@400;500;600;700&family=Caveat:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap">
@@ -683,6 +684,107 @@ body[data-look="warehouse"],body[data-look="chart"]{--c-sales:#5B8CFF;--c-profit
 }
 @media (max-width:560px){.choices{grid-template-columns:1fr}#chart{height:260px}.chart-totals b{font-size:24px}}
 
+
+/* ===== Flipline brand shell: sidebar on desktop, tab bar on phones, line icons ===== */
+.logo-mark{width:30px;height:30px;flex:none}
+.brand{gap:10px;font-size:20px;letter-spacing:-.02em}
+.nav a{display:inline-flex;align-items:center;gap:8px}
+.ico{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.side-links{display:none}
+.nav-ind{display:none!important}
+.nav.has-ind a[aria-current="page"]{background:var(--ink)!important}
+.foot{flex-direction:column;align-items:flex-start;gap:10px}
+.foot-links{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-weight:600}
+.foot-links a{color:var(--ink-2);text-decoration:none}
+.foot-links a:hover{color:var(--ink);text-decoration:underline}
+.kbd-hint{font-weight:500}
+.disclaimer{font-size:12.5px;line-height:1.5;color:var(--ink-2);max-width:90ch}
+.dash-head::after{display:none}
+@media (min-width:1100px){
+  body:not(.on-welcome){padding-left:240px}
+  body:not(.on-welcome) .bar{position:fixed;left:0;top:0;bottom:0;width:240px;border-bottom:none;border-right:1px solid var(--line);z-index:6}
+  body:not(.on-welcome) .bar-in{flex-direction:column;align-items:stretch;height:100%;padding:22px 16px calc(18px + env(safe-area-inset-bottom,0px));gap:22px;max-width:none}
+  body:not(.on-welcome) .brand{padding:0 8px}
+  body:not(.on-welcome) .nav{flex-direction:column;overflow:visible;flex:0 0 auto;gap:2px}
+  body:not(.on-welcome) .nav a{padding:10px 12px;border-radius:10px;font-size:15px}
+  body:not(.on-welcome) .side-links{display:flex;flex-direction:column;gap:2px;margin-top:auto}
+  body:not(.on-welcome) .side-links a{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;color:var(--ink-2);text-decoration:none;font-weight:600;font-size:14px}
+  body:not(.on-welcome) .side-links a:hover{background:var(--line-2);color:var(--ink)}
+  body:not(.on-welcome) .side-links a[aria-current="page"]{background:var(--line-2);color:var(--ink)}
+  body:not(.on-welcome) .me{justify-content:flex-start}
+  body:not(.on-welcome) main{padding-top:34px}
+}
+@media (max-width:759px){
+  body:not(.on-welcome) .bar-in .nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:0;margin:0;padding:6px max(6px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line);-webkit-mask-image:none;mask-image:none;overflow:visible}
+  body:not(.on-welcome) .bar-in .nav a{flex:1 1 0;flex-direction:column;gap:3px;padding:6px 2px;font-size:10.5px;border-radius:10px;min-width:0;text-align:center}
+  body:not(.on-welcome) .bar-in .nav a .ico{width:21px;height:21px}
+  body:not(.on-welcome) .bar-in .nav a[aria-current="page"]{background:color-mix(in srgb,var(--blue) 12%,transparent)!important;color:var(--blue)}
+  body:not(.on-welcome) main{padding-bottom:110px}
+  body:not(.on-welcome) .toast{bottom:calc(env(safe-area-inset-bottom,0px) + 86px)}
+  .brand-text{display:inline!important}
+}
+/* landing */
+body.on-welcome .bar{display:none}
+.lp{gap:64px}
+.lp-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center;padding-top:12px}
+.lp-copy{display:flex;flex-direction:column;gap:20px}
+.lp-brand{font-size:22px}
+.lp h1{font-size:clamp(40px,5.6vw,66px);line-height:1.02}
+.lp-lead{font-size:19px;color:var(--ink-2);max-width:48ch}
+.lp-cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn.big{padding:15px 22px;font-size:16px;border-radius:12px;text-decoration:none}
+.lp-preview{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 30px 60px -36px rgba(14,20,48,.45);display:flex;flex-direction:column;gap:14px}
+.lpp-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;background:var(--head);color:var(--head-ink);border-radius:14px;padding:16px 18px;font-family:var(--display);font-size:20px;font-weight:800}
+.lpp-head b{font-family:var(--body);font-size:13px;font-weight:600;opacity:.85}
+.lpp-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.lpp-tiles div{border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:4px}
+.lpp-tiles span{font-size:11.5px;color:var(--ink-2);font-weight:600}
+.lpp-tiles b{font-family:var(--display);font-size:22px;font-weight:800}
+.lpp-tiles i{display:block;height:5px;border-radius:3px;background:var(--c-sales)}
+.lpp-chart{width:100%;height:110px}
+.lpp-sticker{position:absolute;right:-18px;top:-22px;width:96px;height:96px;border-radius:50%;background:var(--lime);color:#132400;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:26px;line-height:1;transform:rotate(-8deg);box-shadow:0 14px 28px -14px rgba(0,0,0,.5)}
+.lpp-sticker small{font-family:var(--body);font-size:11px;font-weight:700;margin-top:3px}
+.lp-features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.lpf{display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+.lpf-ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue)}
+.lpf-ico .ico{width:22px;height:22px}
+.lpf p{color:var(--ink-2)}
+.lp-how{display:flex;flex-direction:column;gap:22px;align-items:flex-start}
+.lp-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:st;width:100%}
+.lp-steps li{counter-increment:st;display:flex;flex-direction:column;gap:6px;padding-top:56px;position:relative}
+.lp-steps li::before{content:counter(st);position:absolute;top:0;left:0;width:40px;height:40px;border-radius:50%;background:var(--sticker);color:var(--sticker-ink);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:18px}
+.lp-steps span{color:var(--ink-2)}
+/* privacy + help */
+.doc-body{display:flex;flex-direction:column;gap:16px;max-width:760px;font-size:15.5px}
+.doc-body h3{font-size:19px;margin-top:6px}
+.doc-body ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.doc-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 16px;border-radius:12px;background:var(--line-2);flex-wrap:wrap}
+.switch{position:relative;width:46px;height:26px;flex:none}
+.switch input{appearance:none;width:46px;height:26px;border-radius:999px;background:var(--line);margin:0;cursor:pointer}
+.switch input:checked{background:var(--blue)}
+.switch span{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.switch input:checked+span{left:23px}
+.btn.danger{background:var(--bad);color:#fff}
+.doc-body>.btn{align-self:flex-start}
+.faq{display:flex;flex-direction:column;gap:10px;max-width:820px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 18px}
+.faq summary{cursor:pointer;list-style:none;font-weight:700;font-size:16px;padding:16px 0;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:20px;line-height:1;color:var(--ink-2)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding:0 0 16px;color:var(--ink-2);max-width:68ch}
+@media (prefers-reduced-motion:no-preference){
+  .switch span{transition:left 200ms var(--ease-out)}
+  .tiles:hover .tile:not(:hover){opacity:.86}
+  @keyframes jelly{0%{transform:scale(.97)}100%{transform:scale(1)}}
+  .motion .lp-hero .lp-copy>*{animation:riseIn 700ms var(--ease-out) both}
+  .motion .lp-hero .lp-copy>*:nth-child(2){animation-delay:80ms}.motion .lp-hero .lp-copy>*:nth-child(3){animation-delay:160ms}.motion .lp-hero .lp-copy>*:nth-child(4){animation-delay:240ms}.motion .lp-hero .lp-copy>*:nth-child(5){animation-delay:300ms}
+  .motion .lp-preview{animation:cardRise 800ms var(--ease-out) both 200ms}
+  .motion .lpp-sticker{animation:slap 600ms var(--ease-out) both 900ms;--rot:-8deg}
+  .faq details[open] p{animation:riseIn 300ms var(--ease-out)}
+}
+@media (max-width:900px){.lp-hero,.lp-features,.lp-steps{grid-template-columns:1fr}.lp-preview{margin-right:14px}}
+
 /* ===== Motion system (from 5 reference videos): one easing family, short travel, reveal once ===== */
 :root{--ease-out:cubic-bezier(.16,1,.3,1);--ease-in:cubic-bezier(.55,.05,.67,.19);--ease-io:cubic-bezier(.65,0,.35,1);--spring:cubic-bezier(.34,1.56,.64,1);--t-micro:150ms;--t-ui:260ms;--t-reveal:640ms}
 .marquee{overflow:hidden;border-block:1px solid var(--line);padding-block:12px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
@@ -760,17 +862,17 @@ body[data-look="warehouse"]{--nav-active:var(--sticker)} body[data-look="chart"]
 <body>
 <header class="bar">
   <div class="bar-in">
-    <a class="brand" href="#home"><span class="brand-mark">OA</span><span class="brand-text">Launch Manifest</span></a>
+    <a class="brand" href="#home" aria-label="Flipline home"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="9" fill="var(--blue)"/><path d="M8.5 21.5l5-5.2 4 3.2 6-8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="10.6" r="2.9" fill="var(--sticker)"/></svg><span class="brand-text">Flipline</span></a>
     <nav class="nav" aria-label="Pages">
       <a href="#home" data-view="home">Home</a>
-      <a href="#plan" data-view="plan">90-day plan</a>
-      <a href="#deal" data-view="deal">Deal checker</a>
+      <a href="#plan" data-view="plan">Guide</a>
+      <a href="#deal" data-view="deal">Deals</a>
       <a href="#budget" data-view="budget">Budget</a>
-      <a href="#score" data-view="score">Scorecard</a>
+      <a href="#score" data-view="score">Progress</a>
       <a href="#playbook" data-view="playbook">Playbook</a>
       <a href="#team" data-view="team" id="teamLink" hidden>Team<span class="badge" id="onlineBadge" hidden>0</span></a>
     </nav>
-    <details class="looks" id="looks"><summary>Design</summary><div class="look-menu" id="lookMenu" role="group" aria-label="Choose a design"></div></details>
+    <div class="side-links"><a href="#help" data-view="help">Help</a><a href="#privacy" data-view="privacy">Privacy</a></div>
     <button type="button" class="me" id="meBtn" aria-label="Change your name"><span class="av" id="meAv">?</span><span><span id="meName">You</span> <span class="lvl" id="access">checking…</span></span></button>
   </div>
 </header>
@@ -793,7 +895,6 @@ body[data-look="warehouse"]{--nav-active:var(--sticker)} body[data-look="chart"]
       <div class="dh-ring" id="ring" aria-label="Tasks done"></div>
     </div>
 
-    <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Source on clearance</span><span>Check the numbers</span><span>Prep and label</span><span>Ship to Amazon</span><span>Get paid</span><span>Reinvest</span><span>Source on clearance</span><span>Check the numbers</span><span>Prep and label</span><span>Ship to Amazon</span><span>Get paid</span><span>Reinvest</span></div></div>
 
     <div class="dash-grid">
       <div class="tiles" id="tiles"></div>
@@ -947,6 +1048,47 @@ body[data-look="warehouse"]{--nav-active:var(--sticker)} body[data-look="chart"]
     </div>
   </section>
 
+  <!-- WELCOME (first visit) -->
+  <section class="page lp" id="view-welcome" hidden>
+    <div class="lp-hero">
+      <div class="lp-copy">
+        <a class="brand lp-brand" href="#welcome"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="9" fill="var(--blue)"/><path d="M8.5 21.5l5-5.2 4 3.2 6-8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="10.6" r="2.9" fill="var(--sticker)"/></svg><span class="brand-text">Flipline</span></a>
+        <h1>Start reselling in 90 days, one clear step at a time.</h1>
+        <p class="lp-lead">Flipline turns online arbitrage into a weekly plan: what to do this week, which deals are worth buying, and how your money grows from $0.</p>
+        <div class="lp-cta"><button type="button" class="btn bright big" id="lpStart">Start my 90 days</button><a class="btn ghost big" href="#lp-how">See how it works</a></div>
+        <p class="small muted" id="lpNote">Takes about a minute. No account, no credit card.</p>
+      </div>
+      <div class="lp-preview" aria-hidden="true">
+        <div class="lpp-head"><span>Good evening, Ana</span><b>Week 4 of 13</b></div>
+        <div class="lpp-tiles"><div><span>Sales, last 4 wks</span><b>$612</b><i style="width:61%"></i></div><div><span>Profit</span><b>$164</b><i style="width:44%;background:var(--c-profit)"></i></div><div><span>Guide</span><b>14/38</b><i style="width:37%"></i></div></div>
+        <svg class="lpp-chart" viewBox="0 0 300 110" preserveAspectRatio="none"><path d="M0 104 L60 98 L120 80 L180 62 L240 40 L300 20" fill="none" stroke="var(--ink-2)" stroke-width="1.5" stroke-dasharray="5 5" opacity=".6"/><path d="M0 104 L60 94 L120 76 L180 58 L215 46" fill="none" stroke="var(--c-sales)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 104 L60 101 L120 95 L180 88 L215 84" fill="none" stroke="var(--c-profit)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="215" cy="46" r="5" fill="var(--c-sales)"/></svg>
+        <div class="lpp-sticker">Buy<small>67% ROI</small></div>
+      </div>
+    </div>
+    <div class="lp-features">
+      <div class="lpf"><span class="lpf-ico" data-icon="plan"></span><h3>A weekly guide</h3><p>38 tasks across 13 weeks, each with the exact steps, time, cost and links.</p></div>
+      <div class="lpf"><span class="lpf-ico" data-icon="deal"></span><h3>A deal checker</h3><p>Enter two prices and see Buy, Close or Pass before you spend a dollar.</p></div>
+      <div class="lpf"><span class="lpf-ico" data-icon="score"></span><h3>Your progress from $0</h3><p>Log each week and watch your sales and profit climb toward your goal.</p></div>
+    </div>
+    <div class="lp-how" id="lp-how">
+      <h2>How it works</h2>
+      <ol class="lp-steps"><li><b>Answer 6 quick questions</b><span>Your budget, categories and goal shape your dashboard.</span></li><li><b>Follow this week's tasks</b><span>Open any task for step-by-step instructions.</span></li><li><b>Log your numbers each week</b><span>Your progress graph and goal pace update on their own.</span></li></ol>
+      <button type="button" class="btn bright big" id="lpStart2">Start my 90 days</button>
+    </div>
+  </section>
+
+  <!-- PRIVACY -->
+  <section class="page doc" id="view-privacy" hidden>
+    <div class="page-head"><h2>Privacy</h2><p id="pvLead">What Flipline saves, where it lives, and who can see it.</p></div>
+    <div class="panel pad doc-body" id="pvBody"></div>
+  </section>
+
+  <!-- HELP -->
+  <section class="page doc" id="view-help" hidden>
+    <div class="page-head"><h2>Help</h2><p>Quick answers to common questions about Flipline and online arbitrage.</p></div>
+    <div class="faq" id="faq"></div>
+  </section>
+
   <!-- TEAM (owners only) -->
   <section class="page" id="view-team" hidden>
     <div class="page-head"><h2>Team</h2><p>Who's on the site right now, everyone who has opened it, and what they did. Only you and other Editors can see this page.</p></div>
@@ -999,7 +1141,8 @@ body[data-look="warehouse"]{--nav-active:var(--sticker)} body[data-look="chart"]
 
   <footer class="foot">
     <span><span class="dot" id="saveDot"></span><span id="saveText">Connecting…</span></span>
-    <span>Shortcuts: <kbd>⌘K</kbd> command bar, <kbd>1</kbd>–<kbd>6</kbd> pages, <kbd>L</kbd> log a week, <kbd>/</kbd> search the guide. Fees are estimates as of December 2026.</span>
+    <span class="foot-links"><a href="#help">Help</a><a href="#privacy">Privacy</a><span class="kbd-hint">Press <kbd>⌘K</kbd> to jump anywhere</span></span>
+    <p class="disclaimer">Flipline is an independent guide and is not affiliated with, endorsed by, or sponsored by Amazon. Fees, prices and goals are estimates as of December 2026 and are not financial, legal or tax advice. Check current rules and fees in Seller Central.</p>
   </footer>
 </main>
 
@@ -1182,6 +1325,7 @@ function finishWiz(){var n=(wiz.ans.name||me.name||"").slice(0,40),first=!me.nam
   if(vData)vData.profile=me.profile;
   setAccess();sayHere();renderAll();
   if(vRef&&!started)beginSession();else touch({name:n,action:first?"Added their name":hadProfile?"Updated their answers":"Answered the welcome questions"});
+  logVisit(first);if(first)location.hash="home";route();
   toast(first||!hadProfile?"You're all set, "+firstName(n)+".":"Answers saved.")}
 $("meBtn").addEventListener("click",function(){askName(true,0)});
 
@@ -1266,7 +1410,7 @@ function allWeeks(){var a=[];MONTHS.forEach(function(m){m.weeks.forEach(function
 function doneIn(wk){return wk.tasks.filter(function(_,i){return state.checks[tid(wk.w,i)]}).length}
 function taskRow(wk,i){
   var id=tid(wk.w,i),c=state.checks[id],cb=el("input",{type:"checkbox",id:"cb-"+id,"data-edit":""});cb.checked=!!c;cb.disabled=!canEdit();
-  cb.addEventListener("change",function(){if(!canEdit()){cb.checked=!cb.checked;return}if(cb.checked){state.checks[id]={by:(me.name||"Someone").slice(0,40),at:Date.now()};touch({action:"Checked off “"+wk.tasks[i]+"”"});toast(mode==="edit"?"Marked done. Everyone on the team can see it.":"Marked done. Saved in this browser.")}else{delete state.checks[id];touch({action:"Unchecked “"+wk.tasks[i]+"”"});toast("Marked not done.")}lastToggled=cb.checked?id:null;persist();renderAll();lastToggled=null;if(cb.checked&&doneIn(wk)===wk.tasks.length){toast("Week "+wk.w+" complete!");burst()}});
+  cb.addEventListener("change",function(){if(!canEdit()){cb.checked=!cb.checked;return}if(cb.checked){state.checks[id]={by:(me.name||"Someone").slice(0,40),at:Date.now()};touch({action:"Checked off “"+wk.tasks[i]+"”"});toast(mode==="edit"?"Marked done. Everyone on the team can see it.":"Marked done. Saved in this browser.")}else{delete state.checks[id];touch({action:"Unchecked “"+wk.tasks[i]+"”"});toast("Marked not done.")}lastToggled=cb.checked?id:null;persist();renderAll();lastToggled=null;if(cb.checked&&doneIn(wk)===wk.tasks.length){toast("Week "+wk.w+" complete. Nice work.")}});
   if(lastToggled===id&&c)cb.classList.add("pop");
   var meta=c&&typeof c==="object"&&typeof c.by==="string"?el("span",{class:"task-meta",text:"Done by "+c.by.slice(0,40)+(c.at?", "+new Date(c.at).toLocaleDateString("en-US",{month:"short",day:"numeric"}):"")}):null;
   var g=GUIDE[id];
@@ -1383,8 +1527,53 @@ $("logForm").addEventListener("submit",function(e){e.preventDefault();if(!canEdi
   if(after>=goal&&before<goal){toast("Sales goal reached. Nice work!");burst()}else toast("Week "+w+" saved.")});
 // confetti burst in the palette (skipped for reduced motion)
 function burst(){if(reduced())return;var cv=$("fx"),cx=cv.getContext("2d"),W=cv.width=innerWidth*devicePixelRatio,H=cv.height=innerHeight*devicePixelRatio,cols=["#FFD60A","#2F6BFF","#FF3D81","#8BE000"],ps=[];
-  for(var i=0;i<140;i++)ps.push({x:W/2,y:H*.35,vx:(Math.random()-.5)*22*devicePixelRatio,vy:(-Math.random()*18-6)*devicePixelRatio,r:(4+Math.random()*5)*devicePixelRatio,c:cols[i%4],a:Math.random()*6,s:(Math.random()-.5)*.3});
+  for(var i=0;i<60;i++)ps.push({x:W/2,y:H*.35,vx:(Math.random()-.5)*22*devicePixelRatio,vy:(-Math.random()*18-6)*devicePixelRatio,r:(4+Math.random()*5)*devicePixelRatio,c:cols[i%4],a:Math.random()*6,s:(Math.random()-.5)*.3});
   var t0=performance.now();(function frame(t){var k=(t-t0)/1600;cx.clearRect(0,0,W,H);if(k>=1)return;ps.forEach(function(p){p.vy+=.55*devicePixelRatio;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.s;cx.save();cx.globalAlpha=1-k;cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore()});requestAnimationFrame(frame)})(t0)}
+
+
+// ---- usage log (public site only): first name + random device id + time; nothing else ----
+function usageOn(){var c=window.FBA_USAGE;if(!PUBLIC||!c||!c.url||!c.key)return false;try{return localStorage.getItem("fba-share")!=="off"}catch(e){return false}}
+function deviceId(){try{var id=localStorage.getItem("fba-device");if(!id){var a=new Uint8Array(6);crypto.getRandomValues(a);id="d-"+Array.from(a,function(b){return b.toString(16).padStart(2,"0")}).join("");localStorage.setItem("fba-device",id)}return id}catch(e){return null}}
+function logVisit(force){if(!usageOn()||!me.name)return;var last=0;try{last=Number(localStorage.getItem("fba-lastping")||0)}catch(e){}if(!force&&Date.now()-last<30*60*1000)return;var id=deviceId();if(!id)return;
+  var c=window.FBA_USAGE;fetch(c.url+"/rest/v1/visits",{method:"POST",keepalive:true,headers:{"apikey":c.key,"Authorization":"Bearer "+c.key,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify({device_id:id,first_name:firstName(me.name)||null})}).then(function(r){if(r.ok)try{localStorage.setItem("fba-lastping",String(Date.now()))}catch(e){}}).catch(function(){})}
+document.addEventListener("visibilitychange",function(){if(!document.hidden)logVisit(false)});
+
+
+// ---- Flipline shell: icons, landing, privacy, help ----
+var ICONS={home:'<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/>',plan:'<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 9l2 2 4-4M8 16h8"/>',deal:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',budget:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/>',score:'<path d="M4 19h16M6 15l4-4 3 3 5-6"/>',playbook:'<path d="M5 4h10a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4z"/><path d="M9 9h6"/>',team:'<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M21 20a5 5 0 0 0-3.5-4.8"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.5M12 17h.01"/>',privacy:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>'};
+function iconSVG(k){return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[k]||"")+'</svg>'}
+document.querySelectorAll(".nav a[data-view],.side-links a[data-view]").forEach(function(a){a.insertAdjacentHTML("afterbegin",iconSVG(a.dataset.view))});
+document.querySelectorAll("[data-icon]").forEach(function(n){n.innerHTML=iconSVG(n.dataset.icon)});
+function startOnboarding(){askName(true,0)}
+$("lpStart").addEventListener("click",startOnboarding);$("lpStart2").addEventListener("click",startOnboarding);
+var FAQ=[["What is online arbitrage?","Buying products for less at online stores like Walmart or Target, often on clearance, and reselling them on Amazon for more. Flipline's guide walks you through it week by week."],
+ ["Is it legal?","Yes. Reselling new, genuine products you bought is legal. Some brands and categories need Amazon's approval first, which the guide covers in weeks 2 and 8. Always keep your receipts."],
+ ["How much money do I need?","Most people start with $500 to $2,000. The Budget page has a Lean plan around $950 and a Recommended plan around $2,200, and most of that is inventory you earn back."],
+ ["Do I need an LLC or a business license?","Not to start. In Texas you'll want a free sales tax permit so you can buy inventory tax-free. Week 1 of the guide shows how. Many sellers form an LLC later, once sales are steady."],
+ ["How long until I make money?","Expect month 1 to be about setup and learning. First sales usually come in weeks 4 to 6, after your first shipment is checked in at Amazon."],
+ ["How does the deal checker decide Buy or Pass?","It subtracts Amazon's referral fee, the FBA fee, shipping and your cost, then checks that profit is at least $3 and return on cost is at least 30%. You still need to check sales rank and restrictions yourself."],
+ ["Where is my data saved?",null],
+ ["What if I clear my browser or switch devices?",null]];
+function renderHelp(){var f=$("faq");f.textContent="";FAQ.forEach(function(q,i){var a=q[1];if(i===6)a=PUBLIC?"Everything you enter (tasks, deals, money, answers) is saved only in this browser on this device. See the Privacy page for details.":"Your team's progress is saved to this shared workspace so everyone you work with sees the same board. See the Privacy page for details.";if(i===7)a=PUBLIC?"Your progress lives in this browser, so clearing site data erases it, and a different device starts fresh. Use the same browser each time.":"Shared progress stays in the workspace. Your name and design choices are remembered per browser.";f.appendChild(el("details",null,[el("summary",{text:q[0]}),el("p",{text:a})]))})}
+function renderPrivacy(){var b=$("pvBody");b.textContent="";var on=!!(window.FBA_USAGE&&window.FBA_USAGE.url);
+  function h(t){b.appendChild(el("h3",{text:t}))}function ul(items){b.appendChild(el("ul",null,items.map(function(t){return el("li",{text:t})})))}
+  if(PUBLIC){
+    h("What stays on your device");ul(["Your tasks, deals, budget, spending and weekly numbers.","Your answers to the welcome questions.","Your name. It is used for your greeting."]);
+    b.appendChild(el("p",{text:"None of that is sent anywhere. Flipline has no accounts and no ads, and nothing is sold."}));
+    h("What the developer can see");
+    if(on){ul(["Your first name, a random device ID, and the times you open Flipline.","That's it. Not your tasks, deals, money, answers, or anything you type."]);
+      var cb=el("input",{type:"checkbox",id:"shareSw","aria-label":"Share my visits with the developer"});try{cb.checked=localStorage.getItem("fba-share")!=="off"}catch(e){cb.checked=true}
+      cb.addEventListener("change",function(){try{localStorage.setItem("fba-share",cb.checked?"on":"off")}catch(e){}toast(cb.checked?"Visit sharing turned on.":"Visit sharing turned off.")});
+      b.appendChild(el("div",{class:"doc-row"},[el("span",null,[el("b",{text:"Share my visits"}),el("br"),el("span",{class:"small muted",text:"Lets the developer see your first name and how often you visit."})]),el("label",{class:"switch"},[cb,el("span")])]))}
+    else b.appendChild(el("p",{text:"Nothing. Flipline does not track you."}));
+    h("Erase your data");b.appendChild(el("p",{text:"This deletes everything Flipline saved in this browser and starts you over. It can't be undone."}));
+    var er=el("button",{type:"button",class:"btn danger",text:"Erase everything on this device"}),armed=false;
+    er.addEventListener("click",function(){if(!armed){armed=true;er.textContent="Click again to erase for good";setTimeout(function(){armed=false;er.textContent="Erase everything on this device"},4000);return}try{["fba-manifest","fba-deals","fba-name","fba-profile","fba-deal","fba-look","fba-share","fba-lastping","fba-device"].forEach(function(k){localStorage.removeItem(k)})}catch(e){}location.hash="welcome";location.reload()});
+    b.appendChild(er)}
+  else{
+    h("What this workspace shares");ul(["Tasks, deals, budget, spending and weekly numbers are shared with everyone who has edit access, so you all see one board.","Your name shows next to tasks you finish and in the activity feed."]);
+    h("What owners can see");ul(["Owners and Editors can see a Team page with each person's name, welcome answers, and when they visited.","Nobody outside the people this workspace is shared with can open it."])}
+}
 
 // ---- command bar (Cmd/Ctrl+K) ----
 var cmdSel=0,cmdItems=[];
@@ -1392,7 +1581,7 @@ function cmdCommands(){var pages=[["home","Go to Home"],["plan","Go to the 90-da
   var out=pages.map(function(p,i){return {label:p[1],hint:String(i+1),run:function(){location.hash=p[0]}}});
   if(me.admin)out.push({label:"Go to Team",hint:"",run:function(){location.hash="team"}});
   if(canEdit()){out.push({label:"Log this week's numbers",hint:"L",run:function(){openLog()}});out.push({label:"Check a new deal",hint:"",run:function(){location.hash="deal";setTimeout(function(){$("dName").focus();$("dName").select()},60)}});out.push({label:"Save the current deal",hint:"",run:function(){$("saveDeal").click()}});out.push({label:"Log money spent",hint:"",run:function(){location.hash="budget";setTimeout(function(){$("sp-inv").focus()},60)}})}
-  out.push({label:"Change design",hint:"",run:function(){$("looks").open=true;$("looks").querySelector("summary").focus()}});
+  out.push({label:"Help and FAQ",hint:"",run:function(){location.hash="help"}});out.push({label:"Privacy",hint:"",run:function(){location.hash="privacy"}});
   out.push({label:"Change your name",hint:"",run:function(){askName(!!me.name)}});
   allWeeks().forEach(function(x){x.wk.tasks.forEach(function(t,i){out.push({label:t,hint:"Week "+x.wk.w+(state.checks[tid(x.wk.w,i)]?", done":""),task:true,run:function(){goToGuide(tid(x.wk.w,i),x.wk.w)}})})});
   return out}
@@ -1662,20 +1851,20 @@ var LOOKS=[
  {id:"vivid",name:"Vivid night",desc:"Black stage, lime and hot pink",sw:"linear-gradient(135deg,#0B0D0C 50%,#D4F53C 50% 75%,#E8338A 75%)"}
 ];
 function applyLook(id){if(!LOOKS.some(function(l){return l.id===id}))id="clearance";if(id==="clearance")document.body.removeAttribute("data-look");else document.body.setAttribute("data-look",id);document.querySelectorAll("#lookMenu button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.look===id))})}
-LOOKS.forEach(function(l){var b=el("button",{type:"button","data-look":l.id},[el("span",{class:"sw",style:"background:"+l.sw}),el("span",null,[l.name,el("small",{text:l.desc})])]);b.addEventListener("click",function(){applyLook(l.id);try{localStorage.setItem("fba-look",l.id)}catch(e){}$("looks").open=false});$("lookMenu").appendChild(b)});
+LOOKS.forEach(function(l){var b=el("button",{type:"button","data-look":l.id},[el("span",{class:"sw",style:"background:"+l.sw}),el("span",null,[l.name,el("small",{text:l.desc})])]);b.addEventListener("click",function(){applyLook(l.id);try{localStorage.setItem("fba-look",l.id)}catch(e){}$("looks").open=false});if($("lookMenu"))$("lookMenu").appendChild(b)});
 var savedLook="clearance";try{savedLook=localStorage.getItem("fba-look")||"clearance"}catch(e){}
-applyLook(savedLook);
-document.addEventListener("click",function(e){var d=$("looks");if(d.open&&!d.contains(e.target))d.open=false});
-document.addEventListener("keydown",function(e){if(e.key==="Escape")$("looks").open=false});
+applyLook("clearance");
 
-var VIEWS=["home","plan","deal","budget","score","playbook","team"];
-function route(){var h=(location.hash||"").slice(1);if(VIEWS.indexOf(h)<0||(h==="team"&&!me.admin))h="home";if(h!==curPage){curPage=h;touch({page:h});sayHere()}if(h==="team")renderTeam();VIEWS.forEach(function(v){$("view-"+v).hidden=v!==h});document.querySelectorAll(".nav a").forEach(function(a){if(a.dataset.view===h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});window.scrollTo(0,0)}
+
+
+var VIEWS=["home","plan","deal","budget","score","playbook","team","welcome","privacy","help"];
+function route(){var h=(location.hash||"").slice(1);if(VIEWS.indexOf(h)<0||(h==="team"&&!me.admin))h="home";if(!me.name&&(h==="home"||h==="welcome"))h="welcome";else if(me.name&&h==="welcome")h="home";document.body.classList.toggle("on-welcome",h==="welcome");if(h==="privacy")renderPrivacy();if(h==="help")renderHelp();if(h!==curPage){curPage=h;touch({page:h});sayHere()}if(h==="team")renderTeam();VIEWS.forEach(function(v){$("view-"+v).hidden=v!==h});document.querySelectorAll(".nav a,.side-links a").forEach(function(a){if(a.dataset.view===h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});window.scrollTo(0,0)}
 window.addEventListener("hashchange",function(){route()});
 var _route=route;route=function(){_route();moveInd();reveal(curPage);if(curPage==="score"){chartDrawn=false;renderChart()}};
 $("startDate").addEventListener("change",function(){if(!canEdit()||!$("startDate").value)return;state.start=$("startDate").value;persist();renderAll();touch({action:"Set Day 1 to "+state.start})});
 
 function publicCopy(){
-  if(!PUBLIC)return;document.body.classList.add("public");$("wizPrivacy").textContent="Your name and answers stay in this browser. Nobody else can see them.";$("access").textContent="";if(!me.name||!me.profile)setTimeout(function(){askName(false,me.name?1:0)},1200);
+  if(!PUBLIC)return;document.body.classList.add("public");$("wizPrivacy").textContent=window.FBA_USAGE&&window.FBA_USAGE.url?"Flipline's developer sees only your first name and how often you open the app. Your answers, tasks, deals and money stay on this device.":"Your name and answers stay in this browser. Nobody else can see them.";$("access").textContent="";if(me.name&&!me.profile)setTimeout(function(){askName(false,1)},1200);
   $("planIntro").textContent="Thirteen weeks in three phases. Open any task to see how long it takes, what it costs, the exact steps, and a tip. Tick the box when it\u2019s done. Your progress saves in this browser, so go at your own pace.";
   $("dealsIntro").textContent="Deals you saved from the checker, kept in this browser. Click a product name to load it back into the checker.";
   $("budgetIntro").textContent="Most of the money goes into inventory, and you get it back as items sell. Switch tiers to compare, and log what you actually spend to see what\u2019s left.";
@@ -1689,7 +1878,7 @@ var REVEAL_SEL=".page-head,.guide-tools,.month-side,.week,.panel,.rung,.vid,.cal
 var revealed={};
 var rio=(!RM&&"IntersectionObserver" in window)?new IntersectionObserver(function(es){var i=0;es.forEach(function(e){if(!e.isIntersecting)return;var t=e.target;t.style.setProperty("--d",Math.min(i++,6)*70+"ms");t.classList.add("r-in");rio.unobserve(t);setTimeout(function(){t.classList.remove("r-wait","r-in");t.style.removeProperty("--d")},1500)})},{rootMargin:"0px 0px -8% 0px",threshold:0.06}):null;
 function reveal(view){if(!rio||revealed[view])return;revealed[view]=true;var scope=$("view-"+view);if(!scope)return;scope.querySelectorAll(REVEAL_SEL).forEach(function(e){if(e.closest(".hero"))return;if(e.parentElement&&e.parentElement.closest(".r-wait"))return;e.classList.add("r-wait");rio.observe(e)})}
-function moveInd(){var nav=document.querySelector(".nav");if(!nav)return;var a=nav.querySelector('a[aria-current="page"]');var ind=nav.querySelector(".nav-ind");if(!ind){ind=el("span",{class:"nav-ind","aria-hidden":"true"});nav.insertBefore(ind,nav.firstChild)}if(!a||!a.offsetWidth){nav.classList.remove("has-ind");return}ind.style.width=a.offsetWidth+"px";ind.style.transform="translateX("+a.offsetLeft+"px)";nav.classList.add("has-ind")}
+function moveInd(){var nav=document.querySelector(".nav");if(!nav)return;nav.classList.remove("has-ind");return;var a=nav.querySelector('a[aria-current="page"]');var ind=nav.querySelector(".nav-ind");if(!ind){ind=el("span",{class:"nav-ind","aria-hidden":"true"});nav.insertBefore(ind,nav.firstChild)}if(!a||!a.offsetWidth){nav.classList.remove("has-ind");return}ind.style.width=a.offsetWidth+"px";ind.style.transform="translateX("+a.offsetLeft+"px)";nav.classList.add("has-ind")}
 window.addEventListener("resize",function(){moveInd()});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(moveInd);
 function countUp(node,to,fmt,dur,delay){if(RM||!node||!isFinite(to)||to<=0)return;var t0=null;setTimeout(function(){function step(t){if(t0===null)t0=t;var k=Math.min(1,(t-t0)/dur),e=1-Math.pow(2,-10*k);node.textContent=fmt(k>=1?to:to*e);if(k<1)requestAnimationFrame(step)}requestAnimationFrame(step)},delay||0)}
@@ -1709,9 +1898,9 @@ renderAll();renderDeal();renderPlaybook();route();if(curPage==="home")playIntro(
 // shared store: everyone with edit access works on one board
 (async function(){
   var hasClaude=!PUBLIC&&window.claude&&typeof window.claude.use==="function";
-  if(!hasClaude){mode="local";try{var ls=localStorage.getItem("fba-manifest");if(ls)state=merge(JSON.parse(ls));var ld=JSON.parse(localStorage.getItem("fba-deals")||"[]");if(Array.isArray(ld))deals=ld}catch(e){}renderDeals();renderAll();publicCopy();setSave(true,PUBLIC?"Your progress is saved in this browser. Clearing your browser data erases it.":"Preview outside Claude. Changes stay in this browser");return}
+  if(!hasClaude){mode="local";try{var ls=localStorage.getItem("fba-manifest");if(ls)state=merge(JSON.parse(ls));var ld=JSON.parse(localStorage.getItem("fba-deals")||"[]");if(Array.isArray(ld))deals=ld}catch(e){}renderDeals();renderAll();publicCopy();setTimeout(function(){logVisit(false)},1500);setSave(true,PUBLIC?"Your progress is saved in this browser. Clearing your browser data erases it.":"Preview outside Claude. Changes stay in this browser");return}
   var db=null;try{db=await window.claude.use("db")}catch(e){}
-  if(!db){mode="view";renderAll();setSave(false,"Sign in with an account that has access to make changes");if(!me.name)askName(false,0);return}
+  if(!db){mode="view";renderAll();setSave(false,"Sign in with an account that has access to make changes");route();return}
   var can=null,user=null;try{user=await window.claude.use("user");if(user){if(typeof user.can==="function")can=await user.can("data.write");if(typeof user.canEdit==="function")me.admin=!!(await user.canEdit());if(typeof user.id==="function")me.id=await user.id()}}catch(e){}
   mode=can===false?"view":"edit";renderAll();route();
   dealsColl=db.collection("deals");
@@ -1721,7 +1910,7 @@ renderAll();renderDeal();renderPlaybook();route();if(curPage==="home")playIntro(
     vRef=db.doc("visitors/"+me.id);vCan=mode==="edit";
     try{var vs=await vRef.get();if(vs.exists){var d=vs.data();vData={name:typeof d.name==="string"?d.name:"",first:d.first,count:d.count,sessions:d.sessions,profile:cleanProfile(d.profile)};if(!me.profile&&vData.profile){me.profile=vData.profile;try{localStorage.setItem("fba-profile",JSON.stringify(me.profile))}catch(er){}}if(!me.name&&vData.name){me.name=vData.name;try{localStorage.setItem("fba-name",me.name)}catch(er){}}}}catch(e){}
   }
-  if(me.name){if(vRef)beginSession();if(!me.profile)setTimeout(function(){askName(false,1)},900)}else askName(false,0);
+  if(me.name){if(vRef)beginSession();route();if(!me.profile)setTimeout(function(){askName(false,1)},900)}else route();
   setAccess();
   // owners see everyone's visit records
   if(me.admin){db.collection("visitors").onSnapshot(function(s){visitors=s.docs.map(function(d){var o=Object.assign({},d.data());o.id=d.id;return o});renderTeam()},function(){})}
