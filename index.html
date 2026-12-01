@@ -5,10 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Flipline</title>
 <meta name="description" content="A free 90-day guide to starting an Amazon online arbitrage business: weekly steps, a deal checker, budget and scorecard.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#F3F5FC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0F24" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%272%27 y=%272%27 width=%2728%27 height=%2728%27 rx=%279%27 fill=%27%232F6BFF%27/%3E%3Cpath d=%27M8.5 21.5l5-5.2 4 3.2 6-8%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3Ccircle cx=%2724%27 cy=%2710.6%27 r=%272.9%27 fill=%27%23FFD60A%27/%3E%3C/svg%3E">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;800&family=Saira+Stencil+One&family=Barlow:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Archivo+Black&family=Archivo:wght@400;500;600;700&family=Caveat:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: a small website (top bar + hash pages), left-aligned on a 1120px column. The clearance price sticker is the one loud thing; everything else is quiet paper and ink. */
 :root{
@@ -1151,6 +1155,8 @@ body[data-look="warehouse"]{--nav-active:var(--sticker)} body[data-look="chart"]
 (function(){
 "use strict";
 var PUBLIC=window.FBA_PUBLIC===true;
+// Backup files carry a version so a later Flipline can convert old backups. Device ID and ping time stay per device.
+var BACKUP_VERSION=1,BACKUP_KEYS=["fba-manifest","fba-deals","fba-name","fba-profile","fba-deal","fba-look","fba-share"];
 var MONTHS=[
  {name:"Month 1",title:"Setup and first buys",goal:"An approved account and your first 15–25 units checked in at Amazon.",weeks:[
   {w:1,title:"Paperwork",tasks:["Open a separate business checking account and card","Apply for a Texas sales tax permit (Comptroller, free)","Sign up for Seller Central, Professional plan. Do it now, since verification takes 1–3 weeks","Build your tracking spreadsheet: date, item, ASIN, store, cost, units, price, fees, profit, ROI"]},
@@ -1554,7 +1560,7 @@ var FAQ=[["What is online arbitrage?","Buying products for less at online stores
  ["How does the deal checker decide Buy or Pass?","It subtracts Amazon's referral fee, the FBA fee, shipping and your cost, then checks that profit is at least $3 and return on cost is at least 30%. You still need to check sales rank and restrictions yourself."],
  ["Where is my data saved?",null],
  ["What if I clear my browser or switch devices?",null]];
-function renderHelp(){var f=$("faq");f.textContent="";FAQ.forEach(function(q,i){var a=q[1];if(i===6)a=PUBLIC?"Everything you enter (tasks, deals, money, answers) is saved only in this browser on this device. See the Privacy page for details.":"Your team's progress is saved to this shared workspace so everyone you work with sees the same board. See the Privacy page for details.";if(i===7)a=PUBLIC?"Your progress lives in this browser, so clearing site data erases it, and a different device starts fresh. Use the same browser each time.":"Shared progress stays in the workspace. Your name and design choices are remembered per browser.";f.appendChild(el("details",null,[el("summary",{text:q[0]}),el("p",{text:a})]))})}
+function renderHelp(){var f=$("faq");f.textContent="";FAQ.forEach(function(q,i){var a=q[1];if(i===6)a=PUBLIC?"Everything you enter (tasks, deals, money, answers) is saved only in this browser on this device. See the Privacy page for details.":"Your team's progress is saved to this shared workspace so everyone you work with sees the same board. See the Privacy page for details.";if(i===7)a=PUBLIC?"Your progress lives in this browser, so clearing site data erases it, and a different device starts fresh. To move or protect it, download a backup on the Privacy page and restore it on the other device.":"Shared progress stays in the workspace. Your name and design choices are remembered per browser.";f.appendChild(el("details",null,[el("summary",{text:q[0]}),el("p",{text:a})]))})}
 function renderPrivacy(){var b=$("pvBody");b.textContent="";var on=!!(window.FBA_USAGE&&window.FBA_USAGE.url);
   function h(t){b.appendChild(el("h3",{text:t}))}function ul(items){b.appendChild(el("ul",null,items.map(function(t){return el("li",{text:t})})))}
   if(PUBLIC){
@@ -1566,6 +1572,18 @@ function renderPrivacy(){var b=$("pvBody");b.textContent="";var on=!!(window.FBA
       cb.addEventListener("change",function(){try{localStorage.setItem("fba-share",cb.checked?"on":"off")}catch(e){}toast(cb.checked?"Visit sharing turned on.":"Visit sharing turned off.")});
       b.appendChild(el("div",{class:"doc-row"},[el("span",null,[el("b",{text:"Share my visits"}),el("br"),el("span",{class:"small muted",text:"Lets the developer see your first name and how often you visit."})]),el("label",{class:"switch"},[cb,el("span")])]))}
     else b.appendChild(el("p",{text:"Nothing. Flipline does not track you."}));
+    h("Back up your progress");b.appendChild(el("p",{text:"Save a backup file, then open it here on another phone, computer or browser to carry your progress over."}));
+    var bk=el("button",{type:"button",class:"btn",text:"Download a backup"}),rs=el("button",{type:"button",class:"btn ghost",text:"Restore from a backup"}),pick=el("input",{type:"file",accept:".json,application/json",hidden:""});
+    bk.addEventListener("click",function(){var data={};try{BACKUP_KEYS.forEach(function(k){var v=localStorage.getItem(k);if(v!==null)data[k]=v})}catch(e){}
+      var a=el("a",{href:URL.createObjectURL(new Blob([JSON.stringify({app:"flipline",version:BACKUP_VERSION,saved:new Date().toISOString(),data:data},null,1)],{type:"application/json"})),download:"flipline-backup-"+new Date().toISOString().slice(0,10)+".json"});
+      document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},10000);toast("Backup saved. Keep the file somewhere safe.")});
+    rs.addEventListener("click",function(){pick.value="";pick.click()});
+    pick.addEventListener("change",function(){var f=pick.files&&pick.files[0];if(!f)return;f.text().then(function(t){var o=JSON.parse(t);
+      if(!o||o.app!=="flipline"||!o.data||typeof o.data!=="object"){toast("That file isn't a Flipline backup.");return}
+      if(o.version>BACKUP_VERSION){toast("That backup is from a newer Flipline. Reload the page and try again.");return}
+      if(!confirm("Replace your progress on this device with the backup from "+String(o.saved||"").slice(0,10)+"?"))return;
+      BACKUP_KEYS.forEach(function(k){localStorage.removeItem(k);if(typeof o.data[k]==="string")localStorage.setItem(k,o.data[k])});location.hash="home";location.reload()}).catch(function(){toast("That file couldn't be read.")})});
+    b.appendChild(el("div",{style:"display:flex;flex-wrap:wrap;gap:10px"},[bk,rs,pick]));
     h("Erase your data");b.appendChild(el("p",{text:"This deletes everything Flipline saved in this browser and starts you over. It can't be undone."}));
     var er=el("button",{type:"button",class:"btn danger",text:"Erase everything on this device"}),armed=false;
     er.addEventListener("click",function(){if(!armed){armed=true;er.textContent="Click again to erase for good";setTimeout(function(){armed=false;er.textContent="Erase everything on this device"},4000);return}try{["fba-manifest","fba-deals","fba-name","fba-profile","fba-deal","fba-look","fba-share","fba-lastping","fba-device"].forEach(function(k){localStorage.removeItem(k)})}catch(e){}location.hash="welcome";location.reload()});
@@ -1894,6 +1912,10 @@ function playIntro(){if(RM)return;var v=$("view-home");v.classList.add("intro");
   var pr=v.querySelector(".dh-ring circle.prog");if(pr){var end=pr.getAttribute("stroke-dashoffset");pr.style.transition="none";pr.setAttribute("stroke-dashoffset",pr.getAttribute("stroke-dasharray"));void pr.getBoundingClientRect();pr.style.transition="";setTimeout(function(){pr.setAttribute("stroke-dashoffset",end)},560)}}
 renderAll();renderDeal();renderPlaybook();route();if(curPage==="home")playIntro();
 
+
+// public site: keep working offline (sw.js), and once installed as an app ask the browser not to clear saved progress
+if(PUBLIC&&"serviceWorker" in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("sw.js").catch(function(){});
+if(PUBLIC&&navigator.storage&&navigator.storage.persist&&(matchMedia("(display-mode: standalone)").matches||navigator.standalone===true))navigator.storage.persist().catch(function(){});
 
 // shared store: everyone with edit access works on one board
 (async function(){
