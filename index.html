@@ -151,11 +151,25 @@ input:disabled{opacity:.6;cursor:not-allowed}
 .field .hint{font-size:13px;color:var(--ink-2)}
 .field.wide{grid-column:1/-1}
 .checks{grid-column:1/-1;border-top:1px solid var(--line-2);padding-top:14px}
+.fgroup{grid-column:1/-1;display:flex;flex-direction:column;gap:2px}
+.fgroup:not(:first-child){border-top:1px solid var(--line-2);padding-top:14px}
+.fgroup h3{font-size:17px}
+.fgroup p{font-size:13.5px;color:var(--ink-2)}
+.form select{background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0;width:100%;font:inherit}
+.form select:focus{border-color:var(--ink)}
+.lab-row{display:flex;align-items:center;gap:6px}
+.qhelp{position:relative;flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);background:none;color:var(--ink-2);font:inherit;font-size:13px;font-weight:700;line-height:1;padding:0;cursor:pointer;display:grid;place-items:center}
+.qhelp::before{content:"";position:absolute;inset:-9px}
+.qhelp:hover,.qhelp[aria-expanded="true"]{border-color:var(--ink-2);color:var(--ink)}
+.qhelp:focus-visible{outline:2.5px solid var(--link);outline-offset:2px}
+.more{font-size:13px;line-height:1.45;color:var(--ink);background:var(--line-2);border-radius:8px;padding:8px 10px;margin:0}
+.figs .more{margin-top:6px}
+.task .chk-note{display:inline-block;width:100%;font-size:12.5px;line-height:1.4;color:var(--ink-2);margin-top:2px}
 .receipt{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:26px 24px 30px;position:relative;
   -webkit-mask:radial-gradient(circle 7px at 50% 100%,transparent 6.5px,#000 7px) 0 0/18px 100% repeat-x;mask:radial-gradient(circle 7px at 50% 100%,transparent 6.5px,#000 7px) 0 0/18px 100% repeat-x}
 .receipt-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding-bottom:14px;border-bottom:1.5px dashed var(--line)}
 .verdict{font-family:var(--display);font-weight:800;font-size:34px;line-height:1;padding:8px 14px;border-radius:10px;transform:rotate(-4deg);white-space:nowrap}
-.verdict.buy{background:var(--good);color:#fff} .verdict.close{background:var(--sticker);color:var(--sticker-ink)} .verdict.pass{background:var(--bad);color:#fff}
+.verdict.buy{background:var(--good);color:#fff} .verdict.close{background:var(--sticker);color:var(--sticker-ink)} .verdict.pass{background:var(--bad);color:#fff} .verdict.idle{background:var(--line-2);color:var(--ink-2)}
 .lines{display:grid;grid-template-columns:1fr auto;gap:6px 16px;padding:16px 0;border-bottom:1.5px dashed var(--line);font-size:15px}
 .lines .tot{font-weight:700;font-size:17px;padding-top:6px;border-top:1px solid var(--line-2)}
 .figs{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px 0;border-bottom:1.5px dashed var(--line)}
@@ -216,6 +230,14 @@ tr.total td{border-top:1.5px solid var(--ink);font-weight:700}
 .seasons b{display:block;margin-bottom:2px}
 .fit{display:inline-block;font-size:13px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
 .fit.now{background:var(--good-bg);color:var(--good)} .fit.later{background:var(--line-2);color:var(--ink-2)}
+.prep-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.prep-card h4{font-family:var(--display);font-size:18px;margin:0 0 10px}
+.prep-card.tbl h4{padding:18px 18px 0}
+.prep-tip{padding:14px 18px;border-radius:12px;background:var(--sticker);color:var(--sticker-ink);font-size:15px;max-width:80ch}
+.prep-tip a{color:inherit;font-weight:700}
+.pc-vs th{width:120px;padding:10px 12px 10px 0;color:var(--ink);vertical-align:top}
+.pc-vs td{padding:10px 0;font-size:14.5px}
+@media (max-width:760px){.prep-grid{grid-template-columns:1fr}}
 .videos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .vid{display:flex;flex-direction:column;gap:10px;font-size:15px}
 .vid a{font-family:var(--display);font-weight:700;font-size:19px;line-height:1.2;color:var(--ink);text-decoration:underline;text-decoration-color:var(--sticker);text-decoration-thickness:3px;text-underline-offset:4px}
@@ -249,7 +271,7 @@ tr.total td{border-top:1.5px solid var(--ink);font-weight:700}
 .g-steps li::marker{font-weight:700;color:var(--ink-2)}
 .g-tip{padding:10px 14px;border-radius:10px;background:var(--good-bg);font-size:14.5px}
 .g-links{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14.5px;font-weight:600}
-.dfilter{align-self:flex-start}
+.dfilter{align-self:flex-start;max-width:100%;flex-wrap:wrap}
 .vpill{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
 .vpill.buy{background:var(--good-bg);color:var(--good)} .vpill.close{background:var(--warn-bg);color:var(--warn)} .vpill.pass{background:var(--bad-bg);color:var(--bad)}
 .dname{background:none;border:none;padding:0;font:inherit;font-weight:700;color:var(--ink);text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
@@ -473,7 +495,7 @@ body[data-look="notebook"] .task input:checked+span{text-decoration:none;backgro
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .tile{--tc:var(--blue);--tci:var(--blue);text-align:left;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px;cursor:pointer;min-width:0;position:relative}
 .tile:focus-visible{outline:2.5px solid var(--tci)}
-.tile .tl-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tile .tl-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;row-gap:4px}
 .tile .lbl{font-size:13.5px;font-weight:700;color:var(--ink-2);display:flex;align-items:center;gap:8px}
 .tile .dot{width:10px;height:10px;border-radius:3px;background:var(--tc);flex:none}
 .tile .val{font-family:var(--display);font-size:32px;font-weight:800;line-height:1;letter-spacing:-.01em}
@@ -586,19 +608,26 @@ body[data-look="vivid"] .seasons b{color:#FAFAF7}
 }
 
 
-.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .col{background:var(--line-2);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px;min-height:150px;border:2px dashed transparent}
 .col.over{border-color:var(--cc);background:color-mix(in srgb,var(--cc) 14%,var(--line-2))}
 .col-head{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:14px;padding:4px 6px;border-radius:10px;background:color-mix(in srgb,var(--cc) 28%,transparent)}
 .col-head b{font-family:var(--display);font-size:18px}
-.dcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px;cursor:grab;font-size:14px}
+.dcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px;cursor:grab;font-size:14px;min-width:0}
 .dcard:active{cursor:grabbing}
 .dcard.dragging{opacity:.45}
 .dcard .dc-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
-.dcard .dc-nums{display:flex;gap:12px;color:var(--ink-2);font-size:13px}
+.dcard .dc-nums{display:flex;flex-wrap:wrap;gap:12px;row-gap:4px;color:var(--ink-2);font-size:13px}
 .dcard .dc-nums b{color:var(--ink)}
 .dcard .dc-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--ink-2)}
 .col .empty-col{font-size:13px;color:var(--ink-2);padding:8px}
+.dcard .dc-units{font-size:13px;font-weight:600}
+.dcard .dc-act{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dcard .dc-act .dstatus{flex:1 1 120px;min-width:0}
+.dcard .dc-sell{padding:7px 12px;font-size:13.5px}
+.mbreak{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;font-size:15px}
+.mbreak span:nth-child(even){text-align:right;white-space:nowrap}
+.mbreak .tot{font-weight:700;padding-top:6px;border-top:1px solid var(--line)}
 .cmdk-wrap{place-items:start center;padding-top:12vh}
 .cmdk{width:min(560px,100%);background:var(--surface);color:var(--ink);border-radius:16px;box-shadow:0 30px 80px -20px rgba(0,0,0,.55);overflow:hidden;border:1px solid var(--line)}
 .cmdk input{width:100%;border:none;border-bottom:1px solid var(--line);border-radius:0;padding:16px 18px;font-size:17px;background:transparent}
@@ -608,6 +637,12 @@ body[data-look="vivid"] .seasons b{color:#FAFAF7}
 .cmd-item small{color:var(--ink-2);font-size:12.5px;white-space:nowrap}
 .cmd-item[aria-selected="true"]{background:color-mix(in srgb,var(--blue) 14%,transparent)}
 .cmd-hint{font-size:12px;color:var(--ink-2);padding:8px 16px;border-top:1px solid var(--line-2)}
+@media (hover:none){.cmd-hint,.cmd-key,.kbd-hint{display:none}}
+.cmdbtn{display:inline-grid;place-items:center;flex:none;width:36px;height:36px;padding:0;border-radius:50%;border:1.5px solid var(--line);background:none;color:var(--ink);cursor:pointer;font:inherit}
+.cmdbtn:hover{border-color:var(--ink)}
+.cmdbtn:focus-visible{outline:2.5px solid var(--link);outline-offset:2px}
+.cmdbtn-t{display:none}
+@media (pointer:coarse){.cmdbtn{width:44px;height:44px}}
 .tile .go{font-size:12.5px;font-weight:700;color:var(--tci);opacity:0;transform:translateY(4px);margin-top:-2px}
 @media (prefers-reduced-motion:no-preference){
   .tiles:hover .tile:not(:hover){opacity:.72}
@@ -620,6 +655,7 @@ body[data-look="vivid"] .seasons b{color:#FAFAF7}
   .cmdk-wrap:not([hidden]) .cmdk{animation:cardIn 260ms var(--ease-out)}
 }
 .tile:hover .go,.tile:focus-visible .go{opacity:1;transform:none}
+@media (max-width:1100px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){.board{grid-template-columns:1fr}}
 
 
@@ -652,6 +688,7 @@ body[data-look="warehouse"],body[data-look="chart"]{--c-sales:#5B8CFF;--c-profit
 .logact button:hover{border-color:var(--ink)}
 .logact button.confirm{border-color:var(--bad);color:var(--bad)}
 .logact button:disabled{opacity:.5;cursor:not-allowed}
+@media (pointer:coarse){.dx,.logact button,.seg button,.dstatus,.qhelp,.dcard button{min-height:44px;min-width:44px}.logact{gap:10px}.dfilter button{padding-inline:8px}}
 /* welcome questions */
 .wiz{width:min(520px,100%);gap:16px}
 .wiz-dots{display:flex;gap:6px}
@@ -687,6 +724,24 @@ body[data-look="warehouse"],body[data-look="chart"]{--c-sales:#5B8CFF;--c-profit
   .choice:active{transform:scale(.98)}
 }
 @media (max-width:560px){.choices{grid-template-columns:1fr}#chart{height:260px}.chart-totals b{font-size:24px}}
+/* the question box always fits the screen: the answers scroll, the buttons stay in view */
+.modal-card.wiz{max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px)}
+#wizBody{overflow-y:auto;min-height:0;flex:1 1 auto;overscroll-behavior:contain;margin-inline:-4px;padding-inline:4px}
+.wiz h2{line-height:1.12}
+.wiz .q-sub{margin-top:6px}
+.wiz-step{display:flex;flex-direction:column;gap:10px}
+.wiz-step>p{margin:0}
+@media (max-width:560px){
+  .modal{padding-block:10px}
+  .modal-card.wiz{padding:18px 16px;gap:10px;max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px)}
+  .wiz h2{font-size:21px}
+  .wiz .q-sub{font-size:13.5px;margin-top:0}
+  .wiz-step{gap:7px}
+  .choices{gap:6px}
+  .choice{padding:8px 12px;font-size:15px;min-height:42px}
+  #wizPrivacy{font-size:12px;padding:8px 10px}
+  .wiz-nav .btn{padding:10px 14px}
+}
 
 
 /* ===== Flipline brand shell: sidebar on desktop, tab bar on phones, line icons ===== */
@@ -716,6 +771,9 @@ body[data-look="warehouse"],body[data-look="chart"]{--c-sales:#5B8CFF;--c-profit
   body:not(.on-welcome) .side-links a:hover{background:var(--line-2);color:var(--ink)}
   body:not(.on-welcome) .side-links a[aria-current="page"]{background:var(--line-2);color:var(--ink)}
   body:not(.on-welcome) .me{justify-content:flex-start}
+  body:not(.on-welcome) .cmdbtn{display:flex;align-items:center;gap:8px;width:auto;height:auto;padding:8px 12px;border:none;border-radius:10px;color:var(--ink-2);font-weight:600;font-size:14px;margin-top:-16px}
+  body:not(.on-welcome) .cmdbtn:hover{background:var(--line-2);color:var(--ink)}
+  body:not(.on-welcome) .cmdbtn-t{display:inline}
   body:not(.on-welcome) main{padding-top:34px}
 }
 @media (max-width:759px){
@@ -777,6 +835,11 @@ body.on-welcome .bar{display:none}
 .faq summary::after{content:"+";font-size:20px;line-height:1;color:var(--ink-2)}
 .faq details[open] summary::after{content:"−"}
 .faq details p{padding:0 0 16px;color:var(--ink-2);max-width:68ch}
+.words-h{font-size:20px;margin-top:18px;scroll-margin-top:110px}
+.words{max-width:820px;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px 18px}
+.words dt{font-weight:700;font-size:16px;padding-top:12px}
+.words dd{margin:2px 0 0;padding-bottom:12px;color:var(--ink-2);max-width:68ch;border-bottom:1px solid var(--line-2)}
+.words dd:last-child{border-bottom:none}
 @media (prefers-reduced-motion:no-preference){
   .switch span{transition:left 200ms var(--ease-out)}
   .tiles:hover .tile:not(:hover){opacity:.86}
@@ -877,6 +940,7 @@ body[data-look="warehouse"]{--nav-active:var(--sticker)} body[data-look="chart"]
       <a href="#team" data-view="team" id="teamLink" hidden>Team<span class="badge" id="onlineBadge" hidden>0</span></a>
     </nav>
     <div class="side-links"><a href="#help" data-view="help">Help</a><a href="#privacy" data-view="privacy">Privacy</a></div>
+    <button type="button" class="cmdbtn" id="cmdBtn" aria-label="Search and jump"><span data-icon="search"></span><span class="cmdbtn-t">Search</span></button>
     <button type="button" class="me" id="meBtn" aria-label="Change your name"><span class="av" id="meAv">?</span><span><span id="meName">You</span> <span class="lvl" id="access">checking…</span></span></button>
   </div>
 </header>
@@ -893,7 +957,7 @@ body[data-look="warehouse"]{--nav-active:var(--sticker)} body[data-look="chart"]
         <div class="dh-actions">
           <button type="button" class="btn bright" id="logBtn" data-edit>Log this week</button>
           <a class="btn ghost-light" href="#deal">Check a deal</a>
-          <div class="start"><label for="startDate">Day 1</label><input type="date" id="startDate" data-edit><span class="small" id="dayLabel"></span></div>
+          <div class="start"><label for="startDate">Day 1 of your 90 days</label><input type="date" id="startDate" data-edit aria-describedby="startHint"><span class="small" id="dayLabel"></span><span class="small" id="startHint" style="flex-basis:100%;opacity:.85">Set this to the day you really start. It sets your current week and goal pace.</span></div>
         </div>
       </div>
       <div class="dh-ring" id="ring" aria-label="Tasks done"></div>
@@ -913,15 +977,15 @@ body[data-look="warehouse"]{--nav-active:var(--sticker)} body[data-look="chart"]
         <div class="side-head"><h3>Quick deal check</h3><a href="#deal" class="small" id="qOpen">Open full checker</a></div>
         <div class="quick-body">
           <div class="quick-form">
-            <div class="field"><label for="qCost">Store price ($)</label><input type="number" id="qCost" min="0" step="0.01" placeholder="8.99"></div>
-            <div class="field"><label for="qSell">Amazon price ($)</label><input type="number" id="qSell" min="0" step="0.01" placeholder="21.99"></div>
-            <p class="small muted" id="qMath">Uses the fees from the Deal checker.</p>
+            <div class="field"><label for="qCost">Store price ($)</label><input type="number" id="qCost" inputmode="decimal" min="0" step="0.01" placeholder="8.99"></div>
+            <div class="field"><label for="qSell">Amazon price ($)</label><input type="number" id="qSell" inputmode="decimal" min="0" step="0.01" placeholder="21.99"></div>
+            <p class="small muted" id="qMath">Uses the fees from the Deals page.</p>
           </div>
           <div class="qsticker idle" id="qSticker" aria-live="polite"><span class="q1" id="qV">Type</span><span class="q2" id="qP">2 prices</span></div>
         </div>
       </div>
       <div class="panel pad pipeline">
-        <div class="side-head"><h3>Deal pipeline</h3><a href="#deal" class="small">All deals</a></div>
+        <div class="side-head"><h3>Your saved deals</h3><a href="#deal" class="small">All deals</a></div>
         <div class="segbar" id="pipeBar"></div>
         <div class="pipe-legend" id="pipeLegend"></div>
         <p class="small muted" id="pipeBest"></p>
@@ -947,56 +1011,76 @@ body[data-look="warehouse"]{--nav-active:var(--sticker)} body[data-look="chart"]
 
   <!-- DEAL -->
   <section class="page" id="view-deal" hidden>
-    <div class="page-head"><h2>Should I buy it?</h2><p>Enter the store price and the Amazon Buy Box price. The fee defaults are typical for a small, light item. Copy the exact FBA fee from SellerAmp when you have it. Your current deal also shows on the home page.</p></div>
+    <div class="page-head"><h2>Should I buy it?</h2><p>Type the store price and the Amazon price. We fill in Amazon's fees for you. Tap ? next to any box to see what it means. <a href="#help" data-gowords>Words you'll see</a></p></div>
     <div class="deal">
       <form class="panel pad form" id="dealForm" autocomplete="off">
-        <div class="field wide"><label for="dName">Product</label><input type="text" id="dName" value="Example: 3-pack kitchen sponges"></div>
-        <div class="field"><label for="dCost">Store price ($)</label><input type="number" id="dCost" step="0.01" min="0" value="8.99"></div>
-        <div class="field"><label for="dSell">Amazon Buy Box ($)</label><input type="number" id="dSell" step="0.01" min="0" value="21.99"></div>
-        <div class="field"><label for="dRef">Referral fee (%)</label><input type="number" id="dRef" step="0.1" min="0" value="15"><span class="hint">15% in most categories</span></div>
-        <div class="field"><label for="dFba">FBA fee ($)</label><input type="number" id="dFba" step="0.01" min="0" value="3.86"><span class="hint">From SellerAmp or Amazon's Revenue Calculator</span></div>
-        <div class="field"><label for="dShip">Shipping to Amazon + prep ($ per unit)</label><input type="number" id="dShip" step="0.01" min="0" value="0.60"></div>
-        <div class="field"><label for="dCb">Cash back + gift-card discount (%)</label><input type="number" id="dCb" step="0.5" min="0" value="5"></div>
-        <div class="checks" id="dealChecks"><h3 style="font-size:16px;margin-bottom:4px">Before you buy, confirm:</h3></div>
+        <div class="fgroup"><h3>Start here</h3><p>Only the two prices are needed. We fill in the rest with typical numbers.</p></div>
+        <div class="field wide"><div class="lab-row"><label for="dName">Product</label><button type="button" class="qhelp" aria-expanded="false" aria-controls="h-dName" aria-label="What is the product box for?">?</button></div><input type="text" id="dName" value="" placeholder="e.g. 3-pack kitchen sponges"><p class="more" id="h-dName" hidden>Any name that helps you find it again, like the brand and size.</p></div>
+        <div class="field"><div class="lab-row"><label for="dCost">Store price ($)</label><button type="button" class="qhelp" aria-expanded="false" aria-controls="h-dCost" aria-label="What is the store price?">?</button></div><input type="number" id="dCost" step="0.01" min="0" inputmode="decimal" value="" placeholder="8.99"><span class="hint">What you pay for one item.</span><p class="more" id="h-dCost" hidden>The price of one item before tax at the store or website you buy from. If you'll sell a multipack as one listing, use the price of the whole pack.</p></div>
+        <div class="field"><div class="lab-row"><label for="dSell">Amazon selling price ($)</label><button type="button" class="qhelp" aria-expanded="false" aria-controls="h-dSell" aria-label="What is the Amazon selling price?">?</button></div><input type="number" id="dSell" step="0.01" min="0" inputmode="decimal" value="" placeholder="21.99"><span class="hint">The price on the Add to Cart button on Amazon.</span><p class="more" id="h-dSell" hidden>This is called the Buy Box price. It's most likely what you'll sell for. Keepa shows what it has been over the last few months, so use a normal price, not a one-day high.</p></div>
+        <div class="fgroup"><h3>Amazon's fees</h3><p>Filled in for you. Change them when you know the real numbers. Amazon's own <a href="https://sellercentral.amazon.com/revcal" target="_blank" rel="noopener">Revenue Calculator</a> gives the exact fees.</p></div>
+        <div class="field"><div class="lab-row"><label for="dCat">Product category</label><button type="button" class="qhelp" aria-expanded="false" aria-controls="h-dCat" aria-label="What is the product category for?">?</button></div><select id="dCat"></select><span class="hint">Sets Amazon's referral fee for you.</span><p class="more" id="h-dCat" hidden>Amazon takes a different share of the sale in different categories. Pick the category the item is listed in on Amazon (near the top of the product page, or in SellerAmp). Prescription pet food (the special diets vets sell) is 22%; type it yourself. Shoes, handbags and sunglasses are 15%: pick "Something else".</p></div>
+        <div class="field"><div class="lab-row"><label for="dRef">Referral fee (%)</label><button type="button" class="qhelp" aria-expanded="false" aria-controls="h-dRef" aria-label="What is the referral fee?">?</button></div><input type="number" id="dRef" step="0.1" min="0" inputmode="decimal" value="15"><span class="hint">Amazon's cut of every sale.</span><p class="more" id="h-dRef" hidden>Amazon keeps this share of the selling price each time one sells. Most categories take 15%, at least $0.30 an item. Some cheap beauty, health, baby and grocery items take 8%. Typing your own number switches the category to "I'll type my own %".</p></div>
+        <div class="field"><div class="lab-row"><label for="dSize">Item size</label><button type="button" class="qhelp" aria-expanded="false" aria-controls="h-dSize" aria-label="What is the item size for?">?</button></div><select id="dSize"></select><span class="hint">Pick the closest size. It sets the FBA fee estimate.</span><p class="more" id="h-dSize" hidden>Amazon charges by the size and weight of the item in its package. Small and flat is up to 15 x 12 x 3/4 inches and under 1 lb (like a phone case). Shoebox size is up to 18 x 14 x 8 inches and under 20 lb. For big, light items Amazon may charge by box size instead of weight.</p></div>
+        <div class="field" id="dWeightRow"><div class="lab-row"><label for="dWeight">Weight in its package</label><button type="button" class="qhelp" aria-expanded="false" aria-controls="h-dWeight" aria-label="What weight should I pick?">?</button></div><select id="dWeight"></select><span class="hint">The item with its box or bag.</span><p class="more" id="h-dWeight" hidden>Weigh it on a kitchen or shipping scale, or use the weight on the Amazon page.</p></div>
+        <div class="field"><div class="lab-row"><label for="dFba">FBA fee ($)</label><button type="button" class="qhelp" aria-expanded="false" aria-controls="h-dFba" aria-label="What is the FBA fee?">?</button></div><input type="number" id="dFba" step="0.01" min="0" inputmode="decimal" value="3.86"><span class="hint" id="dFbaHint">Estimate. Amazon's charge to store, pack and ship one item.</span><p class="more" id="h-dFba" hidden>FBA means Fulfilled by Amazon: you send your items to Amazon's warehouse and Amazon ships each order. You pay this fee for every item sold. Our number comes from Amazon's 2026 fee table plus its 3.5% fuel surcharge. From Oct 15 to Jan 14 it's about $0.30 higher. For the exact fee, look the item up in Amazon's <a href="https://sellercentral.amazon.com/revcal" target="_blank" rel="noopener">Revenue Calculator</a> or SellerAmp and type it here.</p></div>
+        <div class="fgroup"><h3>Your other costs</h3></div>
+        <div class="field"><div class="lab-row"><label for="dShip">Shipping to Amazon + supplies ($ per unit)</label><button type="button" class="qhelp" aria-expanded="false" aria-controls="h-dShip" aria-label="What is shipping and supplies?">?</button></div><input type="number" id="dShip" step="0.01" min="0" inputmode="decimal" value="0.60"><span class="hint">About $0.60 an item is typical.</span><p class="more" id="h-dShip" hidden>What it costs per item to send your boxes to Amazon's warehouse, plus labels, bags and tape. Amazon's partnered carrier charges roughly $0.30 to $1 a pound.</p></div>
+        <div class="field"><div class="lab-row"><label for="dPc">Prep center fee ($ per unit)</label><button type="button" class="qhelp" aria-expanded="false" aria-controls="h-dPc" aria-label="What is a prep center fee?">?</button></div><input type="number" id="dPc" step="0.05" min="0" inputmode="decimal" value="0"><span class="hint">0 if you prep at home. Usually $0.75–$2. <a href="#playbook" data-goprep>About prep centers</a></span><p class="more" id="h-dPc" hidden>A prep center is a company that labels and packs your items and sends them to Amazon for you.</p></div>
+        <div class="field"><div class="lab-row"><label for="dTax">Sales tax you pay (%)</label><button type="button" class="qhelp" aria-expanded="false" aria-controls="h-dTax" aria-label="What is the sales tax box for?">?</button></div><input type="number" id="dTax" step="0.25" min="0" inputmode="decimal" value="0"><span class="hint">About 8.25% in Texas. 0 with a tax-free-state prep center or a resale certificate</span><p class="more" id="h-dTax" hidden>The tax you pay at the store when you buy. With a Texas resale certificate you can often buy for resale without paying it.</p></div>
+        <div class="field"><div class="lab-row"><label for="dCb">Cash back + gift-card discount (%)</label><button type="button" class="qhelp" aria-expanded="false" aria-controls="h-dCb" aria-label="What is cash back?">?</button></div><input type="number" id="dCb" step="0.5" min="0" inputmode="decimal" value="0"><span class="hint">Leave at 0 unless you used a cash-back site or a discounted gift card.</span><p class="more" id="h-dCb" hidden>Sites like Rakuten pay back a few percent of what you spend, and discounted gift cards lower your real cost. Only count it if you're sure you'll get it.</p></div>
+        <div class="checks" id="dealChecks"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px"><h3 style="font-size:16px">Before you buy, confirm:</h3><a href="#help" data-gowords class="small">Words you'll see</a></div></div>
       </form>
-      <div class="receipt" aria-live="polite">
+      <p class="sr" id="vSay" aria-live="polite"></p>
+      <div class="receipt">
         <div class="receipt-head"><div style="min-width:0"><div class="muted small">Deal</div><div id="vName" style="font-weight:700;overflow-wrap:anywhere"></div></div><span class="verdict buy" id="verdict">Buy</span></div>
         <div class="lines" id="vLines"></div>
         <div class="figs">
-          <div><b id="vRoi">0%</b><span>Return on cost</span></div>
-          <div><b id="vMax">$0</b><span>Most you should pay</span></div>
+          <div><b id="vRoi">0%</b><div class="lab-row"><span>Return on cost (ROI)</span><button type="button" class="qhelp" aria-expanded="false" aria-controls="h-vRoi" aria-label="What is return on cost?">?</button></div><p class="more" id="h-vRoi" hidden>For every $1 you spend on the item, how much profit comes back. 30% means $0.30 profit for each $1. Flipline wants at least 30%.</p></div>
+          <div><b id="vMax">$0</b><div class="lab-row"><span>Most you should pay</span><button type="button" class="qhelp" aria-expanded="false" aria-controls="h-vMax" aria-label="What is the most you should pay?">?</button></div><p class="more" id="h-vMax" hidden>The highest store price that still makes this a Buy (at least $3 profit and a 30% return).</p></div>
         </div>
+        <p class="small" id="vNext" style="padding-top:12px"></p>
         <div class="reasons" id="vReasons"></div>
       </div>
     </div>
 
     <div class="row-gap" id="savedDeals">
       <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
-        <div><h3>Saved deals</h3><p class="muted small" id="dealsIntro">Deals you and your team saved from the checker. Click a product name to load it back into the checker.</p></div>
+        <div><h3>Saved deals</h3><p class="muted small" id="dealsIntro">Deals you saved from the checker. Tap a name to load it back. Use the menu on each card to move it; on a computer you can also drag cards.</p></div>
         <button type="button" class="btn" id="saveDeal" data-edit>Save this deal</button>
       </div>
       <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><div class="dview seg" role="group" aria-label="Deal view"><button type="button" data-dv="board" aria-pressed="true">Board</button><button type="button" data-dv="table" aria-pressed="false">Table</button></div>
-      <div class="dfilter seg" role="group" aria-label="Show deals"><button type="button" data-df="all" aria-pressed="true">All</button><button type="button" data-df="idea">To decide</button><button type="button" data-df="bought">Bought</button><button type="button" data-df="passed">Passed</button></div></div>
+      <div class="dfilter seg" role="group" aria-label="Show deals"><button type="button" data-df="all" aria-pressed="true">All</button><button type="button" data-df="idea">To decide</button><button type="button" data-df="bought">Bought</button><button type="button" data-df="sold">Sold</button><button type="button" data-df="passed">Passed</button></div></div>
+      <p class="muted small" id="dealsEmpty" hidden>No deals yet. Check a product above and tap Save this deal. Move it to Bought once you've ordered it, and to Sold when it sells.</p>
       <div class="board" id="dealBoard"></div>
-      <div class="panel tbl" id="dealTable" hidden><table><thead><tr><th>Product</th><th class="amt">Buy</th><th class="amt">Sell</th><th class="amt">Profit</th><th class="amt">ROI</th><th>Verdict</th><th>Saved by</th><th>Status</th><th><span class="sr">Remove</span></th></tr></thead><tbody id="dealRows"></tbody></table></div>
+      <div class="panel tbl" id="dealTable" hidden><table><thead><tr><th>Product</th><th class="amt">You pay</th><th class="amt">Sells for</th><th class="amt">Profit each</th><th class="amt">ROI</th><th>Verdict</th><th class="amt">Units (bought / sold)</th><th>Saved by</th><th>Status</th><th><span class="sr">Remove</span></th></tr></thead><tbody id="dealRows"></tbody></table></div>
     </div>
   </section>
 
   <!-- BUDGET -->
   <section class="page" id="view-budget" hidden>
     <div class="page-head"><h2>Budget for the first 90 days</h2><p id="budgetIntro">Most of the money goes into inventory, and you get it back as items sell. Switch tiers to compare, and log what you actually spend so you both know what’s left.</p></div>
+    <div class="panel pad row-gap" id="moneyPanel">
+      <h3>Your money</h3>
+      <div class="field" style="max-width:420px"><label for="bStart">How much money are you working with?</label><input type="number" id="bStart" inputmode="decimal" min="0" step="1" data-edit><span class="hint">All the money you're putting into this business: stock, tools and supplies. Leave it empty to use your welcome answer, or your budget plan's total if you didn't give one.</span></div>
+      <div class="mbreak" id="bBreak" style="max-width:520px"></div>
+      <p class="small muted">Amazon pays you every 14 days, so money from sales shows here a little before it reaches your bank.</p>
+      <p class="small" id="mPlanNote" hidden style="font-weight:600"></p>
+    </div>
     <div class="panel pad row-gap">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
         <div class="seg" role="group" aria-label="Budget tier"><button type="button" data-tier="lean" data-edit>Lean</button><button type="button" data-tier="rec" data-edit>Recommended</button></div>
         <div style="font-family:var(--display);font-weight:800;font-size:30px" id="bTotal">$0</div>
       </div>
+      <p class="small muted" style="margin:0">Lean: the least you can start with. Recommended: more stock, faster results.</p>
       <div class="alloc" id="alloc"></div>
       <div class="legend" id="legend"></div>
       <div class="meter" style="height:8px"><i id="bMeter"></i></div>
       <p class="small" id="bSpent" style="font-weight:600"></p>
     </div>
-    <div class="panel tbl"><table><thead><tr><th>Item</th><th>When</th><th class="amt">Planned</th><th class="amt">Spent so far</th><th class="amt">Left</th></tr></thead><tbody id="bRows"></tbody></table></div>
-    <p class="muted small" style="max-width:70ch">A Texas LLC (about $300) is optional, so wait until sales are steady. Amazon pays out every 14 days, so keep the buffer and never use rent or tuition money for inventory.</p>
+    <p class="small muted" style="margin:0">Type what you've spent in the Spent so far column.</p>
+    <div class="panel tbl"><table><thead><tr><th>Item</th><th>When</th><th class="amt">Planned</th><th class="amt">Spent so far</th><th class="amt">Left in plan</th></tr></thead><tbody id="bRows"></tbody></table></div>
+    <p class="muted small" style="max-width:70ch">A Texas LLC (a simple business registration, about $300) is optional, so wait until sales are steady. Amazon pays out every 14 days, so keep the buffer and never use rent or tuition money for stock.</p>
   </section>
 
   <!-- SCORE -->
@@ -1012,6 +1096,7 @@ body[data-look="warehouse"]{--nav-active:var(--sticker)} body[data-look="chart"]
     </div>
     <div class="row-gap">
       <h3>Weekly log</h3>
+      <p class="muted small">Your Sold deals fill this in by themselves. Log a week only for sales you didn't save as deals.</p>
       <div class="panel tbl"><table><thead><tr><th>Week</th><th class="amt">Sales</th><th class="amt">Profit</th><th class="amt">Units</th><th class="amt">Running sales</th><th>Logged</th><th><span class="sr">Actions</span></th></tr></thead><tbody id="logRows"></tbody></table></div>
     </div>
     <div class="row-gap">
@@ -1033,6 +1118,29 @@ body[data-look="warehouse"]{--nav-active:var(--sticker)} body[data-look="chart"]
     <div class="row-gap">
       <h3>Five ways to grow, compared</h3>
       <div class="panel tbl"><table><thead><tr><th>Path</th><th>When it fits you</th><th>Money needed</th><th>Typical net margin</th><th>Main risk</th><th>Who uses it</th></tr></thead><tbody id="paths"></tbody></table></div>
+    </div>
+
+    <div class="row-gap" id="prepCenters">
+      <h3>Prep centers: let someone else label and ship</h3>
+      <p class="muted" style="max-width:70ch">A prep center is a warehouse that receives what you buy, checks it, labels and bags it to Amazon's rules, and ships it to Amazon for you. You still buy and own the stock; you just never touch the boxes.</p>
+      <div class="prep-grid">
+        <div class="panel pad prep-card"><h4>What they do</h4><ol class="g-steps"><li>Receive your store orders at their address</li><li>Inspect each item and flag damage or missing units, often with photos</li><li>Label (FNSKU), poly-bag, bubble-wrap or bundle to Amazon's prep rules</li><li>Pack the boxes and ship them to Amazon on your labels</li><li>Extras: storage, returns, removals, other marketplaces</li></ol></div>
+        <div class="panel tbl prep-card"><table><thead><tr><th>Service</th><th class="amt">Usual price</th></tr></thead><tbody>
+          <tr><td>Standard item (label + inspect)</td><td class="amt">$0.75–$2.00</td></tr>
+          <tr><td>Poly bag or bubble wrap</td><td class="amt">+$0.10–$0.50</td></tr>
+          <tr><td>Bundles and multipacks</td><td class="amt">+$0.25–$1.00</td></tr>
+          <tr><td>Storage</td><td class="amt">Often 30 days free</td></tr>
+          <tr><td>Monthly minimum</td><td class="amt">$0–$200</td></tr>
+          <tr><td>Setup fee</td><td class="amt">$0–$100</td></tr></tbody></table></div>
+      </div>
+      <div class="prep-tip"><b>The sales-tax trick.</b> Centers in Delaware, Oregon, New Hampshire and Montana have no sales tax, so stores usually charge none when they ship there. In Texas that's about 8.25% saved, often more than the prep fee. Put both numbers in the <a href="#deal">Deals page</a> to compare home vs. center.</div>
+      <div class="prep-grid">
+        <div class="panel pad prep-card"><h4>Picking a center: check before you sign up</h4><div id="prepChecks"></div></div>
+        <div class="panel pad prep-card"><h4>Home or prep center?</h4><table class="pc-vs"><tbody>
+          <tr><th>Prep at home</th><td>Keeps more profit, you learn Amazon's rules, you see every item. Costs your time and space.</td></tr>
+          <tr><th>Prep center</th><td>Hands-off and remote, no boxes at home, sales-tax savings, easier to grow. Costs $1–2 a unit and adds a few days.</td></tr>
+          <tr><th>Our plan</th><td>Prep at home for the first 1–2 months. Switch to a tax-free-state center at about 100+ units a month or when prep eats your sourcing time.</td></tr></tbody></table></div>
+      </div>
     </div>
 
     <div class="row-gap">
@@ -1091,6 +1199,8 @@ body[data-look="warehouse"]{--nav-active:var(--sticker)} body[data-look="chart"]
   <section class="page doc" id="view-help" hidden>
     <div class="page-head"><h2>Help</h2><p>Quick answers to common questions about Flipline and online arbitrage.</p></div>
     <div class="faq" id="faq"></div>
+    <h3 id="words" class="words-h">Words you'll see</h3>
+    <dl class="words"><dt>Buy Box</dt><dd>The Add to Cart button on an Amazon product page. Its price is what you'll most likely sell for.</dd><dt>ASIN</dt><dd>Amazon's ID number for a product.</dd><dt>FBA</dt><dd>Fulfilled by Amazon: you send items to Amazon's warehouse and Amazon ships each order.</dd><dt>FBA fee</dt><dd>What Amazon charges to store, pack and ship one item.</dd><dt>Referral fee</dt><dd>Amazon's share of each sale, usually 15%.</dd><dt>Closing fee</dt><dd>An extra $1.80 Amazon charges on each book, music or movie sale.</dd><dt>ROI</dt><dd>Return on investment: profit divided by what you paid. 30% means $0.30 back per $1.</dd><dt>Sales rank</dt><dd>How well an item sells in its category. Lower is better.</dd><dt>Keepa</dt><dd>A tool that shows an item's price and sales-rank history.</dd><dt>SellerAmp</dt><dd>A tool that checks a deal's fees, profit and restrictions.</dd><dt>Seller Central</dt><dd>The website where you run your Amazon seller account.</dd><dt>Gated / ungated</dt><dd>Gated categories or brands need Amazon's approval before you can sell them. Ungated ones don't.</dd><dt>Hazmat</dt><dd>Items Amazon treats as dangerous to ship, like aerosols or batteries.</dd><dt>IP warning</dt><dd>A sign the brand may complain about resellers.</dd><dt>Prep / prep center</dt><dd>Labelling and bagging items for Amazon, or a company that does it for you.</dd><dt>FNSKU</dt><dd>Amazon's barcode label for your copy of an item.</dd><dt>Replens</dt><dd>Items you can buy and sell again and again.</dd><dt>Q4</dt><dd>October to December, the holiday rush.</dd><dt>Payout</dt><dd>The money Amazon sends to your bank every 14 days.</dd><dt>Online arbitrage</dt><dd>Buying products cheaper at online stores and reselling them on Amazon.</dd><dt>Revenue Calculator</dt><dd>Amazon's free tool for exact fees. <a href="https://sellercentral.amazon.com/revcal" target="_blank" rel="noopener">Open the Revenue Calculator</a></dd></dl>
   </section>
 
   <!-- TEAM (owners only) -->
@@ -1117,13 +1227,35 @@ body[data-look="warehouse"]{--nav-active:var(--sticker)} body[data-look="chart"]
   <div class="modal" id="logModal" hidden>
     <form class="modal-card" id="logForm" aria-labelledby="logTitle">
       <h2 id="logTitle" style="font-size:28px">Log this week</h2>
-      <p>Copy these from Seller Central. You can log the same week again to fix it.</p>
+      <p>Sales from your Sold deals count by themselves. Use this only for sales you didn't save as a deal. You can log the same week again to fix it.</p>
+      <p id="logDeal" hidden style="font-weight:600;color:var(--ink)"></p>
       <div class="log-grid">
-        <div class="field"><label for="lgSales">Sales ($)</label><input type="number" id="lgSales" min="0" step="0.01" required></div>
-        <div class="field"><label for="lgProfit">Profit ($)</label><input type="number" id="lgProfit" step="0.01" required></div>
-        <div class="field"><label for="lgUnits">Units sold</label><input type="number" id="lgUnits" min="0" step="1" required></div>
+        <div class="field"><label for="lgSales">Sales ($)</label><input type="number" id="lgSales" inputmode="decimal" min="0" step="0.01" required></div>
+        <div class="field"><label for="lgProfit">Profit ($)</label><input type="number" id="lgProfit" step="0.01" required><span class="hint">What Amazon paid you minus what you paid for those items. Can be negative.</span></div>
+        <div class="field"><label for="lgUnits">Units sold</label><input type="number" id="lgUnits" inputmode="numeric" enterkeyhint="done" min="0" step="1" required></div>
       </div>
       <div style="display:flex;gap:10px;justify-content:flex-end"><button type="button" class="btn ghost" id="logCancel">Cancel</button><button class="btn" id="logSave">Save week</button></div>
+    </form>
+  </div>
+  <div class="modal" id="moneyModal" hidden>
+    <form class="modal-card" id="moneyForm" aria-labelledby="mmTitle" novalidate>
+      <h2 id="mmTitle" style="font-size:28px">Your money</h2>
+      <div class="field"><label for="mmStart">How much money are you working with?</label><input type="number" id="mmStart" inputmode="decimal" enterkeyhint="done" min="0" step="1"><span class="hint">All the money you're putting into this business: stock, tools and supplies. Leave it empty to use your welcome answer, or your budget plan's total if you didn't give one.</span></div>
+      <div class="mbreak" id="mmBreak"></div>
+      <p class="small">Amazon pays you every 14 days, so money from sales shows here a little before it reaches your bank.</p>
+      <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap"><button type="button" class="btn ghost" id="mmBudget">Open the budget</button><button class="btn" id="mmSave">Save</button></div>
+    </form>
+  </div>
+  <div class="modal" id="dealModal" hidden>
+    <form class="modal-card" id="dmForm" aria-labelledby="dmTitle" novalidate>
+      <h2 id="dmTitle" style="font-size:28px">You bought it</h2>
+      <p id="dmName" style="font-weight:600;color:var(--ink);overflow-wrap:anywhere"></p>
+      <div class="field" id="dmBoughtRow"><label for="dmBought">How many did you buy?</label><input type="number" id="dmBought" inputmode="numeric" min="1" max="9999" step="1"></div>
+      <div class="field" id="dmSoldRow"><label for="dmSold">How many sold?</label><input type="number" id="dmSold" inputmode="numeric" min="1" step="1"></div>
+      <div class="field" id="dmPriceRow"><label for="dmPrice">Price each ($)</label><input type="number" id="dmPrice" inputmode="decimal" min="0" step="0.01"></div>
+      <p id="dmLine" aria-live="polite" style="font-weight:600;color:var(--ink)"></p>
+      <p id="dmErr" role="alert" hidden style="color:var(--bad);font-weight:600"></p>
+      <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap"><button type="button" class="btn ghost" id="dmCancel">Cancel</button><button class="btn" id="dmOk">Save</button></div>
     </form>
   </div>
   <canvas id="fx" aria-hidden="true"></canvas>
@@ -1181,19 +1313,19 @@ var GUIDE={
  w1t0:{time:"1 hour",cost:"$0",steps:["Pick a free business checking account. A local credit union or an online business bank works.","As a sole owner you can open it with your SSN and photo ID. You don't need an LLC yet.","Order the debit card, and pick one credit card with cash back to use only for inventory.","Write the account and card in your spreadsheet so every purchase and payout is traceable."],tip:"Never mix personal spending in this account. At tax time it's your whole bookkeeping.",links:[]},
  w1t1:{time:"30 minutes, plus a few days' wait",cost:"Free",steps:["Go to the Texas Comptroller's sales tax permit page and start the online application.","Choose a sole proprietorship, enter your SSN and home address, and describe the business as online retail (electronic shopping).","When the permit arrives, fill out Texas resale certificate form 01-339 with your permit number.","Give that certificate to stores' tax-exempt programs (Walmart and Target both have one) so you stop paying sales tax on inventory."],tip:"Amazon collects and pays sales tax on your Amazon sales in Texas. You still have to file your returns on time, even when you owe $0.",links:[["Texas sales tax permit","https://comptroller.texas.gov/taxes/permit/"],["Resale certificate form 01-339","https://comptroller.texas.gov/forms/01-339.pdf"]]},
  w1t2:{time:"1 hour, plus 1–3 weeks of verification",cost:"$39.99/month",steps:["Go to sell.amazon.com, click Sign up, and choose the Professional plan.","Have ready: photo ID, a bank or credit card statement with your address, a phone, a credit card, and your new business bank account.","Enter your legal name and address exactly as they appear on your ID and statement.","Book the short video call with Amazon and show the same ID you uploaded."],tip:"Mismatched names or addresses cause most delays. Never open a second seller account, because Amazon bans linked accounts.",links:[["Sign up on Amazon",L_SELL]]},
- w1t3:{time:"45 minutes",cost:"Free",steps:["Make a Google Sheet with columns: date, item, ASIN, store, cost per unit, units, Amazon price, fees per unit, profit per unit, ROI, receipt link.","Profit per unit = Amazon price − fees − cost. ROI = profit ÷ cost.","Add one tab per month so totals stay easy to read.","Fill in one test row from the Deal checker to make sure the formulas work."],tip:"Link each row to its receipt PDF. If Amazon ever asks for proof, it takes you minutes instead of days.",links:[]},
+ w1t3:{time:"45 minutes",cost:"Free",steps:["Make a Google Sheet with columns: date, item, ASIN, store, cost per unit, units, Amazon price, fees per unit, profit per unit, ROI, receipt link.","Profit per unit = Amazon price − fees − cost. ROI = profit ÷ cost.","Add one tab per month so totals stay easy to read.","Fill in one test row from the Deals page to make sure the formulas work."],tip:"Link each row to its receipt PDF. If Amazon ever asks for proof, it takes you minutes instead of days.",links:[]},
  w2t0:{time:"About 3 hours",cost:"Free",steps:["In Seller Central, open Learn (Seller University).","Watch the videos on FBA basics, Send to Amazon, packaging and prep requirements, and restricted products.","Write down anything that affects how you buy, like hazmat items or expiration-date rules."],tip:"Watch at 1.5x speed and take notes in your spreadsheet's notes tab.",links:[["Seller Central",L_SC]]},
  w2t1:{time:"5–6 hours across the week",cost:"Free trials",steps:["Install the SellerAmp SAS browser extension (14-day free trial) and the Keepa extension.","Open a retail clearance page, such as Walmart or Target, and pick an item.","Find the exact same item on Amazon: same size, count and color.","Enter the store price as cost in SellerAmp. Note the profit, ROI, sales rank and any restriction warning.","Write \"buy\" or \"pass\" and the reason in your sheet. Repeat until you've done 50."],tip:"Most items will be a pass. That's normal, and it's the point of the exercise.",links:[["SellerAmp",L_SAS],["Keepa",L_KEEPA]]},
  w2t2:{time:"1 hour",cost:"Free",steps:["Open any product's Keepa chart and set it to 90 days.","The green line is sales rank. Each sharp drop is roughly one sale, so count the drops.","The pink line is the Buy Box price. You want it fairly flat, not crashing.","The orange shaded area is Amazon selling the item itself. Large orange areas mean Amazon takes most of the sales."],tip:"Steady drops over 90 days beat one big spike. A spike is usually a one-time event.",links:[["Keepa",L_KEEPA]]},
  w2t3:{time:"1 hour",cost:"Free",steps:["In Seller Central go to Catalog, then Add products, and search an ASIN.","If it shows Sell this product, you're allowed. If it shows Apply to sell, it's gated.","Check 10 categories, like Home & Kitchen, Toys, Office, Sports, Pet and Tools.","List the open ones in your sheet. That's your hunting ground for now."],tip:"Some brands stay gated even inside an open category, so check each brand once.",links:[["Seller Central",L_SC]]},
- w3t0:{time:"3–4 hours",cost:"$150–$300",steps:["Pick 5–8 items that pass every check in the Deal checker.","Spread them across at least 3 categories, so one mistake doesn't sink the test.","Buy through a cash-back portal, using your business card."],tip:"If you can't find 5 passing items yet, buy fewer. Never relax the 30% ROI rule just to spend money.",links:[]},
+ w3t0:{time:"3–4 hours",cost:"$150–$300",steps:["Pick 5–8 items that pass every check on the Deals page.","Spread them across at least 3 categories, so one mistake doesn't sink the test.","Buy through a cash-back portal, using your business card."],tip:"If you can't find 5 passing items yet, buy fewer. Never relax the 30% ROI rule just to spend money.",links:[]},
  w3t1:{time:"Part of the buy",cost:"Included",steps:["Buy 2–5 units of each item, not more.","Prefer stores with easy returns, so a mistake can go back."],tip:"Small quantities show you how fast each item really sells before you risk more.",links:[]},
  w3t2:{time:"10 minutes per order",cost:"Free",steps:["Save the order confirmation or receipt as a PDF.","It must show the store, your name and address, the item, and the quantity.","Name files like 2026-12-15_Walmart_Sponges.pdf in a Receipts folder for each month."],tip:"Amazon can ask for invoices for anything you sold in the last year. Missing receipts are the most common reason accounts get suspended.",links:[]},
  w3t3:{time:"30 minutes",cost:"About $150",steps:["Thermal label printer (Rollo or Munbyn, about $80–150) and 2.25 × 1.25 inch labels for barcodes.","Shipping scale (about $25).","Clear poly bags, 1.5 mil or thicker, printed with a suffocation warning.","Medium boxes and a tape gun."],tip:"Home Depot medium moving boxes are cheap and fit most Amazon size limits.",links:[]},
  w4t0:{time:"1 hour",cost:"Free",steps:["In Seller Central go to Send to Amazon and add each product and quantity.","Choose that you will prep and label the items yourself.","Enter how many boxes, what's in each, and each box's weight and size.","Pick Amazon's partnered carrier (UPS) and print the box labels."],tip:"Amazon may split your shipment across several warehouses. Compare the placement options, because the cheapest-looking one isn't always the cheapest.",links:[["Seller Central",L_SC]]},
  w4t1:{time:"1–2 hours",cost:"Supplies",steps:["Print an Amazon barcode label for every unit and cover the original barcode.","Bag anything loose, fragile or in pieces, and tape bag openings shut.","Pack boxes under 50 lb, with no side longer than 25 inches.","Stick each box label on top, away from seams."],tip:"One wrong barcode can mix your item with someone else's. Double-check the first few units.",links:[]},
  w4t2:{time:"15 minutes, then 1–2 weeks",cost:"Partnered UPS rate",steps:["Drop the boxes at a UPS store or schedule a pickup.","Watch the shipment go from Shipped to Receiving to Closed in Seller Central.","When it closes, compare the units received with what you sent."],tip:"If units are missing, open a case within the window Seller Central shows. Your packing notes are your proof.",links:[]},
- w4t3:{time:"20 minutes",cost:"Free",steps:["Write down how long each step took: sourcing, buying, prep and shipping.","Note anything you'd do differently, like box size or labeling order.","Work out your real shipping cost per unit and update the Deal checker default."],tip:"This short review is what makes shipment two twice as fast.",links:[]},
+ w4t3:{time:"20 minutes",cost:"Free",steps:["Write down how long each step took: sourcing, buying, prep and shipping.","Note anything you'd do differently, like box size or labeling order.","Work out your real shipping cost per unit and update the default on the Deals page."],tip:"This short review is what makes shipment two twice as fast.",links:[]},
  w5t0:{time:"10 minutes a day",cost:"Free",steps:["Check each listing's Buy Box price every day for the first two weeks.","Match it only if you still make at least $3 and 30% ROI.","If someone undercuts far below that, wait. Low sellers often sell out within days."],tip:"FBA offers usually win the Buy Box against merchant-fulfilled sellers even at a slightly higher price.",links:[]},
  w5t1:{time:"20 minutes",cost:"Free",steps:["Open Reports, then Business Reports, then Detail Page Sales and Traffic by Child Item.","Write down units sold for each item in your sheet.","Tag each item as a fast seller (sold out within 14 days) or slow (still sitting)."],tip:"Fast sellers are your first candidates for products to rebuy every month.",links:[]},
  w6t0:{time:"10 minutes",cost:"Free",steps:["Block 3 sessions on your calendar, for example Tuesday and Thursday 7–9 pm and Saturday 9–12.","Give each block one job: sourcing, buying or prep.","Treat the blocks like a class you can't skip."],tip:"Consistency beats long weekend binges. Lots of short sessions keep your leads fresh.",links:[]},
@@ -1202,7 +1334,7 @@ var GUIDE={
  w7t0:{time:"1 hour",cost:"Varies",steps:["For each fast seller, check the price and seller count again in SellerAmp.","If it still passes, buy about twice the last quantity.","Log the rebuy in your sheet."],tip:"A product you rebuy is a product you don't have to find again.",links:[]},
  w7t1:{time:"5–6 hours",cost:"$400–$800",steps:["Find 10–15 new items that pass every check.","Don't put more than 20% of this buy into any one product.","Keep saving every receipt."],tip:"Use the clearance calendar on the Playbook page to time your buying.",links:[]},
  w7t2:{time:"2 hours",cost:"Shipping",steps:["Repeat the shipment steps from week 4.","Apply what you learned in your week 4 review.","Track it until it closes and check the received counts."],tip:"Time yourself. It should be noticeably faster than the first shipment.",links:[]},
- w8t0:{time:"1 hour",cost:"Free",steps:["In Seller Central open Payments, then Reports Repository, and download a date range report.","Add up what you actually made on each item after all fees.","Compare that with what SellerAmp predicted when you bought it."],tip:"If the real numbers are lower, raise your shipping and prep defaults in the Deal checker.",links:[]},
+ w8t0:{time:"1 hour",cost:"Free",steps:["In Seller Central open Payments, then Reports Repository, and download a date range report.","Add up what you actually made on each item after all fees.","Compare that with what SellerAmp predicted when you bought it."],tip:"If the real numbers are lower, raise your shipping and prep defaults on the Deals page.",links:[]},
  w8t1:{time:"30 minutes",cost:"Small fees",steps:["Find items that haven't sold in 30+ days.","Lower the price in steps of about 5%, but never below cost plus fees.","If it still won't sell, create a removal order or switch it to shipping it yourself."],tip:"Money stuck in slow stock is money you can't use for fast stock.",links:[]},
  w8t2:{time:"1–2 hours",cost:"About $100–300 for an invoice",steps:["Pick a gated category you want, such as Grocery or Beauty.","Search a product in Add products and click Apply to sell.","Buy at least 10 units from an authorized distributor, not a retail store, with your name and address on the invoice.","Upload the invoice and wait for the decision."],tip:"Retail receipts are usually rejected. Some brands also unlock on their own once you have sales history.",links:[["Seller Central",L_SC]]},
  w9t0:{time:"Ongoing",cost:"Your profits",steps:["Leave payouts in the business account instead of withdrawing them.","Grow inventory to $1,000–$2,000 at cost.","Watch your Inventory Performance score and storage limits in Seller Central."],tip:"Compounding the first few months of profit is what grows the business.",links:[]},
@@ -1213,22 +1345,65 @@ var GUIDE={
  w12t0:{time:"1 hour",cost:"Free",steps:["From your replens, write down 20 brands you sell.","Note each brand's best-selling products and monthly sales.","Remove brands that sell directly on Amazon themselves."],tip:"Brands you already sell well are the easiest wholesale pitch.",links:[]},
  w12t1:{time:"2–3 hours",cost:"Free",steps:["Check each brand's website for Become a retailer, Wholesale or Where to buy.","Email or call the brand and ask who its authorized distributors are.","Get a free EIN from the IRS. Most suppliers ask for one along with your resale certificate."],tip:"Expect only 2–3% to say yes at first. It's a numbers game.",links:[["Apply for an EIN (IRS)","https://www.irs.gov/businesses/small-businesses-self-employed/apply-for-an-employer-identification-number-ein-online"]]},
  w12t2:{time:"30 minutes",cost:"Free",steps:["Subject line: Wholesale account request from an Amazon seller.","Keep it to three short paragraphs: who you are, how many of their products you've sold, and that you respect their minimum advertised prices.","Ask for their wholesale application and minimum order.","Attach or offer your resale certificate."],tip:"Short, honest and specific gets replies. Don't overstate your size.",links:[]},
- w13t0:{time:"1 hour",cost:"Free",steps:["Add up sales, profit after all fees, average ROI and total hours from your sheet.","Divide profit by hours to get your real hourly rate.","Fill in the Scorecard page with the final numbers."],tip:"Profit per hour is the number that decides whether this is worth your time.",links:[]},
+ w13t0:{time:"1 hour",cost:"Free",steps:["Add up sales, profit after all fees, average ROI and total hours from your sheet.","Divide profit by hours to get your real hourly rate.","Fill in the Progress page with the final numbers."],tip:"Profit per hour is the number that decides whether this is worth your time.",links:[]},
  w13t1:{time:"30 minutes",cost:"Free",steps:["If ROI is 30%+ and your hourly rate beats your other options, scale up.","If wholesale brands replied, add wholesale alongside arbitrage.","If not, decide what to fix, or whether to stop."],tip:"Decide from the numbers, not how you feel that week.",links:[]},
  w13t2:{time:"30 minutes",cost:"Free",steps:["Set 3 targets for the next 90 days: monthly sales, ROI and weekly hours.","Pick one new skill to add, such as wholesale, a virtual assistant or a new category.","Update this plan's Day 1 date for the next run."],tip:"Write targets as numbers, not wishes.",links:[]}
 };
 var openGuides={},forceOpen=false;
 document.addEventListener("click",function(e){var t=e.target;if(!t||!t.id)return;if(t.id==="openAll"||t.id==="closeAll"){var o=t.id==="openAll";document.querySelectorAll("#months details.g").forEach(function(d){d.open=o;if(o)openGuides[d.dataset.gid]=true;else delete openGuides[d.dataset.gid]})}});
-var DEAL_CHECKS=[["rank","Keepa shows steady sales (the rank drops several times a month)"],["amz","Amazon isn't selling it, or rarely wins the Buy Box"],["gate","SellerAmp shows no restriction, hazmat or IP warning"],["sellers","There are 3–10 FBA sellers on the listing"],["receipt","You'll get a receipt or invoice that shows the item and quantity"]];
+var PREP_CHECKS=["Turnaround is 1–3 business days from receiving to shipping","No monthly minimum, or a small one, while you start out","Online dashboard shows what arrived, what’s missing and what shipped","They cover lost or damaged items (ask how, in writing)","Good reviews on r/FulfillmentByAmazon and seller groups, no missing-stock complaints","Located in a tax-free state (DE, OR, NH, MT)","They answered a test question within a day","All fees added to the prep center box on the Deals page"];
+var DEAL_CHECKS=[["rank","Keepa shows steady sales (the rank drops several times a month)","Keepa is a price-history tool. A lower sales rank means it sells more often; each drop in the rank line is a sale."],["amz","Amazon isn't selling it, or rarely wins the Buy Box","If Amazon sells it too, Amazon gets most of the sales. The Buy Box is the Add to Cart button."],["gate","SellerAmp shows no restriction, hazmat or IP warning","SellerAmp is a deal-checking tool. Restricted means Amazon wants approval first, hazmat means it counts as dangerous to ship (like aerosols), and an IP warning means the brand may complain about resellers."],["sellers","There are 3–10 FBA sellers on the listing","Too few sellers can mean it's restricted. Too many means each seller sells less."],["receipt","You'll get a receipt or invoice that shows the item and quantity","Amazon can ask where you got the item, so keep the receipt."]];
+// Referral fees: https://sell.amazon.com/pricing, read 2026-12-01. FBA fulfillment fees (non-apparel, non-peak) effective 2026-01-15, plus a 3.5% fuel and logistics surcharge since 2026-04-17. Source: docs/research/deals-money-research.md (amzprep.com 2026-11-26 and ppc.land 2026-11-06 agree; Amazon rate card G201411300 did not load). From 2027-01-15 the $10-50 column changes (FBA27 below). Estimates only; Amazon's Revenue Calculator is exact.
+var REF_CATS=[
+ {k:"home",label:"Home and kitchen",rule:"15%, at least $0.30"},
+ {k:"toys",label:"Toys and games",rule:"15%, at least $0.30"},
+ {k:"beauty",label:"Beauty, health and personal care",rule:"8% up to $10, else 15%, at least $0.30"},
+ {k:"baby",label:"Baby",rule:"8% up to $10, else 15%, at least $0.30"},
+ {k:"grocery",label:"Grocery and food",rule:"8% up to $15, else 15%, no minimum"},
+ {k:"pets",label:"Pet supplies",rule:"15%, at least $0.30"},
+ {k:"sports",label:"Sports and outdoors",rule:"15%, at least $0.30"},
+ {k:"office",label:"Office and school",rule:"15%, at least $0.30"},
+ {k:"tools",label:"Tools and home improvement",rule:"15%, at least $0.30"},
+ {k:"clothing",label:"Clothing and accessories (not shoes)",rule:"5% up to $15, 10% up to $20, else 17%, at least $0.30"},
+ {k:"electronics",label:"Electronics (phones, cameras, TVs)",rule:"8%, at least $0.30"},
+ {k:"elecacc",label:"Electronics accessories (cases, cables)",rule:"15% of the first $100 plus 8% of the rest, at least $0.30"},
+ {k:"books",label:"Books, music and movies",rule:"15% plus a $1.80 closing fee"},
+ {k:"games",label:"Video games and accessories",rule:"15%, no minimum"},
+ {k:"consoles",label:"Game consoles",rule:"8%, no minimum"},
+ {k:"other",label:"Something else (most categories)",rule:"15%, at least $0.30"},
+ {k:"custom",label:"I'll type my own %",rule:"Your own %"}];
+function refFor(cat,price){var p=price>0?price:0,pct=.15,min=.3,close=0,r=REF_CATS.filter(function(c){return c.k===cat})[0];
+  if(cat==="beauty"||cat==="baby")pct=p<=10?.08:.15;
+  else if(cat==="grocery"){pct=p<=15?.08:.15;min=0}
+  else if(cat==="clothing")pct=p<=15?.05:p<=20?.1:.17;
+  else if(cat==="electronics")pct=.08;
+  else if(cat==="elecacc")pct=p>100?(15+(p-100)*.08)/p:.15;
+  else if(cat==="books"){min=0;close=1.8}
+  else if(cat==="games")min=0;
+  else if(cat==="consoles"){pct=.08;min=0}
+  else if(cat==="custom"){pct=num("dRef")/100;min=0}
+  return {pct:pct,fee:p>0?Math.max(p*pct,min):0,min:min,close:p>0?close:0,note:r?r.rule:""}}
+// FBA fee table: each weight row is [label, under $10, $10-50, over $50, $10-50 from 2027-01-15 (FBA27)].
+// The 1-3 lb shoebox rows use the top of the research's range, and the 3-20 lb rows are the 3 lb base plus
+// $0.08 per 4 oz up to the heavier end of the row, so the estimate doesn't come out too low.
+var FBA_SIZES=[
+ {k:"small",label:"Small and flat: fits a big envelope (up to 15 x 12 x 3/4 in, under 1 lb)",w:[["Up to 2 oz",2.43,3.32,3.58,3.75],["2 to 4 oz",2.49,3.42,3.68,3.78],["4 to 6 oz",2.56,3.45,3.71,3.92],["6 to 8 oz",2.66,3.54,3.80,3.97],["8 to 10 oz",2.77,3.68,3.94,4.06],["10 to 12 oz",2.82,3.78,4.04,4.16],["12 to 14 oz",2.92,3.91,4.17,4.30],["14 to 16 oz",2.95,3.96,4.22,4.32]]},
+ {k:"large",label:"Shoebox size or smaller (up to 18 x 14 x 8 in, under 20 lb)",w:[["Up to 4 oz",2.91,3.73,3.99,3.79],["4 to 8 oz",3.13,3.95,4.21,4.01],["8 to 12 oz",3.38,4.20,4.46,4.26],["12 oz to 1 lb",3.78,4.60,4.86,4.67],["1 to 1.5 lb",4.60,5.42,5.68,5.57],["1.5 to 2 lb",5.00,5.82,6.08,5.98],["2 to 3 lb",5.85,6.67,6.93,6.85],["3 to 5 lb",6.79,7.61,7.87,7.80],["5 to 10 lb",8.39,9.21,9.47,9.40],["10 to 20 lb",11.59,12.41,12.67,12.60]]},
+ {k:"big",label:"Bigger than a shoebox"},
+ {k:"custom",label:"I know the exact fee"}];
+function fbaEstimate(size,weight,price){var s=FBA_SIZES.filter(function(x){return x.k===size})[0];if(!s||!s.w)return null;
+  var row=s.w.filter(function(x){return x[0]===weight})[0];if(!row)return null;
+  var band=price<10?0:price<=50?1:2,col=band===0?1:band===2?3:(Date.now()>=Date.UTC(2027,0,15)?4:2);
+  return Math.round(row[col]*1.035*100)/100}
 var BUDGET=[
- {k:"inv",name:"Starting inventory",when:"Recurring",lean:500,rec:1500,note:"Money you get back as items sell",color:"#2B4C7E"},
+ {k:"inv",name:"Starting inventory",when:"Again as you restock",lean:500,rec:1500,note:"Money you get back as items sell",color:"#2B4C7E"},
  {k:"tools",name:"Seller Central Pro, SellerAmp and Keepa",when:"Monthly, 3 months",lean:180,rec:243,note:"Pro $39.99/mo, SellerAmp about $20/mo, Keepa about $21/mo (Recommended tier only)",color:"#5E7FA8"},
  {k:"prep",name:"Prep supplies",when:"One-time",lean:150,rec:150,note:"Label printer, scale, poly bags, boxes, tape",color:"#8C96A3"},
- {k:"ship",name:"Shipping to Amazon",when:"Recurring",lean:70,rec:150,note:"Partnered carrier, roughly $0.30–$1 per lb",color:"#C98B2B"},
- {k:"buf",name:"Buffer for mistakes and returns",when:"Reserve",lean:50,rec:150,note:"About 10% of inventory",color:"#C2342F"},
+ {k:"ship",name:"Shipping to Amazon",when:"Again as you restock",lean:70,rec:150,note:"Partnered carrier, roughly $0.30–$1 per lb",color:"#C98B2B"},
+ {k:"buf",name:"Buffer for mistakes and returns",when:"Keep aside, don't spend",lean:50,rec:150,note:"About 10% of inventory",color:"#C2342F"},
  {k:"tax",name:"Texas sales tax permit",when:"One-time",lean:0,rec:0,note:"Free, and lets you buy inventory tax-free",color:"#2F855A"}
 ];
-var METRICS=[{k:"roi",how:"Your tracking sheet: total profit divided by total cost, times 100.",name:"Average ROI",t:[25,25,30],fmt:"%"},{k:"inv",how:"Your tracking sheet: what you paid for every unit not yet sold.",name:"Inventory at cost",t:[300,800,1500],fmt:"$"},{k:"listings",how:"Seller Central: Inventory, then Manage All Inventory, filtered to Active.",name:"Products listed",t:[8,25,30],fmt:"n"}];
+var METRICS=[{k:"roi",how:"Your tracking sheet: total profit divided by total cost, times 100.",name:"Return on cost (ROI)",t:[25,25,30],fmt:"%"},{k:"inv",how:"Your tracking sheet: what you paid for every unit not yet sold.",name:"Inventory at cost",t:[300,800,1500],fmt:"$"},{k:"listings",how:"Seller Central: Inventory, then Manage All Inventory, filtered to Active.",name:"Products listed",t:[8,25,30],fmt:"n"}];
 var LADDER=[
  {lvl:"$0 to $1k",sub:"Learn",items:["Source everything yourself with small test buys","Use month 1 for account history and getting ungated, not profit","Goal: prove your buying rules make money"]},
  {lvl:"$1k to $10k",sub:"Unlock",items:["Get ungated early. Flips4Miles credits it for his jump from about $3k to $30k a month","Reverse sourcing: when an item works, study the other sellers' storefronts","Fixed sourcing hours, stacked cash back, a lead tool"]},
@@ -1252,7 +1427,7 @@ var VIDEOS=[
 function todayISO(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 var DEFAULTS={start:todayISO(),checks:{},kpi:{},tier:"lean",spent:{},log:[],feed:[]};
 function clone(o){return JSON.parse(JSON.stringify(o))}
-function merge(d){var s=clone(DEFAULTS);if(d&&typeof d==="object"){if(typeof d.start==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d.start))s.start=d.start;if(d.checks&&typeof d.checks==="object")s.checks=Object.assign({},d.checks);if(d.kpi&&typeof d.kpi==="object")s.kpi=Object.assign({},d.kpi);if(d.tier==="rec"||d.tier==="lean")s.tier=d.tier;if(d.tierSet===true)s.tierSet=true;if(d.spent&&typeof d.spent==="object")s.spent=Object.assign({},d.spent);if(Array.isArray(d.log))s.log=d.log.filter(function(x){return x&&typeof x==="object"&&isFinite(x.w)}).slice(0,60).map(function(x){return {w:Number(x.w),sales:Number(x.sales)||0,profit:Number(x.profit)||0,units:Number(x.units)||0,at:Number(x.at)||0}});if(Array.isArray(d.feed))s.feed=d.feed.filter(function(x){return x&&typeof x==="object"}).slice(0,12).map(function(x){return {who:String(x.who||"Someone").slice(0,40),what:String(x.what||"").slice(0,140),at:Number(x.at)||0}})}return s}
+function merge(d){var s=clone(DEFAULTS);if(d&&typeof d==="object"){if(typeof d.start==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d.start))s.start=d.start;if(d.checks&&typeof d.checks==="object")s.checks=Object.assign({},d.checks);if(d.kpi&&typeof d.kpi==="object"){s.kpi=Object.assign({},d.kpi);var sm=s.kpi.startMoney;if(typeof sm==="number"&&isFinite(sm)&&sm>=0)s.kpi.startMoney=Math.min(1e7,sm);else delete s.kpi.startMoney}if(d.tier==="rec"||d.tier==="lean")s.tier=d.tier;if(d.tierSet===true)s.tierSet=true;if(d.spent&&typeof d.spent==="object")s.spent=Object.assign({},d.spent);if(Array.isArray(d.log))s.log=d.log.filter(function(x){return x&&typeof x==="object"&&isFinite(x.w)}).slice(0,60).map(function(x){return {w:Number(x.w),sales:Number(x.sales)||0,profit:Number(x.profit)||0,units:Number(x.units)||0,at:Number(x.at)||0}});if(Array.isArray(d.feed))s.feed=d.feed.filter(function(x){return x&&typeof x==="object"}).slice(0,12).map(function(x){return {who:String(x.who||"Someone").slice(0,40),what:String(x.what||"").slice(0,140),at:Number(x.at)||0}})}return s}
 var state=clone(DEFAULTS);
 
 // access: "pending" until the store answers; "edit", "view" or "local"
@@ -1263,7 +1438,7 @@ try{me.name=localStorage.getItem("fba-name")||""}catch(e){}
 function initials(n){n=(n||"").trim();if(!n)return "?";var p=n.split(/\s+/);return ((p[0][0]||"")+(p.length>1?p[p.length-1][0]:"")).toUpperCase()}
 var PALETTE=["#2B4C7E","#2F855A","#B7791F","#C2342F","#6B46C1","#0E7C86","#9C4221","#4A5568"];
 function colorFor(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return PALETTE[h%PALETTE.length]}
-var PAGE_NAMES={home:"Home",plan:"90-day plan",deal:"Deal checker",budget:"Budget",score:"Scorecard",playbook:"Playbook",team:"Team"};
+var PAGE_NAMES={home:"Home",plan:"Guide",deal:"Deals",budget:"Budget",score:"Progress",playbook:"Playbook",team:"Team"};
 function ago(ts){if(!ts)return "never";var s=Math.round((Date.now()-ts)/1000);if(s<60)return "just now";var m=Math.round(s/60);if(m<60)return m+" min ago";var h=Math.round(m/60);if(h<24)return h+" hr ago";var d=Math.round(h/24);return d===1?"yesterday":d+" days ago"}
 function when(ts){var d=new Date(ts);return d.toLocaleDateString("en-US",{month:"short",day:"numeric"})+", "+d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})}
 
@@ -1288,10 +1463,10 @@ function beginSession(){
 }
 var QUESTIONS=[
  {k:"name",title:"What should we call you?",sub:"A first name or nickname is fine. It shows in your greeting and next to the tasks you finish.",type:"text"},
- {k:"budget",title:"How much do you plan to spend on your first inventory?",sub:"This sets your budget plan and the Money left tile.",type:"one",opts:[["u250","Under $250"],["250_1k","$250 to $1,000"],["1k_2500","$1,000 to $2,500"],["2500p","More than $2,500"]]},
+ {k:"budget",title:"How much do you plan to spend on your first inventory?",sub:"This sets your starting money. You can change it any time by tapping Money left on Home.",type:"one",opts:[["u250","Under $250"],["250_1k","$250 to $1,000"],["1k_2500","$1,000 to $2,500"],["2500p","More than $2,500"]]},
  {k:"niches",title:"Which product categories interest you?",sub:"Pick as many as you like. They show on your dashboard.",type:"many",opts:[["home","Home and kitchen"],["toys","Toys and games"],["beauty","Beauty and personal care"],["health","Health and household"],["grocery","Grocery"],["pets","Pet supplies"],["office","Office and school"],["sports","Sports and outdoors"]]},
- {k:"hours",title:"How many hours a week can you put in?",sub:"This sets your weekly pace.",type:"one",opts:[["u5","Under 5"],["5_10","5 to 10"],["10_15","10 to 15"],["15p","More than 15"]]},
- {k:"exp",title:"Have you sold online before?",sub:"This decides where the guide starts you.",type:"one",opts:[["never","Never"],["resale","On eBay, Mercari or Facebook"],["amazon","On Amazon"]]},
+ {k:"hours",title:"How many hours a week can you put in?",sub:"This helps us improve Flipline. It doesn't change your plan yet.",type:"one",opts:[["u5","Under 5"],["5_10","5 to 10"],["10_15","10 to 15"],["15p","More than 15"]]},
+ {k:"exp",title:"Have you sold online before?",sub:"This helps us improve Flipline. The guide starts everyone at week 1 for now.",type:"one",opts:[["never","Never"],["resale","On eBay, Mercari or Facebook"],["amazon","On Amazon"]]},
  {k:"goal",title:"What's your 90-day goal?",sub:"This sets the goal line on your progress graph.",type:"one",opts:[["first","Make my first few sales"],["500","$500 a month in sales"],["1000","$1,000 a month in sales"],["2500","$2,500 a month in sales"]]}
 ];
 function cleanProfile(p){if(!p||typeof p!=="object")return null;var o={};QUESTIONS.forEach(function(q){if(q.k==="name")return;var v=p[q.k];if(q.type==="many"){if(Array.isArray(v))o[q.k]=v.filter(function(x){return typeof x==="string"}).slice(0,10).map(function(x){return x.slice(0,60)})}else if(typeof v==="string")o[q.k]=v.slice(0,60);var ot=p[q.k+"Other"];if(typeof ot==="string")o[q.k+"Other"]=ot.slice(0,60)});return o}
@@ -1308,7 +1483,9 @@ function renderWiz(){var q=QUESTIONS[wiz.step],b=$("wizBody");b.textContent="";
   if(q.type==="text"){var inp=el("input",{id:"nameInput",maxlength:"40",autocomplete:"given-name",placeholder:"Your name","aria-label":"Your name",style:"width:100%;font-size:17px;padding:11px 12px"});inp.value=wiz.ans.name||"";step.appendChild(inp);setTimeout(function(){inp.focus()},30)}
   else{var box=el("div",{class:"choices",role:q.type==="one"?"radiogroup":"group","aria-labelledby":"wizTitle"}),cur=wiz.ans[q.k],sel=q.type==="many"?(Array.isArray(cur)?cur:[]):cur;
     q.opts.concat([["other","Other"]]).forEach(function(o){var ip=el("input",{type:q.type==="one"?"radio":"checkbox",name:"q-"+q.k,value:o[0]});ip.checked=q.type==="many"?sel.indexOf(o[0])>=0:sel===o[0];
-      ip.addEventListener("change",function(){if(q.type==="one")wiz.ans[q.k]=o[0];else{var a=(Array.isArray(wiz.ans[q.k])?wiz.ans[q.k]:[]).filter(function(x){return x!==o[0]});if(ip.checked)a.push(o[0]);wiz.ans[q.k]=a}ot.hidden=!(q.type==="one"?wiz.ans[q.k]==="other":(wiz.ans[q.k]||[]).indexOf("other")>=0);if(!ot.hidden)ot.querySelector("input").focus()});
+      ip.addEventListener("change",function(){if(q.type==="one")wiz.ans[q.k]=o[0];else{var a=(Array.isArray(wiz.ans[q.k])?wiz.ans[q.k]:[]).filter(function(x){return x!==o[0]});if(ip.checked)a.push(o[0]);wiz.ans[q.k]=a}ot.hidden=!(q.type==="one"?wiz.ans[q.k]==="other":(wiz.ans[q.k]||[]).indexOf("other")>=0);if(!ot.hidden)ot.querySelector("input").focus();
+        // one-answer questions: a tap picks the answer and moves on (not for "Other", which needs typing)
+        if(q.type==="one"&&o[0]!=="other"&&wiz.step<QUESTIONS.length-1){var at=wiz.step;setTimeout(function(){if(wiz.step===at&&!$("nameModal").hidden)$("nameForm").requestSubmit()},260)}});
       box.appendChild(el("label",{class:"choice"+(o[0]==="other"?" other":"")},[ip,el("span",{text:o[1]})]))});
     var oi=el("input",{placeholder:"Type your answer",maxlength:"60","aria-label":"Other answer"});oi.value=wiz.ans[q.k+"Other"]||"";oi.addEventListener("input",function(){wiz.ans[q.k+"Other"]=oi.value});
     var ot=el("div",{class:"other-text"},[oi]);ot.hidden=!(q.type==="one"?cur==="other":(Array.isArray(cur)&&cur.indexOf("other")>=0));box.appendChild(ot);step.appendChild(box)}
@@ -1328,6 +1505,7 @@ function finishWiz(){var n=(wiz.ans.name||me.name||"").slice(0,40),first=!me.nam
   me.name=n;me.profile=cleanProfile(wiz.ans)||{};try{localStorage.setItem("fba-name",n);localStorage.setItem("fba-profile",JSON.stringify(me.profile))}catch(er){}
   $("nameModal").hidden=true;
   if(mode==="local"&&me.profile.budget&&!state.tierSet){state.tier=(me.profile.budget==="1k_2500"||me.profile.budget==="2500p")?"rec":"lean";persist()}
+  if(canEdit()&&state.kpi.startMoney===undefined&&me.profile.budget){var sm=profileStart();if(sm!==undefined){state.kpi.startMoney=sm;persist()}}
   if(vData)vData.profile=me.profile;
   setAccess();sayHere();renderAll();
   if(vRef&&!started)beginSession();else touch({name:n,action:first?"Added their name":hadProfile?"Updated their answers":"Answered the welcome questions"});
@@ -1391,10 +1569,11 @@ function setAccess(){
   if(typeof moveInd==="function")moveInd();
   document.body.classList.toggle("locked",!canEdit());
   document.querySelectorAll("[data-edit]").forEach(function(n){n.disabled=!canEdit()});
+  if(!lastDeal&&$("saveDeal"))$("saveDeal").disabled=true;
 }
 function setSave(on,t){$("saveDot").className="dot"+(on?" on":"");$("saveText").textContent=t}
 function persist(){
-  if(mode==="local"){try{localStorage.setItem("fba-manifest",JSON.stringify(state))}catch(e){}return}
+  if(mode==="local"){try{localStorage.setItem("fba-manifest",JSON.stringify(state))}catch(e){setSave(false,"Your browser didn't save this. Go to Privacy and download a backup.")}return}
   if(mode!=="edit"||!docRef)return;
   dirty=true;clearTimeout(timer);timer=setTimeout(flush,600);setSave(false,"Saving…");
 }
@@ -1411,6 +1590,38 @@ async function flush(){
 
 function dayNum(){var p=state.start.split("-").map(Number);var s=new Date(p[0],p[1]-1,p[2]);var t=new Date();t.setHours(0,0,0,0);return Math.floor((t-s)/864e5)+1}
 function curWeek(){var d=dayNum();return d<1?0:Math.min(13,Math.ceil(d/7))}
+// ---- money: one starting amount, everything else worked out from deals and spending each time ----
+function weekOf(ms){var p=state.start.split("-").map(Number);var s=new Date(p[0],p[1]-1,p[2]);var t=new Date(Number(ms)||0);t.setHours(0,0,0,0);var d=Math.floor((t-s)/864e5)+1;return Math.max(1,Math.min(13,Math.ceil(d/7)))}
+function planTotal(){return BUDGET.reduce(function(a,x){return a+x[state.tier]},0)}
+function profileStart(){var p=me.profile;if(!p||!p.budget)return;var sm={u250:250,"250_1k":1000,"1k_2500":2500,"2500p":2500}[p.budget];if(sm===undefined){var so=parseFloat(String(p.budgetOther||"").replace(/[^\d.]/g,""));if(so>=1)sm=Math.min(1e7,so)}return sm}
+// no starting money typed: the welcome answer (this browser only), else the budget plan's total
+function defaultStart(){var v=mode==="local"?profileStart():undefined;return v===undefined?planTotal():v}
+function startMoney(){var v=state.kpi.startMoney;return typeof v==="number"&&isFinite(v)&&v>=0?v:defaultStart()}
+function cnum(x){var n=Number(x);return isFinite(n)&&n>0?n:0}
+function dealUnits(d){var n=Math.round(Number(d&&d.units));return isFinite(n)&&n>=1?Math.min(9999,n):1}
+function dealSales(d){return d&&Array.isArray(d.sales)?d.sales.filter(function(x){return x&&typeof x==="object"}).slice(0,50).map(function(x){return {u:Math.round(cnum(x.u)),p:cnum(x.p),at:Number(x.at)||0}}).filter(function(x){return x.u>0}):[]}
+function dealSoldUnits(d){return dealSales(d).reduce(function(a,x){return a+x.u},0)}
+function dealCounts(d){var s=d&&(d.status||"idea");return s==="bought"||s==="sold"}
+// deals marked Bought before money tracking have no unit count; their stock is on the Budget page, so they stay out of the totals
+function dealTracked(d){return dealCounts(d)&&d.units!==undefined}
+function dealNet(d){return cnum(d.cost)*(1+Math.min(cnum(d.tax),30)/100)*(1-Math.min(cnum(d.cb),99)/100)}
+// what Amazon pays for one sold at price p: fees are worked out again at that price when the deal's category and size are known
+function dealPayout(d,p){p=cnum(p);var r=d.cat&&d.cat!=="custom"&&isKey(REF_CATS,d.cat)?refFor(d.cat,p):null,fe=d.size&&d.weight?fbaEstimate(d.size,d.weight,p):null;
+  return p-(r?r.fee:Math.max(p*cnum(d.ref)/100,cnum(d.refMin)))-(r?r.close:cnum(d.closeFee))-(fe===null?cnum(d.fba):fe)}
+// your own shipping and prep cost for one item (Money left takes these from the Budget page bills instead)
+function dealExtra(d){return cnum(d.ship)+cnum(d.pc)}
+function moneyNow(){var m={start:startMoney(),stock:0,otherSpent:0,paidOut:0,salesTotal:0,unitsSold:0,profit:0,soldCost:0,inStock:0,active:0,byWeek:[]};
+  for(var w=0;w<=13;w++)m.byWeek.push({sales:0,profit:0,units:0});
+  BUDGET.forEach(function(x){m.otherSpent+=cnum(state.spent[x.k])});
+  ((typeof deals!=="undefined"&&deals)||[]).forEach(function(d){if(!dealTracked(d))return;var net=dealNet(d),units=dealUnits(d),sold=0;m.active++;m.stock+=units*net;
+    dealSales(d).forEach(function(x){var pay=dealPayout(d,x.p),gain=pay-dealExtra(d)-net,b=m.byWeek[weekOf(x.at)];sold+=x.u;m.paidOut+=x.u*pay;m.salesTotal+=x.u*x.p;m.unitsSold+=x.u;m.profit+=x.u*gain;m.soldCost+=x.u*net;b.sales+=x.u*x.p;b.profit+=x.u*gain;b.units+=x.u});
+    m.inStock+=Math.max(0,units-sold)*net});
+  m.left=m.start-m.stock-m.otherSpent+m.paidOut;return m}
+function weekVal(w,key,m){var e=state.log.find(function(x){return x.w===w}),b=m.byWeek[w];return (e?e[key]:0)+(b?b[key]:0)}
+function renderMoneyBreak(box,m){if(!box)return;box.textContent="";
+  [["Starting money",money(m.start,2)],["Stock you bought (from your deals)",money(-m.stock,2)],["Other spending (Budget page)",money(-m.otherSpent,2)],["Paid to you by Amazon for items sold","+"+money(m.paidOut,2)]].forEach(function(r){box.appendChild(el("span",{text:r[0]}));box.appendChild(el("span",{text:r[1]}))});
+  box.appendChild(el("span",{class:"tot",text:"Money left"}));box.appendChild(el("span",{class:"tot",text:money(m.left,2),style:m.left<0?"color:var(--bad)":""}));
+  var ls=state.log.reduce(function(a,x){return a+x.sales},0);if(ls>0)box.appendChild(el("span",{class:"note",style:"grid-column:1/-1",text:"Not counted here: "+money(ls,2)+" in sales from your weekly log, because the log doesn't say what Amazon paid you. To count a sale in Money left, use Sold some on a Bought deal."}))}
 function tid(w,i){return "w"+w+"t"+i}
 function allWeeks(){var a=[];MONTHS.forEach(function(m){m.weeks.forEach(function(w){a.push({m:m,wk:w})})});return a}
 function doneIn(wk){return wk.tasks.filter(function(_,i){return state.checks[tid(wk.w,i)]}).length}
@@ -1440,8 +1651,8 @@ function sparkSVG(vals,col){var w=120,h=38;if(vals.length<2){return '<svg viewBo
   var mx=Math.max.apply(null,vals),mn=Math.min(0,Math.min.apply(null,vals)),span=(mx-mn)||1;var pts=vals.map(function(v,i){return [i/(vals.length-1)*w,h-4-((v-mn)/span)*(h-10)]});
   var line=pts.map(function(p,i){return (i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)}).join(" "),last=pts[pts.length-1];
   return '<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" aria-hidden="true"><path d="'+line+" L"+w+" "+h+" L0 "+h+' Z" fill="'+col+'" opacity=".14"/><path d="'+line+'" fill="none" stroke="'+col+'" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/><circle cx="'+last[0].toFixed(1)+'" cy="'+last[1].toFixed(1)+'" r="3.2" fill="'+col+'"/></svg>'}
-function logSeries(key,n){var cw=Math.max(1,Math.min(13,curWeek())),out=[];for(var w=Math.max(1,cw-n+1);w<=cw;w++){var e=state.log.find(function(x){return x.w===w});out.push(e?e[key]:0)}return out}
-function sumLast(key,from,to){return state.log.filter(function(x){return x.w>=from&&x.w<=to}).reduce(function(a,x){return a+x[key]},0)}
+function logSeries(key,n,m){m=m||moneyNow();var cw=Math.max(1,Math.min(13,curWeek())),out=[];for(var w=Math.max(1,cw-n+1);w<=cw;w++)out.push(weekVal(w,key,m));return out}
+function sumLast(key,from,to,m){m=m||moneyNow();var t=0;for(var w=from;w<=to;w++)t+=weekVal(w,key,m);return t}
 function tasksExpected(){var cw=curWeek(),n=0,done=0;allWeeks().forEach(function(x){if(x.wk.w<cw){x.wk.tasks.forEach(function(_,i){n++;if(state.checks[tid(x.wk.w,i)])done++})}});return n-done}
 function renderHome(){
   var d=dayNum(),cw=curWeek(),all=allWeeks(),total=0,done=0;
@@ -1452,24 +1663,25 @@ function renderHome(){
   $("dhDate").textContent=new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
   var fn=firstName(me.name);$("greet").textContent=greetWord()+(fn?", "+fn:"");
   $("dhSub").textContent=cw<1?"Your 90-day run starts soon. Set Day 1 when you're ready.":"Week "+Math.min(13,cw)+" of 13: "+show.m.title.toLowerCase()+". "+show.m.goal;
-  var pb=$("dhPills");if(pb){var bud=BUDGET.reduce(function(a,x){return a+x[state.tier]},0),spn=BUDGET.reduce(function(a,x){return a+(Number(state.spent[x.k])||0)},0),bought=(typeof deals!=="undefined"?deals:[]).filter(function(x){return x.status==="bought"}).length,prof=state.log.reduce(function(a,x){return a+x.profit},0);pb.textContent="";if(me.profile&&me.profile.niches&&me.profile.niches.length){var nq=QUESTIONS[2],nl=me.profile.niches.map(function(v){return optLabel(nq,v,me.profile)});pb.appendChild(el("span",{class:"spill"},[el("span",null,["Niches ",el("b",{text:nl.slice(0,2).join(", ")+(nl.length>2?" +"+(nl.length-2):"")})])]))}
-  [["Goal",money(goalMonthly())+"/mo","Spent",money(spn)],["Budget",money(bud),"Profit",money(prof)],["Bought",bought+" deal"+(bought===1?"":"s"),"Logged",state.log.length+" wk"+(state.log.length===1?"":"s")],].forEach(function(q){pb.appendChild(el("span",{class:"spill"},[el("span",null,[q[0]+" ",el("b",{text:q[1]})]),el("i"),el("span",null,[q[2]+" ",el("b",{text:q[3]})])]))})}
+  var m=moneyNow();
+  var pb=$("dhPills");if(pb){var bought=(typeof deals!=="undefined"?deals:[]).filter(dealCounts).length,prof=state.log.reduce(function(a,x){return a+x.profit},0)+m.profit;pb.textContent="";if(me.profile&&me.profile.niches&&me.profile.niches.length){var nq=QUESTIONS[2],nl=me.profile.niches.map(function(v){return optLabel(nq,v,me.profile)});pb.appendChild(el("span",{class:"spill"},[el("span",null,["Niches ",el("b",{text:nl.slice(0,2).join(", ")+(nl.length>2?" +"+(nl.length-2):"")})])]))}
+  [["Goal",money(goalMonthly())+"/mo","Spent",money(m.stock+m.otherSpent)],["Started with",money(m.start),"Profit",money(prof)],["Bought",bought+" deal"+(bought===1?"":"s"),"Logged",state.log.length+" wk"+(state.log.length===1?"":"s")],].forEach(function(q){pb.appendChild(el("span",{class:"spill"},[el("span",null,[q[0]+" ",el("b",{text:q[1]})]),el("i"),el("span",null,[q[2]+" ",el("b",{text:q[3]})])]))})}
   // progress ring
   var pct=total?done/total:0,R=70,C=2*Math.PI*R;
   $("ring").innerHTML='<svg viewBox="0 0 168 168" aria-hidden="true"><circle cx="84" cy="84" r="'+R+'" fill="none" stroke="var(--line-2)" stroke-width="14"/><circle class="prog" cx="84" cy="84" r="'+R+'" fill="none" stroke="var(--lime)" stroke-width="14" stroke-linecap="round" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+(C*(1-pct)).toFixed(1)+'"/></svg><div><div class="rv" data-count="'+Math.round(pct*100)+'" data-fmt="pct">'+Math.round(pct*100)+'%</div><div class="rl">'+done+' of '+total+' tasks</div></div>';
   $("ring").setAttribute("aria-label",done+" of "+total+" tasks done");
   // tiles
   var w4=Math.max(1,Math.min(13,cw)),from=Math.max(1,w4-3),ci=d<=30?0:d<=60?1:2;
-  var sales=sumLast("sales",from,w4),prevSales=sumLast("sales",Math.max(1,from-4),from-1),profit=sumLast("profit",from,w4),prevProfit=sumLast("profit",Math.max(1,from-4),from-1);
-  var hasLog=state.log.length>0,units=hasLog?state.log.reduce(function(a,x){return a+x.units},0):(Number(state.kpi.units)||0);
-  var salesGoal=salesTargets()[ci],unitsGoal=50,roi=state.kpi.roi,budget=BUDGET.reduce(function(a,x){return a+x[state.tier]},0),spent=BUDGET.reduce(function(a,x){return a+(Number(state.spent[x.k])||0)},0),left=budget-spent,behind=tasksExpected();
-  var cum=0,unitsSeries=logSeries("units",8).map(function(v){cum+=v;return cum});
+  var sales=sumLast("sales",from,w4,m),prevSales=sumLast("sales",Math.max(1,from-4),from-1,m),profit=sumLast("profit",from,w4,m),prevProfit=sumLast("profit",Math.max(1,from-4),from-1,m);
+  var hasData=state.log.length>0||m.unitsSold>0,units=state.log.reduce(function(a,x){return a+x.units},0)+m.unitsSold;if(!units)units=Number(state.kpi.units)||0;
+  var salesGoal=salesTargets()[ci],unitsGoal=50,roiAuto=m.soldCost>0,roi=roiAuto?Math.round(m.profit/m.soldCost*100):state.kpi.roi,left=m.left,behind=tasksExpected();
+  var cum=0,unitsSeries=logSeries("units",8,m).map(function(v){cum+=v;return cum});
   var T=[
-    {k:"sales",go:"score",lbl:"Sales, last 4 wks",tc:"var(--lime)",tci:"var(--lime-ink)",val:hasLog?money(sales):"—",cnt:hasLog?sales:null,fmt:"money",spark:logSeries("sales",8),bar:Math.min(1,sales/salesGoal),sub:hasLog?(money(Math.max(0,salesGoal-sales))+" to the "+money(salesGoal)+" goal"):"Log a week to start",chip:hasLog&&sales>=salesGoal?["ok","Goal hit"]:null},
-    {k:"profit",go:"score",lbl:"Profit, last 4 wks",tc:"var(--lime)",tci:"var(--lime-ink)",val:hasLog?money(profit):"—",cnt:hasLog&&profit>0?profit:null,fmt:"money",spark:logSeries("profit",8),sub:hasLog?(prevProfit>=5?"was "+money(prevProfit):"first 4 weeks"):"Log a week to start",chip:hasLog&&profit<0?["warn","Losing money"]:null},
+    {k:"sales",go:"score",lbl:"Sales, last 4 weeks",tc:"var(--lime)",tci:"var(--lime-ink)",val:hasData?money(sales):"—",cnt:hasData?sales:null,fmt:"money",spark:logSeries("sales",8,m),bar:Math.min(1,sales/salesGoal),sub:hasData?(money(Math.max(0,salesGoal-sales))+" to the "+money(salesGoal)+" goal"):"Sell a deal or log a week to start",chip:hasData&&sales>=salesGoal?["ok","Goal hit"]:null},
+    {k:"profit",go:"score",lbl:"Profit, last 4 weeks",tc:"var(--lime)",tci:"var(--lime-ink)",val:hasData?money(profit):"—",cnt:hasData&&profit>0?profit:null,fmt:"money",spark:logSeries("profit",8,m),sub:hasData?(prevProfit>=5?"was "+money(prevProfit):"first 4 weeks"):"Sell a deal or log a week to start",chip:hasData&&profit<0?["warn","Losing money"]:null},
     {k:"units",go:"score",lbl:"Units sold",tc:"var(--blue)",tci:"var(--blue)",val:units?units.toLocaleString("en-US"):"—",cnt:units||null,fmt:"n",spark:unitsSeries,bar:Math.min(1,units/unitsGoal),sub:units>=unitsGoal?"Day-90 goal reached":(unitsGoal-units)+" to go of "+unitsGoal},
-    {k:"roi",go:"score",lbl:"Average ROI",tc:"var(--sticker)",tci:"var(--warn)",val:roi===undefined?"—":roi+"%",cnt:roi>0?roi:null,fmt:"pct",bar:roi===undefined?null:Math.min(1,roi/60),tick:.5,sub:"target 30%",chip:roi!==undefined&&roi<30?["warn","Below 30%"]:roi!==undefined?["ok","On target"]:null},
-    {k:"left",go:"budget",lbl:"Money left",tc:"var(--pink)",tci:"var(--pink)",val:money(left),cnt:left>0?left:null,fmt:"money",bar:budget?Math.max(0,Math.min(1,left/budget)):0,sub:money(spent)+" of "+money(budget)+" spent",chip:left<0?["warn","Over budget"]:budget&&left<budget*.1?["warn","Under 10% left"]:null},
+    {k:"roi",go:"score",lbl:"Return on cost (ROI)",tc:"var(--sticker)",tci:"var(--warn)",val:roi===undefined?"—":roi+"%",cnt:roi>0?roi:null,fmt:"pct",bar:roi===undefined?null:Math.min(1,roi/60),tick:.5,sub:roi===undefined?"Fills in when a deal sells. 30% target = $0.30 profit per $1":roiAuto?"From your sold deals, target 30%":"target 30%",chip:roi!==undefined&&roi<30?["warn","Below 30%"]:roi!==undefined?["ok","On target"]:null},
+    {k:"left",go:canEdit()?"money":"budget",lbl:"Money left",tc:"var(--pink)",tci:"var(--pink)",val:money(left),cnt:left>0?left:null,fmt:"money",bar:m.start?Math.max(0,Math.min(1,left/m.start)):0,sub:"Started with "+money(m.start)+"."+(canEdit()?" Tap to change.":""),chip:left<0?["warn","Below $0"]:m.start&&left<m.start*.1?["warn","Under 10% left"]:null},
     {k:"tasks",go:"plan",lbl:"Guide progress",tc:"var(--blue)",tci:"var(--blue)",val:done+"/"+total,fmt:"none",bar:total?done/total:0,sub:behind>0?behind+" task"+(behind===1?"":"s")+" from past weeks left":"All caught up",chip:behind>0?["warn",behind+" behind"]:cw>=1?["ok","On track"]:null}
   ];
   var tb=$("tiles");tb.textContent="";
@@ -1481,13 +1693,13 @@ function renderHome(){
     if(t.spark){var sp=el("div");sp.innerHTML=sparkSVG(t.spark,t.tci==="var(--warn)"?"var(--warn)":t.tci);b.appendChild(sp)}
     if(t.bar!=null){var gb=el("div",{class:"goalbar"},[el("i",{style:"width:"+(t.bar*100).toFixed(1)+"%"})]);if(t.tick)gb.appendChild(el("b",{style:"position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink);left:"+(t.tick*100)+"%"}));b.appendChild(gb)}
     b.appendChild(el("div",{class:"sub",text:t.sub}));
-    b.appendChild(el("div",{class:"go",text:{score:"Open the scorecard",budget:"Open the budget",plan:behind>0?"Catch up on the guide":"Open the guide"}[t.go]}));
-    b.addEventListener("click",function(){if(t.k==="tasks"&&behind>0){var n=nextTask();if(n){goToGuide(tid(n.wk.w,n.i),n.wk.w);return}}location.hash=t.go});
+    b.appendChild(el("div",{class:"go",text:{score:"Open Progress",budget:"Open the budget",money:"Change your starting money",plan:behind>0?"Catch up on the guide":"Open the guide"}[t.go]}));
+    b.addEventListener("click",function(){if(t.k==="left"){openMoney();return}if(t.k==="tasks"&&behind>0){var n=nextTask();if(n){goToGuide(tid(n.wk.w,n.i),n.wk.w);return}}location.hash=t.go});
     tb.appendChild(b);
   });
   // next up: first 3 open tasks
   var nl=$("nextList");nl.textContent="";var open=[];all.forEach(function(x){x.wk.tasks.forEach(function(_,i){if(open.length<3&&!state.checks[tid(x.wk.w,i)])open.push({wk:x.wk,i:i})})});
-  if(!open.length)nl.appendChild(el("p",{class:"small muted",text:"Every task is done. Fill in your final numbers on the Scorecard."}));
+  if(!open.length)nl.appendChild(el("p",{class:"small muted",text:"Every task is done. Fill in your final numbers on the Progress page."}));
   open.forEach(function(o){nl.appendChild(taskRow(o.wk,o.i))});
   renderFeed();renderPipeline();renderQuick();
   // weeks + streak
@@ -1501,25 +1713,25 @@ function renderHome(){
 function renderFeed(){var fl=$("feedList");if(!fl)return;fl.textContent="";
   if(!state.feed.length){fl.appendChild(el("p",{class:"small muted",text:"Your activity shows up here: tasks done, weeks logged, deals saved."}));return}
   state.feed.slice(0,6).forEach(function(f,i){var row=el("div",{class:"feed-row"+(i===0&&freshFeed?" new":"")},[el("span",{class:"av",text:initials(f.who),style:"background:"+colorFor(f.who||"?")}),el("div",{style:"min-width:0"},[el("span",null,[el("b",{text:f.who}),document.createTextNode(" "+f.what.charAt(0).toLowerCase()+f.what.slice(1))]),el("time",{text:ago(f.at)})])]);fl.appendChild(row)});freshFeed=false}
-function renderPipeline(){var bar=$("pipeBar");if(!bar||typeof deals==="undefined")return;var c={idea:0,bought:0,passed:0};deals.forEach(function(d){var k=d.status||"idea";if(c[k]!==undefined)c[k]++});var tot=c.idea+c.bought+c.passed;
-  var cols={idea:"var(--pink)",bought:"var(--lime)",passed:"var(--ink-2)"},names={idea:"To decide",bought:"Bought",passed:"Passed"};
+function renderPipeline(){var bar=$("pipeBar");if(!bar||typeof deals==="undefined")return;var c={idea:0,bought:0,sold:0,passed:0};deals.forEach(function(d){var k=d.status||"idea";if(c[k]!==undefined)c[k]++});var tot=c.idea+c.bought+c.sold+c.passed;
+  var cols={idea:"var(--pink)",bought:"var(--blue)",sold:"var(--lime)",passed:"var(--ink-2)"},names={idea:"To decide",bought:"Bought",sold:"Sold",passed:"Passed"};
   bar.textContent="";Object.keys(c).forEach(function(k){if(c[k])bar.appendChild(el("i",{style:"flex-grow:"+c[k]+";background:"+cols[k],title:names[k]+": "+c[k]}))});
   var lg=$("pipeLegend");lg.textContent="";Object.keys(c).forEach(function(k){var b=el("button",{type:"button"},[el("i",{style:"background:"+cols[k]}),el("b",{text:String(c[k])}),names[k]]);b.addEventListener("click",function(){dfilter=k;document.querySelectorAll(".dfilter button").forEach(function(x){x.setAttribute("aria-pressed",String(x.dataset.df===k))});renderDeals();location.hash="deal";setTimeout(function(){var sd=$("savedDeals");if(sd)sd.scrollIntoView({block:"start"})},80)});lg.appendChild(b)});
   var best=deals.filter(function(d){return (d.status||"idea")==="idea"}).sort(function(a,b){return (Number(b.roi)||0)-(Number(a.roi)||0)})[0];
   $("pipeBest").textContent=!tot?"Save deals from the checker to build your pipeline.":best?"Best deal to decide on: "+String(best.name).slice(0,60)+", "+(Number(best.roi)||0)+"% ROI.":"Nothing waiting on a decision."}
 var qPrev="";
 function renderQuick(){var c=parseFloat($("qCost").value),sv=parseFloat($("qSell").value),st=$("qSticker");if(!st)return;
-  if(!(c>0&&sv>0)){st.className="qsticker idle";$("qV").textContent="Type";$("qP").textContent="2 prices";$("qMath").textContent="Uses the fees from the Deal checker.";qPrev="";return}
-  var ref=num("dRef")/100,fba=num("dFba"),ship=num("dShip"),cb=Math.min(num("dCb"),99)/100,net=c*(1-cb),profit=sv-sv*ref-fba-ship-net,roi=net>0?profit/net:0;
+  if(!(c>0&&sv>0)){st.className="qsticker idle";$("qV").textContent="Type";$("qP").textContent="2 prices";$("qMath").textContent="Uses the fees from the Deals page.";qPrev="";return}
+  var f=dealFees(sv),ship=num("dShip")+num("dPc"),tax=Math.min(num("dTax"),30)/100,cb=Math.min(num("dCb"),99)/100,net=c*(1+tax)*(1-cb),profit=sv-f.refFee-f.closeFee-f.fba-ship-net,roi=net>0?profit/net:0;
   var v=profit>=3&&roi>=.3?"buy":(profit>=2&&roi>=.2)?"close":"pass";
-  st.className="qsticker "+v;$("qV").textContent=v==="buy"?"Buy":v==="close"?"Close":"Pass";$("qP").textContent=money(profit,2)+" · "+Math.round(roi*100)+"%";
+  st.className="qsticker "+v;$("qV").textContent=v==="buy"?"Buy":v==="close"?"Almost":"Pass";$("qP").textContent=money(profit,2)+" · "+Math.round(roi*100)+"%";
   $("qMath").textContent="Profit "+money(profit,2)+" per unit, "+Math.round(roi*100)+"% ROI. Check sales rank and restrictions before buying.";
   if(qPrev&&qPrev!==v&&!reduced()){void st.offsetWidth;st.classList.add("slap")}qPrev=v}
 ["qCost","qSell"].forEach(function(id){$(id).addEventListener("input",renderQuick)});
 $("qOpen").addEventListener("click",function(e){var c=$("qCost").value,sv=$("qSell").value;if(c)$("dCost").value=c;if(sv)$("dSell").value=sv;if(c||sv){$("dName").value="Quick check";$("dealForm").dispatchEvent(new Event("input"))}});
 // log a week
 var logWeek=1;
-function openLog(wk){if(!canEdit())return;var w=typeof wk==="number"?wk:Math.max(1,Math.min(13,curWeek()));logWeek=w;var e=state.log.find(function(x){return x.w===w});$("logTitle").textContent="Log week "+w;$("lgSales").value=e?e.sales:"";$("lgProfit").value=e?e.profit:"";$("lgUnits").value=e?e.units:"";$("logModal").hidden=false;setTimeout(function(){$("lgSales").focus()},30)}
+function openLog(wk){if(!canEdit())return;var w=typeof wk==="number"?wk:Math.max(1,Math.min(13,curWeek()));logWeek=w;var e=state.log.find(function(x){return x.w===w}),b=moneyNow().byWeek[w];$("logTitle").textContent="Log week "+w+": other sales";$("logDeal").hidden=!(b&&(b.sales>0||b.units>0));if(b)$("logDeal").textContent="Already counted from your Sold deals this week: "+money(b.sales,2)+" in sales, "+b.units+" unit"+(b.units===1?"":"s")+".";$("lgSales").value=e?e.sales:"";$("lgProfit").value=e?e.profit:"";$("lgUnits").value=e?e.units:"";$("logModal").hidden=false;setTimeout(function(){$("lgSales").focus()},30)}
 $("logBtn").addEventListener("click",function(){openLog()});$("logBtn2").addEventListener("click",function(){openLog()});
 $("logCancel").addEventListener("click",function(){$("logModal").hidden=true});
 $("logModal").addEventListener("click",function(e){if(e.target===$("logModal"))$("logModal").hidden=true});
@@ -1527,10 +1739,20 @@ $("logForm").addEventListener("submit",function(e){e.preventDefault();if(!canEdi
   var en={w:w,sales:Math.max(0,Number($("lgSales").value)||0),profit:Number($("lgProfit").value)||0,units:Math.max(0,Math.round(Number($("lgUnits").value)||0)),at:Date.now()};
   var before=sumLast("sales",Math.max(1,w-3),w);
   state.log=state.log.filter(function(x){return x.w!==w});state.log.push(en);state.log.sort(function(a,b){return a.w-b.w});
-  state.kpi.units=state.log.reduce(function(a,x){return a+x.units},0);state.kpi.sales=Math.round(sumLast("sales",Math.max(1,w-3),w));
+  state.kpi.units=state.log.reduce(function(a,x){return a+x.units},0);delete state.kpi.sales;
   $("logModal").hidden=true;touch({action:"Logged week "+w+": "+money(en.sales)+" in sales"});persist();renderAll();
   var d=dayNum(),goal=salesTargets()[d<=30?0:d<=60?1:2],after=sumLast("sales",Math.max(1,w-3),w);
   if(after>=goal&&before<goal){toast("Sales goal reached. Nice work!");burst()}else toast("Week "+w+" saved.")});
+// starting money: tap the Money left tile
+function mmTyped(){var s=$("mmStart").value,n=Number(s);return s===""||!isFinite(n)?undefined:Math.min(1e7,Math.max(0,n))}
+function mmBreak(){var m=moneyNow(),v=mmTyped();m.start=v===undefined?defaultStart():v;m.left=m.start-m.stock-m.otherSpent+m.paidOut;renderMoneyBreak($("mmBreak"),m)}
+function openMoney(){if(!canEdit()){location.hash="budget";return}var v=state.kpi.startMoney;$("mmStart").value=v===undefined?"":v;$("mmStart").placeholder=String(defaultStart());mmBreak();$("moneyModal").hidden=false;setTimeout(function(){$("mmStart").focus()},30)}
+$("mmStart").addEventListener("input",mmBreak);
+$("mmBudget").addEventListener("click",function(){$("moneyModal").hidden=true;location.hash="budget"});
+$("moneyModal").addEventListener("click",function(e){if(e.target===$("moneyModal"))$("moneyModal").hidden=true});
+$("moneyForm").addEventListener("submit",function(e){e.preventDefault();if(!canEdit())return;var v=mmTyped();
+  if(v===undefined)delete state.kpi.startMoney;else state.kpi.startMoney=Math.round(v*100)/100;
+  $("moneyModal").hidden=true;touch({action:"Set starting money to "+money(startMoney())});persist();renderAll();toast("Starting money saved.")});
 // confetti burst in the palette (skipped for reduced motion)
 function burst(){if(reduced())return;var cv=$("fx"),cx=cv.getContext("2d"),W=cv.width=innerWidth*devicePixelRatio,H=cv.height=innerHeight*devicePixelRatio,cols=["#FFD60A","#2F6BFF","#FF3D81","#8BE000"],ps=[];
   for(var i=0;i<60;i++)ps.push({x:W/2,y:H*.35,vx:(Math.random()-.5)*22*devicePixelRatio,vy:(-Math.random()*18-6)*devicePixelRatio,r:(4+Math.random()*5)*devicePixelRatio,c:cols[i%4],a:Math.random()*6,s:(Math.random()-.5)*.3});
@@ -1546,7 +1768,7 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden)logV
 
 
 // ---- Flipline shell: icons, landing, privacy, help ----
-var ICONS={home:'<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/>',plan:'<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 9l2 2 4-4M8 16h8"/>',deal:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',budget:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/>',score:'<path d="M4 19h16M6 15l4-4 3 3 5-6"/>',playbook:'<path d="M5 4h10a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4z"/><path d="M9 9h6"/>',team:'<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M21 20a5 5 0 0 0-3.5-4.8"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.5M12 17h.01"/>',privacy:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>'};
+var ICONS={home:'<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/>',plan:'<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 9l2 2 4-4M8 16h8"/>',deal:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',budget:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/>',score:'<path d="M4 19h16M6 15l4-4 3 3 5-6"/>',playbook:'<path d="M5 4h10a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4z"/><path d="M9 9h6"/>',team:'<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M21 20a5 5 0 0 0-3.5-4.8"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.5M12 17h.01"/>',privacy:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>'};
 function iconSVG(k){return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[k]||"")+'</svg>'}
 document.querySelectorAll(".nav a[data-view],.side-links a[data-view]").forEach(function(a){a.insertAdjacentHTML("afterbegin",iconSVG(a.dataset.view))});
 document.querySelectorAll("[data-icon]").forEach(function(n){n.innerHTML=iconSVG(n.dataset.icon)});
@@ -1595,10 +1817,10 @@ function renderPrivacy(){var b=$("pvBody");b.textContent="";var on=!!(window.FBA
 
 // ---- command bar (Cmd/Ctrl+K) ----
 var cmdSel=0,cmdItems=[];
-function cmdCommands(){var pages=[["home","Go to Home"],["plan","Go to the 90-day guide"],["deal","Go to the Deal checker"],["budget","Go to the Budget"],["score","Go to the Scorecard"],["playbook","Go to the Playbook"]];
-  var out=pages.map(function(p,i){return {label:p[1],hint:String(i+1),run:function(){location.hash=p[0]}}});
+function cmdCommands(){var pages=[["home","Go to Home"],["plan","Go to the Guide"],["deal","Go to Deals"],["budget","Go to the Budget"],["score","Go to Progress"],["playbook","Go to the Playbook"]];
+  var out=pages.map(function(p,i){return {label:p[1],hint:String(i+1),key:true,run:function(){location.hash=p[0]}}});
   if(me.admin)out.push({label:"Go to Team",hint:"",run:function(){location.hash="team"}});
-  if(canEdit()){out.push({label:"Log this week's numbers",hint:"L",run:function(){openLog()}});out.push({label:"Check a new deal",hint:"",run:function(){location.hash="deal";setTimeout(function(){$("dName").focus();$("dName").select()},60)}});out.push({label:"Save the current deal",hint:"",run:function(){$("saveDeal").click()}});out.push({label:"Log money spent",hint:"",run:function(){location.hash="budget";setTimeout(function(){$("sp-inv").focus()},60)}})}
+  if(canEdit()){out.push({label:"Log this week's numbers",hint:"L",key:true,run:function(){openLog()}});out.push({label:"Check a new deal",hint:"",run:function(){location.hash="deal";setTimeout(function(){$("dName").focus();$("dName").select()},60)}});out.push({label:"Save the current deal",hint:"",run:function(){$("saveDeal").click()}});out.push({label:"Log money spent",hint:"",run:function(){location.hash="budget";setTimeout(function(){$("sp-tools").focus()},60)}});out.push({label:"Change your starting money",hint:"",run:function(){openMoney()}})}
   out.push({label:"Help and FAQ",hint:"",run:function(){location.hash="help"}});out.push({label:"Privacy",hint:"",run:function(){location.hash="privacy"}});
   out.push({label:"Change your name",hint:"",run:function(){askName(!!me.name)}});
   allWeeks().forEach(function(x){x.wk.tasks.forEach(function(t,i){out.push({label:t,hint:"Week "+x.wk.w+(state.checks[tid(x.wk.w,i)]?", done":""),task:true,run:function(){goToGuide(tid(x.wk.w,i),x.wk.w)}})})});
@@ -1607,9 +1829,10 @@ function renderCmd(){var q=$("cmdIn").value.trim().toLowerCase(),all=cmdCommands
   cmdItems=all.filter(function(c){return !q?!c.task:c.label.toLowerCase().indexOf(q)>=0}).slice(0,12);if(cmdSel>=cmdItems.length)cmdSel=0;
   var L=$("cmdList");L.textContent="";
   if(!cmdItems.length)L.appendChild(el("p",{class:"empty",text:"Nothing matches. Try another word."}));
-  cmdItems.forEach(function(c,i){var it=el("div",{class:"cmd-item",role:"option",id:"cmd-"+i,"aria-selected":String(i===cmdSel)},[el("span",{text:c.label}),el("small",{text:c.hint})]);it.addEventListener("mousemove",function(){if(cmdSel!==i){cmdSel=i;renderCmd()}});it.addEventListener("click",function(){runCmd(i)});L.appendChild(it)});
+  cmdItems.forEach(function(c,i){var it=el("div",{class:"cmd-item",role:"option",id:"cmd-"+i,"aria-selected":String(i===cmdSel)},[el("span",{text:c.label}),el("small",{class:c.key?"cmd-key":"",text:c.hint})]);it.addEventListener("mousemove",function(){if(cmdSel!==i){cmdSel=i;renderCmd()}});it.addEventListener("click",function(){runCmd(i)});L.appendChild(it)});
   $("cmdIn").setAttribute("aria-activedescendant",cmdItems.length?"cmd-"+cmdSel:"")}
 function openCmd(){$("cmdIn").value="";cmdSel=0;$("cmdk").hidden=false;renderCmd();setTimeout(function(){$("cmdIn").focus()},20)}
+$("cmdBtn").addEventListener("click",openCmd);
 function closeCmd(){$("cmdk").hidden=true}
 function runCmd(i){var c=cmdItems[i];closeCmd();if(c)c.run()}
 $("cmdIn").addEventListener("input",function(){cmdSel=0;renderCmd()});
@@ -1617,11 +1840,11 @@ $("cmdIn").addEventListener("keydown",function(e){if(e.key==="ArrowDown"){cmdSel
 $("cmdk").addEventListener("click",function(e){if(e.target===$("cmdk"))closeCmd()});
 document.addEventListener("keydown",function(e){if((e.metaKey||e.ctrlKey)&&(e.key==="k"||e.key==="K")){e.preventDefault();if($("cmdk").hidden)openCmd();else closeCmd()}});
 // keyboard shortcuts
-document.addEventListener("keydown",function(e){if(e.metaKey||e.ctrlKey||e.altKey)return;var t=e.target,tag=t&&t.tagName;if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT"||(t&&t.isContentEditable))return;if(!$("nameModal").hidden||!$("logModal").hidden||!$("cmdk").hidden)return;
+document.addEventListener("keydown",function(e){if(e.metaKey||e.ctrlKey||e.altKey)return;var t=e.target,tag=t&&t.tagName;if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT"||(t&&t.isContentEditable))return;if(!$("nameModal").hidden||!$("logModal").hidden||!$("moneyModal").hidden||!$("dealModal").hidden||!$("cmdk").hidden)return;
   var pages=["home","plan","deal","budget","score","playbook"];if(/^[1-6]$/.test(e.key)){location.hash=pages[Number(e.key)-1];e.preventDefault()}
   else if(e.key==="l"||e.key==="L"){openLog(null);e.preventDefault()}
   else if(e.key==="/"){location.hash="plan";setTimeout(function(){$("gSearch").focus()},50);e.preventDefault()}});
-document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("logModal").hidden)$("logModal").hidden=true});
+document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;if(!$("logModal").hidden)$("logModal").hidden=true;if(!$("moneyModal").hidden)$("moneyModal").hidden=true;if(!$("dealModal").hidden)closeDealModal()});
 function guideText(id,title){var g=GUIDE[id];return (title+" "+(g?g.steps.join(" ")+" "+g.tip+" "+g.time+" "+g.cost:"")).toLowerCase()}
 function renderPlan(){
   var cw=curWeek(),box=$("months"),q=($("gSearch").value||"").trim().toLowerCase(),hits=0;box.textContent="";
@@ -1653,7 +1876,7 @@ function nextTask(){var cw=Math.max(1,curWeek()),best=null;allWeeks().some(funct
 function goToGuide(id,w){openGuides[id]=true;$("gSearch").value="";if(location.hash!=="#plan")location.hash="plan";else renderPlan();setTimeout(function(){renderPlan();var d=document.querySelector('details[data-gid="'+id+'"]');var t=d?d.closest(".guide-row"):$("week-"+w);if(t)t.scrollIntoView({block:"center",behavior:reduced()?"auto":"smooth"})},60)}
 function renderNext(){
   var n=nextTask(),box=$("nextUp");box.textContent="";
-  if(!n){box.appendChild(el("div",null,[el("p",{class:"nu-label",text:"Next up"}),el("h3",{text:"Every task is done."}),el("p",{class:"nu-step",text:"Fill in the Scorecard with your final numbers, then set Day 1 for your next 90 days."})]));box.appendChild(el("div",{class:"nu-actions"},[el("a",{class:"btn",href:"#score",text:"Open the scorecard",style:"text-decoration:none"})]));return}
+  if(!n){box.appendChild(el("div",null,[el("p",{class:"nu-label",text:"Next up"}),el("h3",{text:"Every task is done."}),el("p",{class:"nu-step",text:"Fill in the Progress page with your final numbers, then set Day 1 for your next 90 days."})]));box.appendChild(el("div",{class:"nu-actions"},[el("a",{class:"btn",href:"#score",text:"Open Progress",style:"text-decoration:none"})]));return}
   var id=tid(n.wk.w,n.i),g=GUIDE[id]||{steps:[],time:"",cost:""};
   var behind=n.wk.w<curWeek();
   box.appendChild(el("div",{style:"min-width:0"},[el("p",{class:"nu-label",text:(behind?"Catch up from week ":"Next up, week ")+n.wk.w+": "+n.wk.title}),el("h3",{text:n.wk.tasks[n.i]}),el("p",{class:"nu-step",text:(g.time?g.time+". ":"")+(g.cost?g.cost+". ":"")+(g.steps[0]?"First step: "+g.steps[0]:"")})]));
@@ -1663,61 +1886,141 @@ function renderNext(){
 
 // deal checker (calculator; stays in this browser)
 var dealOk={};
-DEAL_CHECKS.forEach(function(p){var cb=el("input",{type:"checkbox",id:"dc-"+p[0]});cb.checked=true;dealOk[p[0]]=true;cb.addEventListener("change",function(){dealOk[p[0]]=cb.checked;renderDeal()});$("dealChecks").appendChild(el("label",{class:"task",for:"dc-"+p[0]},[cb,el("span",{text:p[1]})]))});
-try{var sd=JSON.parse(localStorage.getItem("fba-deal")||"null");if(sd)["dName","dCost","dSell","dRef","dFba","dShip","dCb"].forEach(function(k){if(typeof sd[k]==="string")$(k).value=sd[k]})}catch(e){}
-function num(id){var x=parseFloat($(id).value);return isFinite(x)?x:0}
+DEAL_CHECKS.forEach(function(p){var cb=el("input",{type:"checkbox",id:"dc-"+p[0]});cb.checked=true;dealOk[p[0]]=true;cb.addEventListener("change",function(){dealOk[p[0]]=cb.checked;renderDeal()});$("dealChecks").appendChild(el("label",{class:"task",for:"dc-"+p[0]},[cb,el("span",null,[p[1],el("small",{class:"chk-note",text:p[2]})])]))});
+REF_CATS.forEach(function(c){$("dCat").appendChild(el("option",{value:c.k,text:c.label}))});
+FBA_SIZES.forEach(function(s){$("dSize").appendChild(el("option",{value:s.k,text:s.label}))});
+function fillWeights(keep){var sel=$("dWeight"),s=FBA_SIZES.filter(function(x){return x.k===$("dSize").value})[0],rows=s&&s.w?s.w:[];sel.textContent="";rows.forEach(function(r){sel.appendChild(el("option",{value:r[0],text:r[0]}))});if(rows.some(function(r){return r[0]===keep}))sel.value=keep}
+function fillDealFees(){var sell=num("dSell"),cat=$("dCat").value,size=$("dSize").value;
+  if(cat!=="custom")$("dRef").value=String(Math.round(refFor(cat,sell).pct*1000)/10);
+  var est=fbaEstimate(size,$("dWeight").value,sell);if(est!==null)$("dFba").value=est.toFixed(2);
+  $("dWeightRow").hidden=!(size==="small"||size==="large");
+  $("dFbaHint").textContent=size==="custom"?"Your exact fee.":size==="big"?"Too big for our estimate. Look it up in Amazon's Revenue Calculator and type the fee.":"Estimate. Amazon's charge to store, pack and ship one item."}
+function dealFees(sell){var r=refFor($("dCat").value||"custom",sell),est=fbaEstimate($("dSize").value,$("dWeight").value,sell);
+  return {refPct:r.pct,refFee:r.fee,refMin:r.min,closeFee:r.close,fba:est===null?num("dFba"):est,fbaEst:est!==null}}
+var DEAL_KEYS=["dName","dCost","dSell","dRef","dFba","dShip","dPc","dTax","dCb"];
+function isKey(list,k){return list.some(function(x){return x.k===k})}
+try{var sd=JSON.parse(localStorage.getItem("fba-deal")||"null");if(sd&&typeof sd==="object"){DEAL_KEYS.forEach(function(k){if(typeof sd[k]==="string")$(k).value=sd[k]});
+  if(isKey(REF_CATS,sd.dCat)){$("dCat").value=sd.dCat;$("dSize").value=isKey(FBA_SIZES,sd.dSize)?sd.dSize:"large";fillWeights(sd.dWeight)}
+  else{$("dCat").value="custom";$("dSize").value="custom";fillWeights()}}
+  else sd=null}catch(e){sd=null}
+if(!sd){var NICHE_CAT={home:"home",toys:"toys",beauty:"beauty",health:"beauty",grocery:"grocery",pets:"pets",office:"office",sports:"sports"},n0=me.profile&&me.profile.niches&&me.profile.niches[0];$("dCat").value=NICHE_CAT[n0]||"other";$("dSize").value="large";fillWeights("4 to 8 oz")}
+fillDealFees();
+function num(id){var x=parseFloat($(id).value);return isFinite(x)&&x>0?x:0}
+var sayVerdict=null;
 function renderDeal(){
-  var cost=num("dCost"),sell=num("dSell"),ref=num("dRef")/100,fba=num("dFba"),ship=num("dShip"),cb=Math.min(num("dCb"),99)/100;
-  var net=cost*(1-cb),refFee=sell*ref,payout=sell-refFee-fba-ship,profit=payout-net,roi=net>0?profit/net:0;
-  var maxNet=Math.min(payout-3,payout/1.3),maxCost=maxNet/(1-cb);
-  var name=$("dName").value||"Untitled product";
+  var cost=num("dCost"),sell=num("dSell"),f=dealFees(sell),refFee=f.refFee,fba=f.fba,ship=num("dShip"),pc=num("dPc"),tax=Math.min(num("dTax"),30)/100,cb=Math.min(num("dCb"),99)/100;
+  var name=$("dName").value||"Untitled product",v=$("verdict"),sb=$("saveDeal");
   $("vName").textContent=name;
   var L=$("vLines");L.textContent="";
-  [["Amazon price",money(sell,2)],["Referral fee",money(-refFee,2)],["FBA fee",money(-fba,2)],["Shipping and prep",money(-ship,2)],["Your cost after cash back",money(-net,2)]].forEach(function(r){L.appendChild(el("span",{text:r[0]}));L.appendChild(el("span",{class:"amt",text:r[1]}))});
+  var big=$("dSize").value==="big";
+  if(!(cost>0&&sell>0)||big){L.appendChild(el("span",{class:"muted",style:"grid-column:1/-1",text:big?"Items bigger than a shoebox cost a lot more for Amazon to ship. Look up the FBA fee in Amazon's Revenue Calculator and type it in the FBA fee box to get an answer.":"Type the store price and the Amazon price to get an answer."}));v.textContent="?";v.className="verdict idle";$("vRoi").textContent="–";$("vRoi").style.color="";$("vMax").textContent="–";$("vNext").textContent="";$("vReasons").textContent="";lastDeal=null;prevVerdict=null;sayVerdict=null;if(sb)sb.disabled=true;if(typeof renderQuick==="function")renderQuick();return}
+  var taxAmt=cost*tax,net=cost*(1+tax)*(1-cb),payout=sell-refFee-f.closeFee-fba-ship-pc,profit=payout-net,roi=net>0?profit/net:0;
+  var maxNet=Math.min(payout-3,payout/1.3),maxCost=maxNet/((1+tax)*(1-cb));
+  var refLabel=refFee>sell*f.refPct+1e-9?"Referral fee ("+money(f.refMin,2)+" minimum)":"Referral fee ("+Math.round(f.refPct*1000)/10+"% of "+money(sell,2)+")";
+  [["Amazon price",money(sell,2)],[refLabel,money(-refFee,2)]].concat(f.closeFee>0?[["Closing fee (books, music, movies)",money(-f.closeFee,2)]]:[]).concat([[f.fbaEst?"FBA fee (estimate)":"FBA fee",money(-fba,2)],["Shipping and supplies",money(-ship,2)]]).concat(pc>0?[["Prep center fee",money(-pc,2)]]:[]).concat([[taxAmt>0?"Your cost with tax, after cash back":"Your cost after cash back",money(-net,2)]]).forEach(function(r){L.appendChild(el("span",{text:r[0]}));L.appendChild(el("span",{class:"amt",text:r[1]}))});
   L.appendChild(el("span",{class:"tot",text:"Profit per unit"}));L.appendChild(el("span",{class:"tot amt",text:money(profit,2),style:"color:"+(profit>=3?"var(--good)":"var(--bad)")}));
   $("vRoi").textContent=Math.round(roi*100)+"%";$("vRoi").style.color=roi>=.3?"var(--good)":"var(--bad)";
   $("vMax").textContent=maxCost>0?money(maxCost,2):"Nothing";
   var reasons=[[profit>=3,profit>=3?"Profit clears the $3 minimum":"Profit is under the $3 minimum"],[roi>=.3,roi>=.3?"ROI clears the 30% minimum":"ROI is under the 30% minimum"]];
   DEAL_CHECKS.forEach(function(p){if(!dealOk[p[0]])reasons.push([false,"Not confirmed: "+p[1].charAt(0).toLowerCase()+p[1].slice(1)])});
-  var nums=profit>=3&&roi>=.3,checks=DEAL_CHECKS.every(function(p){return dealOk[p[0]]}),v=$("verdict");
-  if(nums&&checks){v.textContent="Buy";v.className="verdict buy"}else if(nums||(profit>=2&&roi>=.2)){v.textContent="Close";v.className="verdict close"}else{v.textContent="Pass";v.className="verdict pass"}
-  lastDeal={name:name.slice(0,80),cost:cost,sell:sell,ref:num("dRef"),fba:fba,ship:ship,cb:num("dCb"),profit:Math.round(profit*100)/100,roi:Math.round(roi*100),verdict:v.className.indexOf("buy")>=0?"buy":v.className.indexOf("close")>=0?"close":"pass"};
+  var nums=profit>=3&&roi>=.3,checks=DEAL_CHECKS.every(function(p){return dealOk[p[0]]});
+  if(nums&&checks){v.textContent="Buy";v.className="verdict buy"}else if(nums||(profit>=2&&roi>=.2)){v.textContent="Almost";v.className="verdict close"}else{v.textContent="Pass";v.className="verdict pass"}
+  $("vNext").textContent=nums&&checks?"Looks good. Save it, and move it to Bought once you order.":nums?"Tick every check under \"Before you buy\" to make it a Buy.":maxCost>0?"Find it for "+money(maxCost,2)+" or less to make it a Buy.":"Amazon's fees take too much of this price. Look for another product.";
+  lastDeal={name:name.slice(0,80),cost:cost,sell:sell,cat:$("dCat").value,ref:Math.round(f.refPct*1e5)/1e3,refMin:f.refMin,closeFee:f.closeFee,fba:fba,ship:ship,pc:pc,tax:num("dTax"),cb:num("dCb"),profit:Math.round(profit*100)/100,roi:Math.round(roi*100),verdict:v.className.indexOf("buy")>=0?"buy":v.className.indexOf("close")>=0?"close":"pass"};
+  if(f.fbaEst){lastDeal.size=$("dSize").value;lastDeal.weight=$("dWeight").value}
+  if(sb)sb.disabled=!canEdit();
   if(prevVerdict!==null&&prevVerdict!==lastDeal.verdict&&!reduced()){stampCls="stamp-"+lastDeal.verdict;stampUntil=Date.now()+560;void v.offsetWidth;var rc=document.querySelector(".receipt");if(lastDeal.verdict==="buy"&&rc){rc.classList.remove("shake");void rc.offsetWidth;rc.classList.add("shake");setTimeout(function(){rc.classList.remove("shake")},600)}}
   if(stampCls&&Date.now()<stampUntil)v.classList.add(stampCls);
   prevVerdict=lastDeal.verdict;
+  if(sayVerdict!==lastDeal.verdict){sayVerdict=lastDeal.verdict;$("vSay").textContent=v.textContent+". Profit "+money(profit,2)+" each, "+Math.round(roi*100)+"% return."}
   var R=$("vReasons");R.textContent="";reasons.forEach(function(r){R.appendChild(el("div",{class:"reason "+(r[0]?"ok":"bad")},[el("i"),el("span",{text:r[1]})]))});
   if(typeof renderQuick==="function")renderQuick();
 }
-$("dealForm").addEventListener("input",function(){renderDeal();try{var o={};["dName","dCost","dSell","dRef","dFba","dShip","dCb"].forEach(function(k){o[k]=$(k).value});localStorage.setItem("fba-deal",JSON.stringify(o))}catch(e){}});
+function onDealEdit(e){var id=e&&e.target?e.target.id:"";
+  if(id==="dRef")$("dCat").value="custom";
+  if(id==="dFba")$("dSize").value="custom";
+  if(id==="dSize")fillWeights($("dWeight").value);
+  fillDealFees();renderDeal();
+  try{var o={};DEAL_KEYS.concat(["dCat","dSize","dWeight"]).forEach(function(k){o[k]=$(k).value});localStorage.setItem("fba-deal",JSON.stringify(o))}catch(er){}}
+$("dealForm").addEventListener("input",onDealEdit);
+$("dealForm").addEventListener("change",onDealEdit);
+document.addEventListener("click",function(e){var b=e.target&&e.target.closest?e.target.closest(".qhelp"):null;if(!b)return;var p=$(b.getAttribute("aria-controls"));if(!p)return;p.hidden=!p.hidden;b.setAttribute("aria-expanded",String(!p.hidden))});
 $("dealForm").addEventListener("submit",function(e){e.preventDefault()});
+document.querySelectorAll("[data-gowords]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();var go=function(){setTimeout(function(){var t=$("words");if(t)t.scrollIntoView({block:"start",behavior:reduced()?"auto":"smooth"})},60)};if(location.hash==="#help"){go();return}window.addEventListener("hashchange",function h(){window.removeEventListener("hashchange",h);go()});location.hash="help"})});
+document.querySelectorAll("[data-goprep]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();location.hash="playbook";setTimeout(function(){var t=$("prepCenters");if(t)t.scrollIntoView({block:"start",behavior:reduced()?"auto":"smooth"})},60)})});
 
 // ---- shared saved deals ----
 var prevVerdict=null,stampCls="",stampUntil=0,lastToggled=null;
 var lastDeal=null,dealsColl=null,deals=[],dfilter="all";
-var STATUS={idea:"To decide",bought:"Bought",passed:"Passed"},VERD={buy:"Buy",close:"Close",pass:"Pass"};
-function saveLocalDeals(){try{localStorage.setItem("fba-deals",JSON.stringify(deals.slice(0,200)))}catch(e){}}
+var STATUS={idea:"To decide",bought:"Bought",sold:"Sold",passed:"Passed"},VERD={buy:"Buy",close:"Almost",pass:"Pass"};
+function saveLocalDeals(){try{localStorage.setItem("fba-deals",JSON.stringify(deals.slice(0,200)))}catch(e){setSave(false,"Your browser didn't save this. Go to Privacy and download a backup.")}}
 $("saveDeal").addEventListener("click",async function(){
   if(!canEdit()||!lastDeal)return;
   var d=Object.assign({},lastDeal,{by:(me.name||"Someone").slice(0,40),at:Date.now(),status:"idea"});
   if(dealsColl){try{await dealsColl.add(d)}catch(e){toast(e&&e.code==="quota_exceeded"?"The deal list is full. Remove old deals first.":"Couldn't save the deal. Try again.");return}}
-  else{d.id="l"+Date.now();deals.unshift(d);saveLocalDeals();renderDeals()}
+  else{if(deals.length>=200){toast("Your deal list is full (200). Remove old deals to save new ones.");return}d.id="l"+Date.now();deals.unshift(d);saveLocalDeals();renderDeals()}
   toast("Saved to the deal list.");touch({action:"Saved the deal “"+d.name+"”"});
 });
 document.querySelectorAll(".dfilter button").forEach(function(b){b.addEventListener("click",function(){dfilter=b.dataset.df;document.querySelectorAll(".dfilter button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});renderDeals()})});
-function loadDeal(d){[["dName","name"],["dCost","cost"],["dSell","sell"],["dRef","ref"],["dFba","fba"],["dShip","ship"],["dCb","cb"]].forEach(function(p){if(d[p[1]]!==undefined)$(p[0]).value=String(d[p[1]]).slice(0,80)});$("dealForm").dispatchEvent(new Event("input"));window.scrollTo({top:0,behavior:reduced()?"auto":"smooth"});toast("Loaded into the checker.")}
-async function setDealStatus(d,st){if(dealsColl){try{await dealsColl.doc(d.id).update({status:st})}catch(e){toast("Couldn't update the deal.")}}else{d.status=st;saveLocalDeals();renderDeals()}touch({action:"Marked “"+String(d.name).slice(0,60)+"” as "+STATUS[st].toLowerCase()})}
-async function removeDeal(d){if(dealsColl){try{await dealsColl.doc(d.id).delete()}catch(e){toast("Couldn't remove the deal.");return}}else{deals=deals.filter(function(x){return x!==d});saveLocalDeals();renderDeals()}toast("Deal removed.");touch({action:"Removed the deal “"+String(d.name).slice(0,60)+"”"})}
+function loadDeal(d){$("dCat").value=isKey(REF_CATS,d.cat)?d.cat:"custom";$("dSize").value="custom";fillWeights();[["dName","name"],["dCost","cost"],["dSell","sell"],["dRef","ref"],["dFba","fba"],["dShip","ship"],["dPc","pc"],["dTax","tax"],["dCb","cb"]].forEach(function(p){if(d[p[1]]!==undefined)$(p[0]).value=String(d[p[1]]).slice(0,80)});$("dealForm").dispatchEvent(new Event("input"));window.scrollTo({top:0,behavior:reduced()?"auto":"smooth"});toast("Loaded into the checker.")}
+async function setDealStatus(d,st,extra,msg){var up=Object.assign({status:st},extra||{});if(dealsColl){try{await dealsColl.doc(d.id).update(up)}catch(e){toast("Couldn't update the deal.");return}}else{Object.assign(d,up);saveLocalDeals();renderAll()}touch({action:msg||"Marked “"+String(d.name).slice(0,60)+"” as "+STATUS[st].toLowerCase()})}
+async function removeDeal(d){var counted=dealTracked(d);if(dealsColl){try{await dealsColl.doc(d.id).delete()}catch(e){toast("Couldn't remove the deal.");return}}else{deals=deals.filter(function(x){return x!==d});saveLocalDeals();renderAll()}toast(counted?"Deal removed. Its money was taken off your totals.":"Deal removed.");touch({action:"Removed the deal “"+String(d.name).slice(0,60)+"”"})}
+// every status change goes through here
+function moveDeal(d,st){if(!canEdit()||!STATUS[st])return;var from=d.status||"idea";if(from===st)return;
+  if(st==="sold"){openDealModal(d,"sale");return}
+  if(st==="bought"&&from!=="sold"){openDealModal(d,"buy");return}
+  var sl=dealSales(d);
+  if(st==="bought"){var last=sl.pop();setDealStatus(d,"bought",{sales:sl});toast(last?"Your last sale ("+last.u+" at "+money(last.p,2)+") was taken off.":"Moved to Bought.");return}
+  if((from==="bought"||from==="sold")&&sl.length){renderDeals();toast("This deal has sales saved, so it stays in "+STATUS[from]+" to keep them in your totals.");return}
+  if(from==="bought"||from==="sold"){setDealStatus(d,st,{sales:[]});toast("Its money was taken back off your totals.");return}
+  setDealStatus(d,st);toast("Moved to "+STATUS[st]+".")}
+// "You bought it" / "Record a sale"
+var dm={d:null,mode:"buy",needBuy:true};
+function dmUnits(){if(!dm.needBuy)return dealUnits(dm.d);var n=Math.round(Number($("dmBought").value));return isFinite(n)&&n>=1?Math.min(9999,n):0}
+function dmLeft(){return Math.max(0,dmUnits()-(dm.needBuy?0:dealSoldUnits(dm.d)))}
+function dmUpdate(){var d=dm.d;if(!d)return;var net=dealNet(d),line="";
+  if(dm.mode==="buy"){var n=dmUnits();if(n)line="This takes "+money(n*net,2)+" off Money left."}
+  else{var left=dmLeft(),u=Math.round(Number($("dmSold").value)),ps=$("dmPrice").value,p=Number(ps);$("dmSold").max=String(Math.max(1,left));
+    if(u>=1&&ps!==""&&isFinite(p)&&p>=0){var pay=dealPayout(d,p);line="Amazon pays you about "+money(u*pay,2)+" after its fees. Profit "+money(u*(pay-dealExtra(d)-net),2)+" after your shipping and prep costs too."}}
+  $("dmLine").textContent=line;$("dmErr").hidden=true}
+function openDealModal(d,mode){if(!canEdit())return;var st=d.status||"idea";dm.d=d;dm.mode=mode;dm.needBuy=mode==="buy"||(st!=="bought"&&st!=="sold")||d.units===undefined;
+  $("dmTitle").textContent=mode==="buy"?"You bought it":"Record a sale";$("dmName").textContent=String(d.name||"Untitled").slice(0,80);
+  $("dmBoughtRow").hidden=!dm.needBuy;$("dmSoldRow").hidden=mode==="buy";$("dmPriceRow").hidden=mode==="buy";$("dmOk").textContent=mode==="buy"?"Save":"Save sale";
+  $("dmBought").value=String(dealUnits(d));if(mode==="sale"){$("dmSold").value=String(Math.max(1,dmLeft()));$("dmPrice").value=cnum(d.sell)?String(cnum(d.sell)):""}
+  dmUpdate();$("dealModal").hidden=false;setTimeout(function(){$(dm.needBuy?"dmBought":"dmSold").focus()},30)}
+function closeDealModal(){$("dealModal").hidden=true;dm.d=null;renderDeals()}
+function dmErr(t){$("dmErr").textContent=t;$("dmErr").hidden=false}
+["dmBought","dmSold","dmPrice"].forEach(function(id){$(id).addEventListener("input",dmUpdate)});
+$("dmCancel").addEventListener("click",closeDealModal);
+$("dealModal").addEventListener("click",function(e){if(e.target===$("dealModal"))closeDealModal()});
+$("dmForm").addEventListener("submit",function(e){e.preventDefault();var d=dm.d;if(!d||!canEdit())return;var n=dmUnits(),nm=String(d.name||"Untitled").slice(0,60);
+  if(!n){dmErr("Type how many you bought (1 or more).");return}
+  if(dm.mode==="buy"){$("dealModal").hidden=true;dm.d=null;setDealStatus(d,"bought",{units:n,boughtAt:Date.now()},"Bought "+n+" × “"+nm+"”");return}
+  var left=dmLeft(),u=Math.round(Number($("dmSold").value)),ps=$("dmPrice").value,p=Number(ps),old=dm.needBuy?[]:dealSales(d);
+  if(!(u>=1)){dmErr("Type how many sold (1 or more).");return}
+  if(u>left){dmErr(left?"You have "+left+" left to sell.":"All of them are already sold.");return}
+  if(ps===""||!isFinite(p)||p<0){dmErr("Type the price each one sold for.");return}
+  if(old.length>=50){dmErr("This deal already has 50 sales saved, the most it can hold.");return}
+  p=Math.round(p*100)/100;var sales=old.concat([{u:u,p:p,at:Date.now()}]),sold=sales.reduce(function(a,x){return a+x.u},0),extra={sales:sales};
+  if(dm.needBuy){extra.units=n;extra.boughtAt=Date.now()}
+  $("dealModal").hidden=true;dm.d=null;setDealStatus(d,sold>=n?"sold":"bought",extra,"Sold "+u+" × “"+nm+"” for "+money(u*p,2))});
 var dview="board";
 document.querySelectorAll(".dview button").forEach(function(b){b.addEventListener("click",function(){dview=b.dataset.dv;document.querySelectorAll(".dview button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});renderDeals()})});
 function renderBoard(){var bd=$("dealBoard");if(!bd)return;bd.textContent="";
-  var cols=[["idea","To decide","var(--pink)"],["bought","Bought","var(--lime)"],["passed","Passed","var(--ink-2)"]];
+  var cols=[["idea","To decide","var(--pink)"],["bought","Bought","var(--blue)"],["sold","Sold","var(--lime)"],["passed","Passed","var(--ink-2)"]];
   cols.forEach(function(c){var list=deals.filter(function(d){return (d.status||"idea")===c[0]&&(dfilter==="all"||dfilter===c[0])});
     var col=el("div",{class:"col",style:"--cc:"+c[2],"data-st":c[0],"aria-label":c[1]+" column"},[el("div",{class:"col-head"},[el("span",{text:c[1]}),el("b",{text:String(list.length)})])]);
-    if(!list.length)col.appendChild(el("p",{class:"empty-col",text:canEdit()?"Drag a deal here":"No deals"}));
-    list.forEach(function(d){var v=VERD[d.verdict]?d.verdict:"pass",profit=Number(d.profit)||0;
+    if(!list.length&&deals.length)col.appendChild(el("p",{class:"empty-col",text:canEdit()?"No deals here yet":"No deals"}));
+    list.forEach(function(d){var v=VERD[d.verdict]?d.verdict:"pass",profit=Number(d.profit)||0,nm=String(d.name||"Untitled").slice(0,80),st=d.status||"idea";
+      var nb=el("button",{type:"button",class:"dname",style:"overflow-wrap:anywhere",text:nm});nb.addEventListener("click",function(){loadDeal(d)});
+      var sel=el("select",{class:"dstatus","aria-label":"Move “"+nm+"” to"});Object.keys(STATUS).forEach(function(k){var o=el("option",{value:k,text:STATUS[k]});if(st===k)o.selected=true;sel.appendChild(o)});sel.disabled=!canEdit();
+      sel.addEventListener("change",function(){moveDeal(d,sel.value)});
+      var some=null;if(st==="bought"&&canEdit()){some=el("button",{type:"button",class:"btn ghost dc-sell",text:"Sold some"});some.addEventListener("click",function(){openDealModal(d,"sale")})}
       var card=el("div",{class:"dcard",draggable:canEdit()?"true":"false"},[
-        el("div",{class:"dc-top"},[el("span",{style:"font-weight:700;overflow-wrap:anywhere",text:String(d.name||"Untitled").slice(0,80)}),el("span",{class:"vpill "+v,text:VERD[v]})]),
+        el("div",{class:"dc-top"},[nb,el("span",{class:"vpill "+v,text:VERD[v]})]),
         el("div",{class:"dc-nums"},[el("span",null,["Buy ",el("b",{text:money(Number(d.cost)||0,2)})]),el("span",null,["Profit ",el("b",{text:money(profit,2),style:"color:"+(profit>=3?"var(--good)":"var(--bad)")})]),el("span",null,["ROI ",el("b",{text:(Number(d.roi)||0)+"%"})])]),
+        dealTracked(d)?el("div",{class:"dc-units",text:"Bought "+dealUnits(d)+" · Sold "+dealSoldUnits(d)}):null,
+        el("div",{class:"dc-act"},[sel,some]),
         el("div",{class:"dc-foot"},[el("span",{text:String(d.by||"Someone").slice(0,40)}),el("span",{text:d.at?ago(d.at):""})])]);
       card.addEventListener("dragstart",function(e){card.classList.add("dragging");e.dataTransfer.setData("text/plain",String(d.id));e.dataTransfer.effectAllowed="move"});
       card.addEventListener("dragend",function(){card.classList.remove("dragging")});
@@ -1725,63 +2028,71 @@ function renderBoard(){var bd=$("dealBoard");if(!bd)return;bd.textContent="";
       col.appendChild(card)});
     col.addEventListener("dragover",function(e){if(!canEdit())return;e.preventDefault();col.classList.add("over")});
     col.addEventListener("dragleave",function(){col.classList.remove("over")});
-    col.addEventListener("drop",function(e){e.preventDefault();col.classList.remove("over");var id=e.dataTransfer.getData("text/plain"),d=deals.find(function(x){return String(x.id)===id});if(d&&(d.status||"idea")!==c[0]){if(!dealsColl)d.status=c[0];setDealStatus(d,c[0]);toast("Moved to "+c[1]+".")}});
+    col.addEventListener("drop",function(e){e.preventDefault();col.classList.remove("over");var id=e.dataTransfer.getData("text/plain"),d=deals.find(function(x){return String(x.id)===id});if(d&&(d.status||"idea")!==c[0])moveDeal(d,c[0])});
     bd.appendChild(col)});
 }
 function renderDeals(){
   if(typeof renderPipeline==="function")renderPipeline();
-  $("dealBoard").hidden=dview!=="board";$("dealTable").hidden=dview!=="table";renderBoard();
+  $("dealBoard").hidden=dview!=="board";$("dealTable").hidden=dview!=="table";$("dealsEmpty").hidden=deals.length>0;renderBoard();
   var rows=$("dealRows");rows.textContent="";
   var list=deals.filter(function(d){return dfilter==="all"||(d.status||"idea")===dfilter});
-  if(!list.length){rows.appendChild(el("tr",null,[el("td",{colspan:"9",class:"muted",text:deals.length?"No deals with this status.":"No saved deals yet. Check a product above, then click Save this deal."})]));return}
+  if(!list.length){rows.appendChild(el("tr",null,[el("td",{colspan:"10",class:"muted",text:deals.length?"No deals with this status.":"No saved deals yet. Check a product above, then click Save this deal."})]));return}
   list.forEach(function(d){
     var nm=el("button",{type:"button",class:"dname",text:String(d.name||"Untitled").slice(0,80)});nm.addEventListener("click",function(){loadDeal(d)});
     var sel=el("select",{class:"dstatus","aria-label":"Status of "+String(d.name||"deal").slice(0,60)});Object.keys(STATUS).forEach(function(k){var o=el("option",{value:k,text:STATUS[k]});if((d.status||"idea")===k)o.selected=true;sel.appendChild(o)});sel.disabled=!canEdit();
-    sel.addEventListener("change",function(){setDealStatus(d,sel.value)});
+    sel.addEventListener("change",function(){moveDeal(d,sel.value)});
     var x=el("button",{type:"button",class:"dx","aria-label":"Remove "+String(d.name||"deal").slice(0,60),text:"×"});x.disabled=!canEdit();var armed=false;
     x.addEventListener("click",function(){if(!armed){armed=true;x.textContent="Remove?";x.classList.add("confirm");setTimeout(function(){armed=false;x.textContent="×";x.classList.remove("confirm")},3000);return}removeDeal(d)});
     var v=VERD[d.verdict]?d.verdict:"pass",profit=Number(d.profit)||0;
-    rows.appendChild(el("tr",null,[el("td",null,[nm]),el("td",{class:"amt",text:money(Number(d.cost)||0,2)}),el("td",{class:"amt",text:money(Number(d.sell)||0,2)}),el("td",{class:"amt",text:money(profit,2),style:"color:"+(profit>=3?"var(--good)":"var(--bad)")}),el("td",{class:"amt",text:(Number(d.roi)||0)+"%"}),el("td",null,[el("span",{class:"vpill "+v,text:VERD[v]})]),el("td",{class:"muted small",text:String(d.by||"Someone").slice(0,40)+(d.at?", "+new Date(d.at).toLocaleDateString("en-US",{month:"short",day:"numeric"}):"")}),el("td",null,[sel]),el("td",null,[x])]));
+    rows.appendChild(el("tr",null,[el("td",null,[nm]),el("td",{class:"amt",text:money(Number(d.cost)||0,2)}),el("td",{class:"amt",text:money(Number(d.sell)||0,2)}),el("td",{class:"amt",text:money(profit,2),style:"color:"+(profit>=3?"var(--good)":"var(--bad)")}),el("td",{class:"amt",text:(Number(d.roi)||0)+"%"}),el("td",null,[el("span",{class:"vpill "+v,text:VERD[v]})]),el("td",{class:"amt",text:dealTracked(d)?dealUnits(d)+" / "+dealSoldUnits(d):"—"}),el("td",{class:"muted small",text:String(d.by||"Someone").slice(0,40)+(d.at?", "+new Date(d.at).toLocaleDateString("en-US",{month:"short",day:"numeric"}):"")}),el("td",null,[sel]),el("td",null,[x])]));
   });
 }
 
 function renderBudget(){
-  var t=state.tier,total=BUDGET.reduce(function(s,x){return s+x[t]},0);
-  document.querySelectorAll(".seg button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.tier===t))});
+  var t=state.tier,total=BUDGET.reduce(function(s,x){return s+x[t]},0),m=moneyNow();
+  document.querySelectorAll(".seg button[data-tier]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.tier===t))});
+  var bs=$("bStart");if(bs){bs.disabled=!canEdit();bs.placeholder=String(defaultStart());if(document.activeElement!==bs)bs.value=state.kpi.startMoney===undefined?"":state.kpi.startMoney}
+  renderMoneyBreak($("bBreak"),m);
+  var pn=$("mPlanNote");if(pn){pn.hidden=!(m.start<total);pn.textContent="You're working with "+money(m.start)+" and this plan adds up to "+money(total)+". Start with stock and the free tools, and add paid tools once you're selling."}
   $("bTotal").textContent=money(total);
   var a=$("alloc"),lg=$("legend");a.textContent="";lg.textContent="";
   BUDGET.forEach(function(x){if(!x[t])return;var p=x[t]/total*100;var s=el("div",{style:"width:"+p+"%;background:"+x.color,title:x.name+": "+money(x[t])});if(p>8)s.textContent=Math.round(p)+"%";a.appendChild(s);lg.appendChild(el("span",null,[el("i",{style:"background:"+x.color}),x.name+", "+money(x[t])]))});
   var rows=$("bRows"),f=document.activeElement&&document.activeElement.id,spentTotal=0;
   if(!rows.dataset.built){rows.textContent="";
     BUDGET.forEach(function(x){
-      var inp=el("input",{type:"number",min:"0",step:"1",id:"sp-"+x.k,"data-edit":"",placeholder:"0","aria-label":"Spent so far on "+x.name,style:"width:96px;text-align:right"});
-      inp.addEventListener("input",function(){if(!canEdit())return;if(inp.value==="")delete state.spent[x.k];else state.spent[x.k]=Math.max(0,Number(inp.value));persist();renderBudget()});
+      var isInv=x.k==="inv";
+      var inp=el("input",{type:"number",min:"0",step:"1",inputmode:"decimal",id:"sp-"+x.k,"data-edit":"",placeholder:isInv?"Other stock":"0","aria-label":isInv?"Other stock":"Spent so far on "+x.name,style:"width:"+(isInv?"118px":"96px")+";text-align:right"});
+      inp.addEventListener("input",function(){if(!canEdit())return;if(inp.value==="")delete state.spent[x.k];else state.spent[x.k]=Math.max(0,Number(inp.value)||0);persist();renderBudget();renderHome()});
       inp.addEventListener("change",function(){if(canEdit())touch({action:"Logged spending on "+x.name.toLowerCase()})});
-      rows.appendChild(el("tr",null,[el("td",null,[el("div",{text:x.name,style:"font-weight:600"}),el("div",{class:"note",text:x.note})]),el("td",{class:"muted",text:x.when}),el("td",{class:"amt",id:"pl-"+x.k}),el("td",{class:"amt"},[inp]),el("td",{class:"amt",id:"lf-"+x.k})]));
+      rows.appendChild(el("tr",null,[el("td",null,[el("div",{text:x.name,style:"font-weight:600"}),el("div",{class:"note",text:isInv?"Filled in from your deals. Type here only stock you didn't save as a deal.":x.note})]),el("td",{class:"muted",text:x.when}),el("td",{class:"amt",id:"pl-"+x.k}),el("td",{class:"amt"},[isInv?el("div",{class:"note",id:"sp-deals",style:"margin-bottom:6px"}):null,inp]),el("td",{class:"amt",id:"lf-"+x.k})]));
     });
     rows.appendChild(el("tr",{class:"total"},[el("td",{text:"Total for the first 90 days"}),el("td"),el("td",{class:"amt",id:"plT"}),el("td",{class:"amt",id:"spT"}),el("td",{class:"amt",id:"lfT"})]));
     rows.dataset.built="1";
   }
-  BUDGET.forEach(function(x){var sp=Number(state.spent[x.k])||0;spentTotal+=sp;var inp=$("sp-"+x.k);inp.disabled=!canEdit();if(f!=="sp-"+x.k)inp.value=state.spent[x.k]===undefined?"":state.spent[x.k];$("pl-"+x.k).textContent=money(x[t]);var lf=x[t]-sp,c=$("lf-"+x.k);c.textContent=money(lf);c.style.color=lf<0?"var(--bad)":"var(--ink-2)"});
+  $("sp-deals").textContent=money(m.stock,2)+" from your Bought deals";
+  BUDGET.forEach(function(x){var sp=cnum(state.spent[x.k])+(x.k==="inv"?m.stock:0);spentTotal+=sp;var inp=$("sp-"+x.k);inp.disabled=!canEdit();if(f!=="sp-"+x.k)inp.value=state.spent[x.k]===undefined?"":state.spent[x.k];$("pl-"+x.k).textContent=money(x[t]);var lf=x[t]-sp,c=$("lf-"+x.k);c.textContent=money(lf);c.style.color=lf<0?"var(--bad)":"var(--ink-2)"});
   $("plT").textContent=money(total);$("spT").textContent=money(spentTotal);var lt=total-spentTotal;$("lfT").textContent=money(lt);$("lfT").style.color=lt<0?"var(--bad)":"";
   $("bSpent").textContent="Spent so far: "+money(spentTotal)+" of "+money(total)+(total?" ("+Math.round(spentTotal/total*100)+"%)":"")+(lt<0?". Over budget by "+money(-lt)+".":"");
   $("bMeter").style.width=Math.min(100,total?spentTotal/total*100:0)+"%";$("bMeter").style.background=lt<0?"var(--bad)":"var(--good)";
 }
-document.querySelectorAll(".seg button").forEach(function(b){b.addEventListener("click",function(){if(!canEdit()||state.tier===b.dataset.tier)return;state.tier=b.dataset.tier;state.tierSet=true;persist();renderBudget();touch({action:"Switched the budget to "+(state.tier==="rec"?"Recommended":"Lean")})})});
+$("bStart").addEventListener("input",function(){if(!canEdit())return;var v=$("bStart").value,n=Number(v);if(v==="")delete state.kpi.startMoney;else if(isFinite(n))state.kpi.startMoney=Math.round(Math.min(1e7,Math.max(0,n))*100)/100;else return;persist();renderBudget();renderHome()});
+$("bStart").addEventListener("change",function(){if(canEdit())touch({action:"Set starting money to "+money(startMoney())})});
+document.querySelectorAll(".seg button[data-tier]").forEach(function(b){b.addEventListener("click",function(){if(!canEdit()||state.tier===b.dataset.tier)return;state.tier=b.dataset.tier;state.tierSet=true;persist();renderBudget();renderHome();touch({action:"Switched the budget to "+(state.tier==="rec"?"Recommended":"Lean")})})});
 
 
 // ---- progress chart: cumulative from $0, week 0 to 13 ----
 var chartMode="money",chartDrawn=false;
 document.querySelectorAll("#chartMode button").forEach(function(b){b.addEventListener("click",function(){chartMode=b.dataset.cm;document.querySelectorAll("#chartMode button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});chartDrawn=false;renderChart()})});
-function cumSeries(key){var out=[0],run=0;for(var w=1;w<=13;w++){var e=state.log.find(function(x){return x.w===w});run+=e?e[key]:0;out.push(run)}return out}
+function cumSeries(key,m){m=m||moneyNow();var out=[0],run=0;for(var w=1;w<=13;w++){run+=weekVal(w,key,m);out.push(run)}return out}
 function goalPath(){var out=[0];if(chartMode==="units"){var pts=[[0,0],[4,5],[9,20],[13,50]];for(var w=1;w<=13;w++){for(var j=1;j<pts.length;j++){if(w<=pts[j][0]){var a=pts[j-1],b=pts[j];out.push(a[1]+(b[1]-a[1])*(w-a[0])/(b[0]-a[0]));break}}}return out}
   var t=salesTargets(),run=0;for(var w2=1;w2<=13;w2++){run+=w2<=4?t[0]/4:w2<=8?t[1]/4:t[2]/5;out.push(run)}return out}
 function niceMax(v){if(v<=0)return 10;var e=Math.pow(10,Math.floor(Math.log10(v))),f=v/e;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*e}
 function renderChart(){var svg=$("chart");if(!svg||$("view-score").hidden&&chartDrawn)return;
   var wrap=$("chartWrap"),W=Math.max(300,wrap.clientWidth||800),H=svg.clientHeight||320,L=58,R=96,T=14,B=30;
   svg.setAttribute("viewBox","0 0 "+W+" "+H);
-  var cw=Math.max(0,Math.min(13,curWeek())),isMoney=chartMode==="money";
-  var series=isMoney?[{k:"sales",name:"Sales",col:"var(--c-sales)",v:cumSeries("sales")},{k:"profit",name:"Profit",col:"var(--c-profit)",v:cumSeries("profit")}]:[{k:"units",name:"Units",col:"var(--c-sales)",v:cumSeries("units")}];
+  var cw=Math.max(0,Math.min(13,curWeek())),isMoney=chartMode==="money",mn=moneyNow();
+  var hasWeek=function(w){var b=mn.byWeek[w];return state.log.some(function(x){return x.w===w})||!!(w>=1&&b&&(b.sales>0||b.units>0))};
+  var series=isMoney?[{k:"sales",name:"Sales",col:"var(--c-sales)",v:cumSeries("sales",mn)},{k:"profit",name:"Profit",col:"var(--c-profit)",v:cumSeries("profit",mn)}]:[{k:"units",name:"Units",col:"var(--c-sales)",v:cumSeries("units",mn)}];
   var goal=goalPath(),fmt=isMoney?function(x){return x>=1000?"$"+(x/1000).toFixed(x>=10000?0:1).replace(/\.0$/,"")+"k":"$"+Math.round(x)}:function(x){return String(Math.round(x))};
   var top=niceMax(Math.max.apply(null,goal.concat(series[0].v,series.length>1?series[1].v:[0]))*1.05),bottom=Math.min(0,Math.min.apply(null,series.map(function(s){return Math.min.apply(null,s.v)})));
   var X=function(w){return L+(W-L-R)*w/13},Y=function(v){return T+(H-T-B)*(1-(v-bottom)/(top-bottom))};
@@ -1796,7 +2107,7 @@ function renderChart(){var svg=$("chart");if(!svg||$("view-score").hidden&&chart
   series.forEach(function(s,si){var pts=s.v.slice(0,end+1),d=pts.map(function(v,i){return (i?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1)}).join(" ");
     if(si===0&&pts.length>1)h.push('<path class="ar" d="'+d+" L"+X(end).toFixed(1)+" "+Y(Math.max(0,bottom)).toFixed(1)+" L"+X(0)+" "+Y(Math.max(0,bottom)).toFixed(1)+' Z" fill="'+s.col+'" opacity=".1"/>');
     if(pts.length>1)h.push('<path class="ln" pathLength="1" d="'+d+'" fill="none" stroke="'+s.col+'" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>');
-    pts.forEach(function(v,i){if(i===pts.length-1||state.log.some(function(x){return x.w===i}))h.push('<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(v).toFixed(1)+'" r="'+(i===pts.length-1?5:3.5)+'" fill="'+s.col+'" stroke="var(--surface)" stroke-width="2"/>')});
+    pts.forEach(function(v,i){if(i===pts.length-1||hasWeek(i))h.push('<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(v).toFixed(1)+'" r="'+(i===pts.length-1?5:3.5)+'" fill="'+s.col+'" stroke="var(--surface)" stroke-width="2"/>')});
     var ly=Y(pts[pts.length-1]);labelYs.forEach(function(o){if(Math.abs(o-ly)<16)ly=o+(ly>=o?16:-16)});labelYs.push(ly);
     h.push('<text x="'+(X(end)+10).toFixed(1)+'" y="'+(ly+4).toFixed(1)+'" class="lab">'+s.name+" "+fmt(pts[pts.length-1])+'</text>')});
   h.push('<line id="cx" x1="0" x2="0" y1="'+T+'" y2="'+(H-B)+'" stroke="var(--ink)" stroke-width="1" opacity="0"/><rect id="chit" x="'+L+'" y="'+T+'" width="'+(W-L-R)+'" height="'+(H-T-B)+'" fill="transparent"/>');
@@ -1810,34 +2121,36 @@ function renderChart(){var svg=$("chart");if(!svg||$("view-score").hidden&&chart
   var hit=$("chit"),cx=$("cx"),tip=$("ctip");
   function show(evt){var r=svg.getBoundingClientRect(),px=(evt.clientX-r.left)*(W/r.width),w=Math.max(0,Math.min(end,Math.round((px-L)/((W-L-R)/13))));
     cx.setAttribute("x1",X(w));cx.setAttribute("x2",X(w));cx.setAttribute("opacity",".25");
-    var e=state.log.find(function(x){return x.w===w});tip.textContent="";tip.appendChild(el("b",{text:w===0?"Start":"Week "+w+(e?"":" (not logged)")}));
-    series.forEach(function(s){tip.appendChild(el("div",{class:"r"},[el("span",null,[el("i",{style:"background:"+s.col}),s.name+" so far"]),el("span",{class:"big",text:fmt(s.v[w])})]));if(e)tip.appendChild(el("div",{class:"r",style:"opacity:.75;font-size:12px"},[el("span",{text:"That week"}),el("span",{text:(s.k==="units"?"+":"+")+(isMoney?money(e[s.k]):e[s.k])})]))});
+    var e=hasWeek(w);tip.textContent="";tip.appendChild(el("b",{text:w===0?"Start":"Week "+w+(e?"":" (nothing yet)")}));
+    series.forEach(function(s){tip.appendChild(el("div",{class:"r"},[el("span",null,[el("i",{style:"background:"+s.col}),s.name+" so far"]),el("span",{class:"big",text:fmt(s.v[w])})]));if(e&&w>0){var wv=weekVal(w,s.k,mn);tip.appendChild(el("div",{class:"r",style:"opacity:.75;font-size:12px"},[el("span",{text:"That week"}),el("span",{text:(wv<0?"":"+")+(isMoney?money(wv):String(wv))})]))}});
     tip.appendChild(el("div",{class:"r",style:"opacity:.75;font-size:12px;margin-top:4px"},[el("span",{text:"Goal pace"}),el("span",{text:fmt(goal[w])})]));
     tip.hidden=false;var tx=X(w)*(r.width/W),tw=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(r.width-tw,tx+12))+"px";tip.style.top="8px"}
   function hide(){tip.hidden=true;cx.setAttribute("opacity","0")}
   hit.addEventListener("pointermove",show);hit.addEventListener("pointerdown",show);hit.addEventListener("pointerleave",hide);
 }
 window.addEventListener("resize",function(){if(!$("view-score").hidden){chartDrawn=true;renderChart()}});
-function renderLog(){var rows=$("logRows");if(!rows)return;rows.textContent="";
-  if(!state.log.length){rows.appendChild(el("tr",null,[el("td",{colspan:"7",class:"muted",text:"No weeks logged yet. Everyone starts at $0. Log your first week to start your line."})]));return}
-  var run=0;state.log.slice().sort(function(a,b){return a.w-b.w}).forEach(function(e){run+=e.sales;
-    var ed=el("button",{type:"button",text:"Edit"});ed.disabled=!canEdit();ed.addEventListener("click",function(){openLog(e.w)});
-    var rm=el("button",{type:"button",text:"Remove"});rm.disabled=!canEdit();var armed=false;rm.addEventListener("click",function(){if(!armed){armed=true;rm.textContent="Remove?";rm.classList.add("confirm");setTimeout(function(){armed=false;rm.textContent="Remove";rm.classList.remove("confirm")},3000);return}state.log=state.log.filter(function(x){return x.w!==e.w});state.kpi.units=state.log.reduce(function(a,x){return a+x.units},0);touch({action:"Removed the log for week "+e.w});persist();renderAll();toast("Week "+e.w+" removed.")});
-    rows.appendChild(el("tr",null,[el("td",{text:"Week "+e.w,style:"font-weight:700"}),el("td",{class:"amt",text:money(e.sales)}),el("td",{class:"amt",text:money(e.profit),style:"color:"+(e.profit>=0?"var(--good)":"var(--bad)")}),el("td",{class:"amt",text:String(e.units)}),el("td",{class:"amt",text:money(run)}),el("td",{class:"muted small",text:e.at?new Date(e.at).toLocaleDateString("en-US",{month:"short",day:"numeric"}):""}),el("td",null,[el("div",{class:"logact"},[ed,rm])])]))})}
+function renderLog(){var rows=$("logRows");if(!rows)return;rows.textContent="";var m=moneyNow(),ws=[],none={sales:0,profit:0,units:0};
+  state.log.forEach(function(x){if(ws.indexOf(x.w)<0)ws.push(x.w)});for(var i=1;i<=13;i++){if((m.byWeek[i].sales>0||m.byWeek[i].units>0)&&ws.indexOf(i)<0)ws.push(i)}ws.sort(function(a,b){return a-b});
+  if(!ws.length){rows.appendChild(el("tr",null,[el("td",{colspan:"7",class:"muted",text:"Nothing here yet. Everyone starts at $0. Sell a deal or log a week to start your line."})]));return}
+  var run=0;ws.forEach(function(w){var e=state.log.find(function(x){return x.w===w}),b=w>=1&&w<=13?m.byWeek[w]:none,sales=(e?e.sales:0)+b.sales,profit=(e?e.profit:0)+b.profit,units=(e?e.units:0)+b.units;run+=sales;
+    var ed=el("button",{type:"button",text:"Edit","aria-label":"Edit the logged sales for week "+w});ed.disabled=!canEdit();ed.addEventListener("click",function(){openLog(w)});
+    var rm=null;if(e){rm=el("button",{type:"button",text:"Remove","aria-label":"Remove the logged sales for week "+w});rm.disabled=!canEdit();var armed=false;rm.addEventListener("click",function(){if(!armed){armed=true;rm.textContent="Remove?";rm.classList.add("confirm");setTimeout(function(){armed=false;rm.textContent="Remove";rm.classList.remove("confirm")},3000);return}state.log=state.log.filter(function(x){return x.w!==w});state.kpi.units=state.log.reduce(function(a,x){return a+x.units},0);delete state.kpi.sales;touch({action:"Removed the log for week "+w});persist();renderAll();toast(b.sales>0||b.units>0?"Week "+w+" logged sales removed. Sales from your deals stay.":"Week "+w+" removed.")})}
+    rows.appendChild(el("tr",null,[el("td",null,[el("div",{text:"Week "+w,style:"font-weight:700"}),b.sales>0?el("div",{class:"note",text:"includes "+money(b.sales,2)+" from Sold deals"}):null]),el("td",{class:"amt",text:money(sales)}),el("td",{class:"amt",text:money(profit),style:"color:"+(profit>=0?"var(--good)":"var(--bad)")}),el("td",{class:"amt",text:String(units)}),el("td",{class:"amt",text:money(run)}),el("td",{class:"muted small",text:e&&e.at?new Date(e.at).toLocaleDateString("en-US",{month:"short",day:"numeric"}):e?"":"From your deals"}),el("td",null,[el("div",{class:"logact"},[ed,rm])])]))})}
 
 function renderScore(){
   renderChart();renderLog();
-  var d=dayNum(),ci=d<=30?0:d<=60?1:2,label=["day 30","day 60","day 90"][ci],box=$("scoreList"),f=document.activeElement&&document.activeElement.id;
+  var d=dayNum(),ci=d<=30?0:d<=60?1:2,label=["day 30","day 60","day 90"][ci],box=$("scoreList"),f=document.activeElement&&document.activeElement.id,mn=moneyNow(),auto={};
+  if(mn.soldCost>0)auto.roi=Math.round(mn.profit/mn.soldCost*100);if(mn.active>0&&!cnum(state.spent.inv))auto.inv=Math.round(mn.inStock);
   METRICS.forEach(function(m){
     var row=$("m-"+m.k);
     if(!row){
-      var inp=el("input",{type:"number",id:"kpi-"+m.k,min:"0",step:"1","data-edit":"","aria-label":m.name+", your number",placeholder:m.fmt==="$"?"Dollars":m.fmt==="%"?"Percent":"Count"});
-      inp.addEventListener("input",function(){if(!canEdit())return;if(inp.value==="")delete state.kpi[m.k];else state.kpi[m.k]=Number(inp.value);persist();renderHome();renderScore()});
-      inp.addEventListener("change",function(){if(canEdit())touch({action:"Updated "+m.name.toLowerCase()+" on the scorecard"})});
-      row=el("div",{class:"metric",id:"m-"+m.k},[el("div",null,[el("div",{class:"name",text:m.name}),el("div",{class:"tg",id:"tg-"+m.k}),el("div",{class:"how",text:m.how||""})]),inp,el("div",{class:"bullet"},[el("i",{id:"bi-"+m.k}),el("b",{id:"bm-"+m.k})]),el("span",{class:"pill idle",id:"pl-"+m.k})]);
+      var inp=el("input",{type:"number",id:"kpi-"+m.k,min:"0",step:"1",inputmode:m.fmt==="n"?"numeric":"decimal","data-edit":"","aria-label":m.name+", your number",placeholder:m.fmt==="$"?"Dollars":m.fmt==="%"?"Percent":"Count"});
+      inp.addEventListener("input",function(){if(!canEdit())return;if(inp.value==="")delete state.kpi[m.k];else{var n=Number(inp.value);if(!isFinite(n))return;state.kpi[m.k]=Math.max(0,m.fmt==="n"?Math.round(n):n)}persist();renderHome();renderScore()});
+      inp.addEventListener("change",function(){if(canEdit())touch({action:"Updated "+m.name.toLowerCase()+" on the Progress page"})});
+      row=el("div",{class:"metric",id:"m-"+m.k},[el("div",null,[el("div",{class:"name",text:m.name}),el("div",{class:"tg",id:"tg-"+m.k}),el("div",{class:"how",id:"hw-"+m.k,text:m.how||""})]),inp,el("div",{class:"bullet"},[el("i",{id:"bi-"+m.k}),el("b",{id:"bm-"+m.k})]),el("span",{class:"pill idle",id:"kp-"+m.k})]);
       box.appendChild(row);
     }
-    var inp2=$("kpi-"+m.k),val=state.kpi[m.k];inp2.disabled=!canEdit();
+    var isAuto=auto[m.k]!==undefined,inp2=$("kpi-"+m.k),val=isAuto?auto[m.k]:state.kpi[m.k];if(isAuto)inp2.removeAttribute("data-edit");else inp2.setAttribute("data-edit","");inp2.disabled=!canEdit()||isAuto;$("hw-"+m.k).textContent=isAuto?"Worked out from your Bought and Sold deals.":(m.how||"");
     if(f!=="kpi-"+m.k)inp2.value=val===undefined?"":val;
     var tg=m.t[ci],fmt=function(x){return m.fmt==="$"?money(x):m.fmt==="%"?x+"%":x.toLocaleString("en-US")};
     var scale=Math.max(m.t[2],val||0)*1.1;
@@ -1845,12 +2158,18 @@ function renderScore(){
     $("bi-"+m.k).style.background=val===undefined?"var(--line)":val>=tg?"var(--good)":val>=tg*.6?"var(--warn)":"var(--bad)";
     $("bm-"+m.k).style.left="calc("+(tg/scale*100)+"% - 1px)";
     $("tg-"+m.k).textContent="Target by "+label+": "+fmt(tg);
-    var p=$("pl-"+m.k);
-    if(val===undefined){p.className="pill idle";p.textContent="Not entered"}else if(val>=tg){p.className="pill go";p.textContent="On target"}else if(val>=tg*.6){p.className="pill warn";p.textContent="Close"}else{p.className="pill stop";p.textContent="Behind"}
+    var p=$("kp-"+m.k);
+    if(val===undefined){p.className="pill idle";p.textContent="Not entered"}else if(val>=tg){p.className="pill go";p.textContent="On target"}else if(val>=tg*.6){p.className="pill warn";p.textContent="Getting there"}else{p.className="pill stop";p.textContent="Behind"}
   });
 }
 
-function renderPlaybook(){
+function renderPrep(){var box=$("prepChecks");if(!box)return;box.textContent="";
+  PREP_CHECKS.forEach(function(t,i){var id="prep"+i,c=state.checks[id],cb=el("input",{type:"checkbox",id:"cb-"+id,"data-edit":""});cb.checked=!!c;cb.disabled=!canEdit();
+    cb.addEventListener("change",function(){if(!canEdit()){cb.checked=!cb.checked;return}if(cb.checked){state.checks[id]={by:(me.name||"Someone").slice(0,40),at:Date.now()};touch({action:"Checked “"+t+"” for prep centers"})}else{delete state.checks[id]}persist();renderPrep()});
+    var meta=c&&typeof c==="object"&&typeof c.by==="string"?el("span",{class:"task-meta",text:"Checked by "+c.by.slice(0,40)}):null;
+    box.appendChild(el("label",{class:"task",for:"cb-"+id},[cb,el("span",null,[t,meta])]))});
+  var n=PREP_CHECKS.filter(function(_,i){return state.checks["prep"+i]}).length;box.appendChild(el("p",{class:"muted small",style:"margin-top:6px",text:n+" of "+PREP_CHECKS.length+" checked"}))}
+function renderPlaybook(){renderPrep();
   var L=$("ladder");L.textContent="";LADDER.forEach(function(r,i){L.appendChild(el("div",{class:"rung"},[el("span",{class:"step",text:String(i+1)}),el("div",{class:"lvl"},[r.lvl,el("small",{text:r.sub})]),el("ul",null,r.items.map(function(t){return el("li",{text:t})}))]))});
   var P=$("paths");P.textContent="";PATHS.forEach(function(p){P.appendChild(el("tr",null,[el("td",{text:p.name,style:"font-weight:600"}),el("td",null,[el("span",{class:"fit "+(p.fit==="Now"?"now":"later"),text:p.fit})]),el("td",{text:p.cap}),el("td",{text:p.margin}),el("td",{class:"muted",text:p.risk}),el("td",{class:"muted",text:p.who})]))});
   var mn=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],peak=[0,6,7,9,10,11],now=new Date().getMonth(),C=$("cal");C.textContent="";
@@ -1884,10 +2203,10 @@ $("startDate").addEventListener("change",function(){if(!canEdit()||!$("startDate
 function publicCopy(){
   if(!PUBLIC)return;document.body.classList.add("public");$("wizPrivacy").textContent=window.FBA_USAGE&&window.FBA_USAGE.url?"Flipline's developer sees only your first name and how often you open the app. Your answers, tasks, deals and money stay on this device.":"Your name and answers stay in this browser. Nobody else can see them.";$("access").textContent="";if(me.name&&!me.profile)setTimeout(function(){askName(false,1)},1200);
   $("planIntro").textContent="Thirteen weeks in three phases. Open any task to see how long it takes, what it costs, the exact steps, and a tip. Tick the box when it\u2019s done. Your progress saves in this browser, so go at your own pace.";
-  $("dealsIntro").textContent="Deals you saved from the checker, kept in this browser. Click a product name to load it back into the checker.";
+  $("dealsIntro").textContent="Deals you saved from the checker, kept in this browser. Tap a name to load it back. Use the menu on each card to move it; on a computer you can also drag cards.";
   $("budgetIntro").textContent="Most of the money goes into inventory, and you get it back as items sell. Switch tiers to compare, and log what you actually spend to see what\u2019s left.";
 }
-function renderAll(){renderHome();renderPlan();renderBudget();renderScore();renderDeals();setAccess()}
+function renderAll(){renderPrep();renderHome();renderPlan();renderBudget();renderScore();renderDeals();setAccess()}
 // ---- motion: reveal once, hero intro, nav indicator, pointer depth, magnetic button ----
 var RM=reduced();
 if(!RM)document.documentElement.classList.add("motion");
@@ -1926,7 +2245,7 @@ if(PUBLIC&&navigator.storage&&navigator.storage.persist&&(matchMedia("(display-m
   var can=null,user=null;try{user=await window.claude.use("user");if(user){if(typeof user.can==="function")can=await user.can("data.write");if(typeof user.canEdit==="function")me.admin=!!(await user.canEdit());if(typeof user.id==="function")me.id=await user.id()}}catch(e){}
   mode=can===false?"view":"edit";renderAll();route();
   dealsColl=db.collection("deals");
-  dealsColl.orderBy("at","desc").limit(200).onSnapshot(function(s){deals=s.docs.map(function(d){var o=Object.assign({},d.data());o.id=d.id;return o});renderDeals()},function(){});
+  dealsColl.orderBy("at","desc").limit(200).onSnapshot(function(s){deals=s.docs.map(function(d){var o=Object.assign({},d.data());o.id=d.id;return o});renderAll()},function(){});
   // name + visit log
   if(me.id){
     vRef=db.doc("visitors/"+me.id);vCan=mode==="edit";
@@ -1944,7 +2263,7 @@ if(PUBLIC&&navigator.storage&&navigator.storage.persist&&(matchMedia("(display-m
   var wait=setTimeout(function(){setSave(false,"Can't reach the shared board yet. Showing what's on this page")},10000);
   docRef.onSnapshot(function(snap){
     if(!snap.metadata.fromCache){clearTimeout(wait)}
-    if(snap.exists&&!snap.metadata.hasPendingWrites){state=merge(snap.data());renderAll()}
+    if(snap.exists&&!snap.metadata.hasPendingWrites&&!dirty&&!writing){state=merge(snap.data());renderAll()}
     if(!snap.metadata.hasPendingWrites)setSave(true,mode==="edit"?"All changes saved":"Viewing the shared board");
   },function(){clearTimeout(wait);setSave(false,"The shared board is unavailable right now")});
 })();
