@@ -1,0 +1,1230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FBA Launch Manifest</title>
+<meta name="description" content="A free 90-day guide to starting an Amazon online arbitrage business: weekly steps, a deal checker, budget and scorecard.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;800&family=Saira+Stencil+One&family=Barlow:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Archivo+Black&family=Archivo:wght@400;500;600;700&family=Caveat:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: a small website (top bar + hash pages), left-aligned on a 1120px column. The clearance price sticker is the one loud thing; everything else is quiet paper and ink. */
+:root{
+  --page:#F5F6F8; --surface:#FFFFFF; --ink:#1A1E23; --ink-2:#5B6470; --line:#DCE0E5; --line-2:#ECEFF2;
+  --sticker:#FFD23F; --sticker-ink:#2E2400; --tag:#D7263D; --link:#2B4C7E;
+  --good:#2F855A; --good-bg:rgba(47,133,90,.12); --warn:#A86A12; --warn-bg:rgba(168,106,18,.13); --bad:#C2342F; --bad-bg:rgba(194,52,47,.11);
+  --display:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;
+  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --page:#121519; --surface:#1A1F25; --ink:#EDF0F3; --ink-2:#A2ABB6; --line:#2D343C; --line-2:#222930;
+  --sticker:#F5C518; --sticker-ink:#231B00; --tag:#FF5D6C; --link:#8DB3F2;
+  --good:#5CC28B; --good-bg:rgba(92,194,139,.14); --warn:#E3A84D; --warn-bg:rgba(227,168,77,.14); --bad:#F27670; --bad-bg:rgba(242,118,112,.14);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --page:#121519; --surface:#1A1F25; --ink:#EDF0F3; --ink-2:#A2ABB6; --line:#2D343C; --line-2:#222930;
+  --sticker:#F5C518; --sticker-ink:#231B00; --tag:#FF5D6C; --link:#8DB3F2;
+  --good:#5CC28B; --good-bg:rgba(92,194,139,.14); --warn:#E3A84D; --warn-bg:rgba(227,168,77,.14); --bad:#F27670; --bad-bg:rgba(242,118,112,.14);
+  color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+.public #meBtn,.public #teamLink,.public .task-meta{display:none!important}
+html{scroll-padding-top:72px}
+body{margin:0}
+body{background:var(--page);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;font-variant-numeric:tabular-nums}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+a{color:var(--link)}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(40px,6.4vw,72px);line-height:.98;font-weight:800}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.05;font-weight:800}
+h3{font-size:21px;line-height:1.2;font-weight:700}
+p{margin:0}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2.5px solid var(--link);outline-offset:2px;border-radius:4px}
+.muted{color:var(--ink-2)}
+.small{font-size:14px}
+
+/* top bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:var(--display);font-weight:800;font-size:19px;white-space:nowrap}
+.brand-mark{width:30px;height:30px;border-radius:50%;background:var(--sticker);color:var(--sticker-ink);display:grid;place-items:center;font-size:12px;font-weight:800;transform:rotate(-12deg)}
+.nav{display:flex;gap:2px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{padding:7px 12px;border-radius:999px;text-decoration:none;color:var(--ink-2);font-weight:600;font-size:15px;white-space:nowrap}
+.nav a:hover{color:var(--ink);background:var(--line-2)}
+.nav a[aria-current="page"]{background:var(--ink);color:var(--surface)}
+.access{font-size:13.5px;font-weight:600;padding:5px 11px;border-radius:999px;white-space:nowrap;background:var(--line-2);color:var(--ink-2)}
+.access.edit{background:var(--good-bg);color:var(--good)}
+.access.view{background:var(--warn-bg);color:var(--warn)}
+
+main{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 72px}
+.page{display:flex;flex-direction:column;gap:36px}
+.page-head{display:flex;flex-direction:column;gap:10px;max-width:66ch}
+.page-head p{color:var(--ink-2);font-size:17px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.pad{padding:22px}
+.row-gap{display:flex;flex-direction:column;gap:14px}
+
+/* home hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero-copy{display:flex;flex-direction:column;gap:20px}
+.hero-copy p{font-size:18px;color:var(--ink-2);max-width:50ch}
+.start{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.start label{font-weight:600}
+input[type=date],input[type=number],input[type=text]{background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
+input:focus{border-color:var(--ink)}
+input:disabled{opacity:.6;cursor:not-allowed}
+.stickers{position:relative;height:330px;max-width:100%}
+.tagcard{position:absolute;left:0;top:44px;width:66%;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 22px 24px;box-shadow:0 18px 40px -24px rgba(20,30,40,.45)}
+.tagcard .k{font-size:14px;color:var(--ink-2);font-weight:600}
+.tagcard .amz{font-family:var(--display);font-weight:800;font-size:54px;line-height:1}
+.tagcard .name{font-size:15px;margin-top:6px;overflow-wrap:anywhere}
+.tagcard .math{margin-top:18px;display:grid;grid-template-columns:1fr auto;gap:2px 14px;font-size:14.5px;color:var(--ink-2)}
+.tagcard .math b{color:var(--ink);font-weight:700}
+.sticker{position:absolute;right:2%;top:0;width:158px;height:158px;border-radius:50%;background:var(--sticker);color:var(--sticker-ink);display:flex;flex-direction:column;align-items:center;justify-content:center;--rot:9deg;transform:rotate(var(--rot));box-shadow:0 10px 24px -12px rgba(60,40,0,.55)}
+.sticker .s1{font-size:13px;font-weight:700}
+.sticker .s2{font-family:var(--display);font-size:42px;font-weight:800;line-height:1}
+.sticker .s3{font-size:12.5px;font-weight:600;margin-top:2px}
+.keep{position:absolute;right:10%;bottom:6px;background:var(--ink);color:var(--surface);border-radius:10px;padding:12px 16px;transform:rotate(-3deg);display:flex;flex-direction:column}
+.keep span{font-size:13px;opacity:.8}
+.keep b{font-family:var(--display);font-size:30px;line-height:1.05}
+.keep.loss{background:var(--bad)}
+@media (prefers-reduced-motion:no-preference){
+
+}
+
+.weeks{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:5px}
+.wk{height:44px;border-radius:8px;background:var(--surface);border:1px solid var(--line);position:relative;overflow:hidden;cursor:pointer;font-size:13px;font-weight:600;color:var(--ink-2);padding:0}
+.wk .f{position:absolute;inset:auto 0 0 0;background:var(--good-bg);border-top:2px solid var(--good)}
+.wk span{position:relative}
+.wk.now{border-color:var(--ink);border-width:2px;color:var(--ink)}
+.wk.done{color:var(--good)}
+.week-legend{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+.home-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.stat{padding:18px 22px;border-bottom:1px solid var(--line-2)}
+.stat:nth-child(odd){border-right:1px solid var(--line-2)}
+.stat:nth-last-child(-n+2){border-bottom:none}
+.stat b{display:block;font-family:var(--display);font-size:32px;font-weight:800;line-height:1.1}
+.stat span{font-size:14px;color:var(--ink-2)}
+
+/* tasks */
+.task{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;padding:7px 0;cursor:pointer}
+.task input{appearance:none;width:20px;height:20px;border:2px solid var(--ink-2);border-radius:6px;margin:2px 0 0;display:grid;place-content:center;cursor:pointer;background:var(--surface)}
+.task input:checked{background:var(--good);border-color:var(--good)}
+.task input:checked::after{content:"";width:10px;height:5px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.task input:checked+span{color:var(--ink-2);text-decoration:line-through;text-decoration-color:var(--line)}
+.task input:disabled{cursor:not-allowed}
+.locked .task{cursor:default}
+
+/* plan */
+.month{display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px;padding:28px 0;border-top:1px solid var(--line)}
+.month:first-child{border-top:none;padding-top:0}
+.month-side{display:flex;flex-direction:column;gap:8px}
+.month-side .count{font-weight:700}
+.meter{height:6px;border-radius:3px;background:var(--line-2);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--good)}
+.week-list{display:flex;flex-direction:column;gap:12px}
+.week{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;padding:16px 20px}
+.week .num{font-family:var(--display);font-weight:800;font-size:30px;line-height:1;color:var(--ink-2)}
+.week.is-now{border-color:var(--ink);border-width:2px}
+.week.is-now .num{color:var(--ink)}
+.week h3{font-size:18px;margin-bottom:4px}
+.now-chip{display:inline-block;margin-left:8px;font-family:var(--body);font-size:12.5px;font-weight:700;background:var(--sticker);color:var(--sticker-ink);padding:2px 8px;border-radius:999px;vertical-align:2px}
+
+/* deal checker */
+.deal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:24px;align-items:start}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field label{font-weight:600;font-size:14.5px}
+.field .hint{font-size:13px;color:var(--ink-2)}
+.field.wide{grid-column:1/-1}
+.checks{grid-column:1/-1;border-top:1px solid var(--line-2);padding-top:14px}
+.receipt{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:26px 24px 30px;position:relative;
+  -webkit-mask:radial-gradient(circle 7px at 50% 100%,transparent 6.5px,#000 7px) 0 0/18px 100% repeat-x;mask:radial-gradient(circle 7px at 50% 100%,transparent 6.5px,#000 7px) 0 0/18px 100% repeat-x}
+.receipt-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding-bottom:14px;border-bottom:1.5px dashed var(--line)}
+.verdict{font-family:var(--display);font-weight:800;font-size:34px;line-height:1;padding:8px 14px;border-radius:10px;transform:rotate(-4deg);white-space:nowrap}
+.verdict.buy{background:var(--good);color:#fff} .verdict.close{background:var(--sticker);color:var(--sticker-ink)} .verdict.pass{background:var(--bad);color:#fff}
+.lines{display:grid;grid-template-columns:1fr auto;gap:6px 16px;padding:16px 0;border-bottom:1.5px dashed var(--line);font-size:15px}
+.lines .tot{font-weight:700;font-size:17px;padding-top:6px;border-top:1px solid var(--line-2)}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px 0;border-bottom:1.5px dashed var(--line)}
+.figs b{display:block;font-family:var(--display);font-size:30px;font-weight:800;line-height:1.1}
+.figs span{font-size:14px;color:var(--ink-2)}
+.reasons{display:flex;flex-direction:column;gap:6px;padding-top:16px;font-size:14.5px}
+.reason{display:flex;gap:8px;align-items:baseline}
+.reason i{width:9px;height:9px;border-radius:50%;flex:none;transform:translateY(-1px)}
+.reason.ok i{background:var(--good)} .reason.bad i{background:var(--bad)}
+
+/* budget */
+.seg{display:inline-flex;background:var(--line-2);border-radius:999px;padding:3px}
+.seg button{border:none;background:none;padding:7px 16px;border-radius:999px;font-weight:600;cursor:pointer;color:var(--ink-2)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.seg button:disabled{cursor:not-allowed}
+.alloc{display:flex;height:46px;border-radius:10px;overflow:hidden}
+.alloc div{min-width:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700;border-right:2px solid var(--surface)}
+.alloc div:last-child{border-right:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:12px;height:12px;border-radius:3px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:600;color:var(--ink-2);font-size:14px;padding:12px 18px;border-bottom:1px solid var(--line)}
+td{padding:12px 18px;border-bottom:1px solid var(--line-2);vertical-align:top}
+tr:last-child td{border-bottom:none}
+.amt{text-align:right;white-space:nowrap}
+tr.total td{border-top:1.5px solid var(--ink);font-weight:700}
+.note{font-size:13.5px;color:var(--ink-2)}
+
+/* scorecard */
+.metric{display:grid;grid-template-columns:minmax(0,220px) 150px minmax(0,1fr) 110px;gap:20px;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line-2)}
+.metric:last-child{border-bottom:none}
+.metric .name{font-weight:600}
+.metric .tg{font-size:13.5px;color:var(--ink-2)}
+.metric .how{font-size:12.5px;color:var(--ink-2);margin-top:4px;max-width:34ch}
+.metric input{width:100%}
+.bullet{position:relative;height:14px;background:var(--line-2);border-radius:3px}
+.bullet i{position:absolute;left:0;top:3px;bottom:3px;border-radius:2px;background:var(--ink)}
+.bullet b{position:absolute;top:-4px;bottom:-4px;width:2.5px;background:var(--ink);border-radius:1px}
+.pill{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;text-align:center}
+.pill.go{background:var(--good-bg);color:var(--good)} .pill.warn{background:var(--warn-bg);color:var(--warn)} .pill.stop{background:var(--bad-bg);color:var(--bad)} .pill.idle{background:var(--line-2);color:var(--ink-2)}
+
+/* playbook */
+.ladder{display:flex;flex-direction:column}
+.rung{display:grid;grid-template-columns:44px 170px minmax(0,1fr);gap:18px;padding:18px 22px;border-bottom:1px solid var(--line-2)}
+.rung:last-child{border-bottom:none}
+.rung .step{width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--surface);display:grid;place-items:center;font-weight:700}
+.rung .lvl{font-family:var(--display);font-weight:800;font-size:22px;line-height:1.1}
+.rung .lvl small{display:block;font-family:var(--body);font-size:14px;font-weight:600;color:var(--ink-2);margin-top:2px}
+.rung ul,.vid ul{margin:0;padding-left:18px}
+.rung li,.vid li{margin:3px 0}
+.cal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
+.mo{padding:10px 2px;border-radius:8px;text-align:center;font-size:13.5px;font-weight:600;background:var(--line-2);color:var(--ink-2)}
+.mo.peak{background:var(--sticker);color:var(--sticker-ink)}
+.mo.now{outline:2px solid var(--ink);outline-offset:1px;color:var(--ink)}
+.seasons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.seasons b{display:block;margin-bottom:2px}
+.fit{display:inline-block;font-size:13px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.fit.now{background:var(--good-bg);color:var(--good)} .fit.later{background:var(--line-2);color:var(--ink-2)}
+.videos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.vid{display:flex;flex-direction:column;gap:10px;font-size:15px}
+.vid a{font-family:var(--display);font-weight:700;font-size:19px;line-height:1.2;color:var(--ink);text-decoration:underline;text-decoration-color:var(--sticker);text-decoration-thickness:3px;text-underline-offset:4px}
+.vid .take{font-weight:600}
+
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13.5px;color:var(--ink-2);padding-top:28px;margin-top:40px;border-top:1px solid var(--line)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--line);margin-right:7px;vertical-align:1px}
+.dot.on{background:var(--good)}
+
+/* step-by-step guides */
+.guide-row{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:start;padding:4px 0;border-bottom:1px solid var(--line-2)}
+.guide-row:last-child{border-bottom:none}
+.g-check{padding-top:12px}
+.g-check input{appearance:none;width:20px;height:20px;border:2px solid var(--ink-2);border-radius:6px;margin:0;display:grid;place-content:center;cursor:pointer;background:var(--surface)}
+.g-check input:checked{background:var(--good);border-color:var(--good)}
+.g-check input:checked::after{content:"";width:10px;height:5px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.g-check input:disabled{cursor:not-allowed}
+.g summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:10px 0;border-radius:6px}
+.g summary::-webkit-details-marker{display:none}
+.g-title{font-weight:600;line-height:1.4}
+.g-title.done{color:var(--ink-2)}
+.g-more{flex:none;font-size:13px;font-weight:700;color:var(--link);padding:3px 10px;border-radius:999px;border:1.5px solid var(--line);white-space:nowrap}
+.g-more::after{content:" +"}
+.g[open] .g-more::after{content:" −"}
+.g summary:hover .g-more{border-color:var(--link)}
+.g-body{display:flex;flex-direction:column;gap:12px;padding:2px 0 16px;font-size:15px;max-width:70ch}
+.g-facts{display:flex;flex-wrap:wrap;gap:8px}
+.g-facts span{font-size:13.5px;padding:4px 10px;border-radius:8px;background:var(--line-2)}
+.g-facts b{font-weight:700}
+.g-steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+.g-steps li::marker{font-weight:700;color:var(--ink-2)}
+.g-tip{padding:10px 14px;border-radius:10px;background:var(--good-bg);font-size:14.5px}
+.g-links{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14.5px;font-weight:600}
+.dfilter{align-self:flex-start}
+.vpill{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.vpill.buy{background:var(--good-bg);color:var(--good)} .vpill.close{background:var(--warn-bg);color:var(--warn)} .vpill.pass{background:var(--bad-bg);color:var(--bad)}
+.dname{background:none;border:none;padding:0;font:inherit;font-weight:700;color:var(--ink);text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.dname:hover{text-decoration-color:var(--ink)}
+.dstatus{font:inherit;font-size:14px;padding:5px 8px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+.dx{background:none;border:none;color:var(--ink-2);cursor:pointer;font-size:18px;line-height:1;padding:4px 8px;border-radius:6px}
+.dx:hover{background:var(--bad-bg);color:var(--bad)}
+.dx.confirm{font-size:13px;font-weight:700;color:var(--bad);background:var(--bad-bg)}
+.guide-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.search{flex:1 1 280px;min-width:0}
+.search input{width:100%;padding:11px 14px;border-radius:10px;font-size:15.5px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+mark{background:var(--sticker);color:var(--sticker-ink);border-radius:3px;padding:0 2px}
+.month-side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 76px);align-self:start}
+.jump{display:flex;flex-direction:column;gap:2px;margin-top:8px}
+.jump a{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border-radius:8px;text-decoration:none;color:var(--ink-2);font-size:14px}
+.jump a:hover{background:var(--line-2);color:var(--ink)}
+.jump a.now{color:var(--ink);font-weight:700;background:var(--line-2)}
+.jump a.full{color:var(--good)}
+.nextup{padding:22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 24px;align-items:center}
+.nextup .nu-label{font-size:14px;font-weight:700;color:var(--ink-2)}
+.nextup h3{font-size:24px;margin:4px 0 6px}
+.nextup .nu-step{color:var(--ink-2);font-size:15px;max-width:62ch}
+.nextup .nu-actions{display:flex;gap:10px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);transform:translateX(-50%) translateY(20px);opacity:0;background:var(--ink);color:var(--surface);padding:11px 18px;border-radius:12px;font-weight:600;font-size:14.5px;z-index:60;pointer-events:none;max-width:calc(100% - 32px)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:no-preference){.toast{transition:opacity .2s,transform .2s}}
+@media (max-width:1060px){
+  .bar-in{flex-wrap:wrap;row-gap:6px}
+  .bar-in .nav{order:3;flex:1 1 100%;margin-inline:-4px}
+  .brand{margin-right:auto}
+}
+@media (max-width:700px){
+  .bar-in .nav{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);padding-right:28px}
+  .jump{display:none}
+  .stickers{margin-top:8px}
+}
+@media (max-width:900px){.month-side{position:static}.jump{flex-direction:row;flex-wrap:wrap}.nextup{grid-template-columns:1fr}}
+
+/* identity chip, name prompt, team page */
+.me{display:inline-flex;align-items:center;gap:8px;background:none;border:1.5px solid var(--line);border-radius:999px;padding:3px 12px 3px 3px;cursor:pointer;white-space:nowrap;font-size:14px;font-weight:600;color:var(--ink)}
+.me:hover{border-color:var(--ink)}
+.av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:700;color:#fff;flex:none;position:relative}
+.av.on::after{content:"";position:absolute;right:-2px;bottom:-2px;width:10px;height:10px;border-radius:50%;background:var(--good);border:2px solid var(--surface)}
+.me .lvl{font-weight:500;color:var(--ink-2);font-size:12.5px}
+.badge{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--good);color:#fff;font-size:11.5px;font-weight:700;margin-left:6px;vertical-align:1px}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(10,14,18,.55);display:grid;place-items:center;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px}
+.modal-card{width:min(440px,100%);background:var(--surface);color:var(--ink);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:14px;box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}
+.modal-card p{color:var(--ink-2);font-size:15px}
+.modal-card label{font-weight:600}
+.modal-card input{font-size:17px;padding:11px 12px}
+.btn{background:var(--ink);color:var(--surface);border:none;border-radius:10px;padding:12px 18px;font-weight:700;cursor:pointer;font-family:var(--body)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.ghost{background:none;color:var(--ink);border:1.5px solid var(--line)}
+.privacy{font-size:13px!important;padding:10px 12px;border-radius:10px;background:var(--line-2)}
+.task-meta{display:block;font-size:12.5px;color:var(--ink-2);margin-top:1px}
+.team-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:start}
+.people{display:flex;flex-direction:column}
+.person{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line-2)}
+.person:last-child{border-bottom:none}
+.person .av{width:36px;height:36px;font-size:14px}
+.person .who{font-weight:700;overflow-wrap:anywhere}
+.person .where{font-size:13.5px;color:var(--ink-2)}
+.tagline{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--line-2);color:var(--ink-2)}
+.tagline.live{background:var(--good-bg);color:var(--good)}
+.feed{display:flex;flex-direction:column}
+.feed-item{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;padding:12px 18px;border-bottom:1px solid var(--line-2);font-size:14.5px}
+.feed-item:last-child{border-bottom:none}
+.feed-item time{color:var(--ink-2);font-size:13px}
+.empty{padding:22px;color:var(--ink-2);font-size:14.5px}
+.vrow{cursor:pointer}
+.vrow:hover td{background:var(--line-2)}
+.vdetail td{background:var(--line-2);font-size:13.5px}
+.vdetail ul{margin:0;padding-left:18px}
+
+/* design switcher */
+.looks{position:relative}
+.looks summary{list-style:none;cursor:pointer;font-size:13.5px;font-weight:600;padding:5px 11px;border-radius:999px;border:1.5px solid var(--line);white-space:nowrap;color:var(--ink)}
+.looks summary::-webkit-details-marker{display:none}
+.looks[open] summary{border-color:var(--ink)}
+.look-menu{position:absolute;right:0;top:calc(100% + 8px);width:250px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 18px 40px -18px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:2px;z-index:20}
+.look-menu button{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center;text-align:left;background:none;border:none;border-radius:8px;padding:8px;cursor:pointer;color:var(--ink);font-family:var(--body)}
+.look-menu button:hover{background:var(--line-2)}
+.look-menu button[aria-pressed="true"]{background:var(--line-2);font-weight:700}
+.look-menu small{display:block;color:var(--ink-2);font-size:12.5px;font-weight:400}
+.sw{width:34px;height:34px;border-radius:8px;border:1px solid rgba(0,0,0,.15)}
+
+/* ===== Look 2: Receipt roll. One narrow column of thermal paper, all mono, black ink, dashed tear lines. Light only. ===== */
+body[data-look="receipt"]{--page:#DADDE0;--surface:#FFFFFF;--ink:#111317;--ink-2:#5D626A;--line:#BFC4CA;--line-2:#E8EAEC;--sticker:#111317;--sticker-ink:#FFFFFF;--tag:#111317;--link:#111317;--good:#1F7A4C;--good-bg:rgba(31,122,76,.12);--warn:#8A5A0B;--warn-bg:rgba(138,90,11,.12);--bad:#B3261E;--bad-bg:rgba(179,38,30,.1);--display:"JetBrains Mono",ui-monospace,Menlo,monospace;--body:"JetBrains Mono",ui-monospace,Menlo,monospace;color-scheme:light;font-size:14.5px}
+body[data-look="receipt"] main{max-width:860px;background:var(--surface);margin-top:28px;margin-bottom:28px;box-shadow:0 1px 0 var(--line),0 20px 50px -30px rgba(0,0,0,.4)}
+body[data-look="receipt"] .bar-in{max-width:860px}
+body[data-look="receipt"] h1{font-size:clamp(30px,4.6vw,46px);font-weight:800;text-transform:uppercase;letter-spacing:-.02em}
+body[data-look="receipt"] h2{font-size:26px;text-transform:uppercase}
+body[data-look="receipt"] h3{font-size:17px}
+body[data-look="receipt"] .panel{border-radius:0;border:none;border-top:1.5px dashed var(--ink);border-bottom:1.5px dashed var(--ink);background:transparent}
+body[data-look="receipt"] .hero,body[data-look="receipt"] .home-grid,body[data-look="receipt"] .deal{grid-template-columns:1fr}
+body[data-look="receipt"] .stickers{height:250px}
+body[data-look="receipt"] .tagcard{border-radius:0;box-shadow:none;border:1.5px solid var(--ink)}
+body[data-look="receipt"] .sticker{border-radius:0;width:150px;height:110px;--rot:-6deg}
+body[data-look="receipt"] .keep{border-radius:0}
+body[data-look="receipt"] .nav a,body[data-look="receipt"] .access,body[data-look="receipt"] .looks summary,body[data-look="receipt"] .pill,body[data-look="receipt"] .fit,body[data-look="receipt"] .seg,body[data-look="receipt"] .seg button{border-radius:0}
+body[data-look="receipt"] .wk,body[data-look="receipt"] .mo,body[data-look="receipt"] .alloc,body[data-look="receipt"] .verdict,body[data-look="receipt"] input{border-radius:0}
+body[data-look="receipt"] .month{grid-template-columns:1fr;gap:14px}
+body[data-look="receipt"] .videos{grid-template-columns:1fr}
+body[data-look="receipt"] .stat b,body[data-look="receipt"] .figs b{font-size:26px}
+
+/* ===== Look 3: Warehouse floor. Dark concrete, safety-yellow hazard stripe, stencil headings. Dark only. ===== */
+body[data-look="warehouse"]{--page:#1B1D20;--surface:#25282C;--ink:#F1F1EC;--ink-2:#A8ADB3;--line:#3A3F45;--line-2:#2F3338;--sticker:#FFC400;--sticker-ink:#1B1D20;--tag:#FFC400;--link:#FFC400;--good:#55D08E;--good-bg:rgba(85,208,142,.14);--warn:#FFB443;--warn-bg:rgba(255,180,67,.14);--bad:#FF6B5E;--bad-bg:rgba(255,107,94,.14);--display:"Saira Stencil One",Impact,sans-serif;--body:"Barlow",system-ui,sans-serif;color-scheme:dark}
+body[data-look="warehouse"] .bar{border-bottom:none;box-shadow:0 6px 0 0 transparent;background:var(--surface)}
+body[data-look="warehouse"] .bar::after{content:"";display:block;height:7px;background:repeating-linear-gradient(-45deg,var(--sticker) 0 12px,#1B1D20 12px 24px)}
+body[data-look="warehouse"] h1{text-transform:uppercase;font-weight:400;font-size:clamp(42px,7vw,84px);line-height:.95}
+body[data-look="warehouse"] h2{text-transform:uppercase;font-weight:400}
+body[data-look="warehouse"] h3,body[data-look="warehouse"] .stat b,body[data-look="warehouse"] .figs b,body[data-look="warehouse"] .verdict,body[data-look="warehouse"] .rung .lvl,body[data-look="warehouse"] .week .num{font-weight:400}
+body[data-look="warehouse"] .panel{border-radius:4px}
+body[data-look="warehouse"] .tagcard{border-radius:4px;border:2px solid var(--sticker)}
+body[data-look="warehouse"] .sticker{border-radius:6px;width:170px;height:130px;--rot:-4deg}
+body[data-look="warehouse"] .keep{background:var(--sticker);color:var(--sticker-ink);border-radius:4px}
+body[data-look="warehouse"] .nav a[aria-current="page"]{background:var(--sticker);color:var(--sticker-ink)}
+body[data-look="warehouse"] .wk.now,body[data-look="warehouse"] .week.is-now{border-color:var(--sticker)}
+body[data-look="warehouse"] .rung .step{background:var(--sticker);color:var(--sticker-ink)}
+body[data-look="warehouse"] tr.total td{border-top-color:var(--sticker)}
+
+/* ===== Look 4: Price chart. Deep navy with a chart grid; the Amazon-price orange line is the accent. Dark only. ===== */
+body[data-look="chart"]{--page:#0C1A28;--surface:#122538;--ink:#E5EEF6;--ink-2:#8EA5BC;--line:#22394F;--line-2:#1A2F44;--sticker:#FF8A3D;--sticker-ink:#1E0E00;--tag:#FF8A3D;--link:#56D4C8;--good:#56D4C8;--good-bg:rgba(86,212,200,.14);--warn:#F5C04A;--warn-bg:rgba(245,192,74,.14);--bad:#FF6F7D;--bad-bg:rgba(255,111,125,.14);--display:"Manrope",system-ui,sans-serif;--body:"Manrope",system-ui,sans-serif;color-scheme:dark;
+  background-image:linear-gradient(var(--line-2) 1px,transparent 1px),linear-gradient(90deg,var(--line-2) 1px,transparent 1px);background-size:56px 56px}
+body[data-look="chart"] h1{font-weight:800;letter-spacing:-.03em}
+body[data-look="chart"] .panel{border-radius:10px;background:rgba(18,37,56,.92)}
+body[data-look="chart"] .tagcard{border-radius:10px;border-color:var(--line);
+  background:linear-gradient(transparent 62%,rgba(255,138,61,.12) 62%,transparent 63%),var(--surface)}
+body[data-look="chart"] .sticker{border-radius:10px;width:150px;height:120px;--rot:0deg;box-shadow:none;border:2px solid var(--sticker);background:rgba(255,138,61,.15);color:var(--sticker)}
+body[data-look="chart"] .keep{background:var(--good);color:#04201D;transform:none;border-radius:10px}
+body[data-look="chart"] .nav a[aria-current="page"]{background:var(--link);color:#04201D}
+body[data-look="chart"] .wk .f{background:rgba(86,212,200,.18)}
+body[data-look="chart"] .mo.peak{background:rgba(255,138,61,.2);color:var(--sticker)}
+
+/* ===== Look 5: Shipping box. Kraft cardboard ground, white packing labels, red rubber-stamp accent. Light only. ===== */
+body[data-look="box"]{--page:#C49B72;--surface:#FFFFFF;--ink:#2A1C11;--ink-2:#6E5643;--line:#D5C3AE;--line-2:#F0E8DE;--sticker:#C8102E;--sticker-ink:#FFFFFF;--tag:#C8102E;--link:#9C1F14;--good:#2E7D4F;--good-bg:rgba(46,125,79,.12);--warn:#A3620A;--warn-bg:rgba(163,98,10,.13);--bad:#C8102E;--bad-bg:rgba(200,16,46,.1);--display:"Archivo Black","Arial Black",sans-serif;--body:"Archivo",system-ui,sans-serif;color-scheme:light;
+  background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.035) 0 2px,transparent 2px 9px)}
+body[data-look="box"] .bar{background:#2A1C11;border-bottom:none}
+body[data-look="box"] .bar,body[data-look="box"] .brand{color:#F5EDE3}
+body[data-look="box"]::before{background:#2A1C11}
+body[data-look="box"] .nav a{color:#D9C7B4}
+body[data-look="box"] .nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+body[data-look="box"] .nav a[aria-current="page"]{background:#F5EDE3;color:#2A1C11}
+body[data-look="box"] .looks summary,body[data-look="box"] .me{color:#F5EDE3;border-color:rgba(255,255,255,.3)}
+body[data-look="box"] .me .lvl{color:#D9C7B4}
+body[data-look="box"] .looks .look-menu{color:var(--ink)}
+body[data-look="box"] .page-head,body[data-look="box"] .hero-copy,body[data-look="box"] .week-legend,body[data-look="box"] .row-gap>h3,body[data-look="box"] .foot{color:#2A1C11}
+body[data-look="box"] .page-head p,body[data-look="box"] .hero-copy p,body[data-look="box"] .foot,body[data-look="box"] .row-gap>p.muted,body[data-look="box"] #dayLabel{color:#4A3424}
+body[data-look="box"] h1,body[data-look="box"] h2{font-weight:400;text-transform:uppercase}
+body[data-look="box"] h3,body[data-look="box"] .stat b,body[data-look="box"] .figs b,body[data-look="box"] .rung .lvl,body[data-look="box"] .week .num{font-weight:400}
+body[data-look="box"] .panel,body[data-look="box"] .tagcard{border-radius:2px;border:none;box-shadow:0 3px 0 rgba(60,35,10,.35)}
+body[data-look="box"] .sticker{border-radius:4px;background:transparent;color:var(--sticker);border:4px double var(--sticker);box-shadow:none;width:170px;height:118px;--rot:-8deg}
+body[data-look="box"] .keep{border-radius:2px}
+body[data-look="box"] .foot{border-top-color:rgba(42,28,17,.3)}
+
+/* ===== Look 6: Study notebook. Graph paper, handwritten headings, highlighter marks. Light only. ===== */
+body[data-look="notebook"]{--page:#F3F7FC;--surface:#FFFFFF;--ink:#22303F;--ink-2:#5B6B7B;--line:#C9D5E3;--line-2:#E6EDF5;--sticker:#FFE45C;--sticker-ink:#3A3000;--tag:#F25CA2;--link:#2563EB;--good:#15803D;--good-bg:rgba(21,128,61,.12);--warn:#A16207;--warn-bg:rgba(161,98,7,.13);--bad:#DC2626;--bad-bg:rgba(220,38,38,.1);--display:"Caveat","Comic Sans MS",cursive;--body:"Nunito",system-ui,sans-serif;color-scheme:light;
+  background-image:linear-gradient(rgba(37,99,235,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(37,99,235,.09) 1px,transparent 1px);background-size:24px 24px}
+body[data-look="notebook"] h1{font-size:clamp(54px,8.4vw,96px);font-weight:700;line-height:.9}
+body[data-look="notebook"] h2{font-size:clamp(40px,5vw,54px);font-weight:700}
+body[data-look="notebook"] h3{font-size:28px;font-weight:700}
+body[data-look="notebook"] .stat b,body[data-look="notebook"] .figs b{font-size:42px;font-weight:700}
+body[data-look="notebook"] .week .num,body[data-look="notebook"] .rung .lvl{font-size:36px;font-weight:700}
+body[data-look="notebook"] .verdict{font-size:40px}
+body[data-look="notebook"] .panel{border-radius:6px;box-shadow:2px 3px 0 var(--line)}
+body[data-look="notebook"] .tagcard{transform:rotate(-1.5deg);border-radius:6px}
+body[data-look="notebook"] .sticker{border-radius:4px;width:150px;height:150px;--rot:6deg;box-shadow:3px 4px 0 rgba(0,0,0,.08)}
+body[data-look="notebook"] .keep{background:var(--tag);color:#fff}
+body[data-look="notebook"] .nav a[aria-current="page"]{background:var(--sticker);color:var(--sticker-ink)}
+body[data-look="notebook"] .task input:checked+span{text-decoration:none;background:linear-gradient(transparent 55%,rgba(255,228,92,.7) 55%)}
+
+@media (max-width:900px){
+  .hero,.home-grid,.deal{grid-template-columns:1fr}
+  .month{grid-template-columns:1fr;gap:14px}
+  .videos,.seasons{grid-template-columns:1fr 1fr}
+  .metric{grid-template-columns:1fr 120px;gap:10px 16px}
+  .metric .bullet{grid-column:1/-1}
+}
+@media (max-width:560px){
+  .brand-text{display:none}
+  .weeks{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .cal{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .videos,.seasons,.form{grid-template-columns:1fr}
+  .rung{grid-template-columns:36px minmax(0,1fr)}
+  .rung ul{grid-column:2}
+  .week{grid-template-columns:44px minmax(0,1fr);padding:14px 16px}
+  .week .num{font-size:24px}
+  .stickers{height:300px}
+  .sticker{width:124px;height:124px}
+  .sticker .s2{font-size:32px}
+  .tagcard{width:84%;left:0}
+  .tagcard .amz{font-size:44px}
+}
+
+/* ===== Motion system (from 5 reference videos): one easing family, short travel, reveal once ===== */
+:root{--ease-out:cubic-bezier(.16,1,.3,1);--ease-in:cubic-bezier(.55,.05,.67,.19);--ease-io:cubic-bezier(.65,0,.35,1);--spring:cubic-bezier(.34,1.56,.64,1);--t-micro:150ms;--t-ui:260ms;--t-reveal:640ms}
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding-block:12px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;width:max-content;gap:0}
+.marquee span{font-family:var(--display);font-weight:800;font-size:clamp(18px,2.4vw,26px);white-space:nowrap;padding-inline:22px;display:inline-flex;align-items:center;gap:22px}
+.marquee span::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--sticker);flex:none}
+.nav{position:relative}
+.nav-ind{position:absolute;left:0;top:50%;height:34px;margin-top:-17px;border-radius:999px;background:var(--nav-active,var(--ink));z-index:0;pointer-events:none;opacity:0}
+.nav a{position:relative;z-index:1}
+.nav.has-ind a[aria-current="page"]{background:transparent!important}
+.nav.has-ind .nav-ind{opacity:1}
+body[data-look="warehouse"]{--nav-active:var(--sticker)} body[data-look="chart"]{--nav-active:var(--link)} body[data-look="box"]{--nav-active:#F5EDE3} body[data-look="notebook"]{--nav-active:var(--sticker)}
+@media (prefers-reduced-motion:no-preference){
+  .marquee-track{animation:marq 38s linear infinite}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  @keyframes marq{to{transform:translateX(-50%)}}
+  .nav-ind{transition:transform 380ms var(--ease-io),width 380ms var(--ease-io),opacity 200ms}
+  .nav a{transition:color var(--t-ui) var(--ease-out),background-color var(--t-micro)}
+  .btn,.g-more,.seg button,.me,.looks summary,.dname,.wk{transition:transform var(--t-micro) var(--ease-out),background-color var(--t-micro),border-color var(--t-micro),color var(--t-micro),box-shadow var(--t-micro)}
+  .btn:hover{transform:translateY(-1px)} .btn:active,.seg button:active,.wk:active{transform:scale(.97);transition-duration:80ms}
+  .meter i,.bullet i,#bMeter{transition:width 700ms var(--ease-out),background-color 300ms}
+  .wk .f{transition:height 600ms var(--ease-out)}
+  .toast{transition:opacity 260ms var(--ease-out),transform 260ms var(--ease-out)!important}
+  .toast:not(.show){transition:opacity 180ms var(--ease-in),transform 180ms var(--ease-in)!important}
+  .modal:not([hidden]){animation:fadeIn 200ms var(--ease-out)}
+  .modal:not([hidden]) .modal-card{animation:cardIn 340ms var(--ease-out)}
+  @keyframes fadeIn{from{opacity:0}}
+  @keyframes cardIn{from{opacity:0;transform:translateY(10px) scale(.96)}}
+  /* reveal once on entry */
+  .motion .r-wait{opacity:0;transform:translateY(20px);filter:blur(4px)}
+  .motion .r-in{opacity:1;transform:none;filter:none;transition:opacity var(--t-reveal) var(--ease-out),transform var(--t-reveal) var(--ease-out),filter var(--t-reveal) var(--ease-out);transition-delay:var(--d,0ms)}
+  /* hero intro */
+  .motion .intro .hw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+  .motion .intro .hw>span{display:inline-block;animation:wordUp 900ms var(--ease-out) both;animation-delay:calc(var(--w)*60ms + 80ms)}
+  @keyframes wordUp{from{transform:translateY(105%)}}
+  .motion .intro .hero-copy>p,.motion .intro .start{animation:riseIn 640ms var(--ease-out) both;animation-delay:420ms}
+  .motion .intro .start{animation-delay:500ms}
+  .motion .intro .tagcard{animation:cardRise 720ms var(--ease-out) both;animation-delay:380ms}
+  .motion .intro .sticker{animation:slap 640ms var(--ease-out) both;animation-delay:900ms}
+  .motion .intro .keep{animation:riseIn 520ms var(--spring) both;animation-delay:1150ms}
+  .motion .intro .wk .f{animation:fillUp 800ms var(--ease-out) both;animation-delay:calc(var(--i)*45ms + 700ms)}
+  @keyframes riseIn{from{opacity:0;transform:translateY(16px)}}
+  @keyframes cardRise{from{opacity:0;transform:translateY(40px);filter:blur(6px)}}
+  @keyframes slap{0%{opacity:0;transform:rotate(calc(var(--rot) - 24deg)) scale(1.4)}55%{opacity:1;transform:rotate(var(--rot)) scale(.97)}70%{transform:rotate(var(--rot)) scale(1.07,.93)}86%{transform:rotate(var(--rot)) scale(.98,1.02)}100%{transform:rotate(var(--rot)) scale(1)}}
+  @keyframes fillUp{from{transform:scaleY(0)}}
+  .wk .f{transform-origin:bottom}
+  .sticker:hover{animation:wobble 900ms var(--ease-io)}
+  @keyframes wobble{25%{transform:rotate(calc(var(--rot) + 3deg))}60%{transform:rotate(calc(var(--rot) - 2deg))}}
+  /* checkbox pop and tick draw */
+  input.pop{animation:pop 340ms var(--spring)}
+  input.pop::after{animation:tick 260ms var(--ease-out) 90ms both}
+  @keyframes pop{0%{transform:scale(.8)}55%{transform:scale(1.12)}100%{transform:scale(1)}}
+  @keyframes tick{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+  /* guide opens: content lifts in, children staggered */
+  .g.anim[open] .g-body>*{animation:riseIn 380ms var(--ease-out) both}
+  .g.anim[open] .g-body>*:nth-child(2){animation-delay:50ms} .g.anim[open] .g-body>*:nth-child(3){animation-delay:100ms} .g.anim[open] .g-body>*:nth-child(4){animation-delay:150ms}
+  .g-more::after{display:inline-block;transition:transform var(--t-ui) var(--ease-out)}
+  .g[open] .g-more::after{transform:rotate(180deg)}
+  /* verdict stamp: anticipation, slam, follow-through */
+  .verdict.stamp-buy{animation:stampSlam 520ms var(--ease-out)}
+  .verdict.stamp-close{animation:stampSoft 420ms var(--ease-out)}
+  .verdict.stamp-pass{animation:stampMute 360ms var(--ease-out)}
+  .receipt.shake{animation:shake 260ms var(--ease-io) 180ms}
+  @keyframes stampSlam{0%{transform:rotate(-4deg) scale(1)}22%{transform:rotate(-9deg) scale(1.2)}48%{transform:rotate(-3deg) scale(.95)}70%{transform:rotate(-4deg) scale(1.04)}100%{transform:rotate(-4deg) scale(1)}}
+  @keyframes stampSoft{0%{transform:rotate(-4deg) scale(1)}35%{transform:rotate(-6deg) scale(1.1)}100%{transform:rotate(-4deg) scale(1)}}
+  @keyframes stampMute{from{opacity:.4;transform:rotate(-4deg) scale(.96)}}
+  @keyframes shake{25%{transform:translateX(-3px)}50%{transform:translateX(3px)}75%{transform:translateX(-1.5px)}}
+  /* hero depth on pointer (set from JS) */
+  .stickers .tagcard,.stickers .sticker,.stickers .keep{translate:calc(var(--px,0) * var(--depth,6px)) calc(var(--py,0) * var(--depth,6px) * .7)}
+  .stickers .sticker{--depth:14px} .stickers .keep{--depth:10px}
+}
+</style>
+
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="#home"><span class="brand-mark">OA</span><span class="brand-text">Launch Manifest</span></a>
+    <nav class="nav" aria-label="Pages">
+      <a href="#home" data-view="home">Home</a>
+      <a href="#plan" data-view="plan">90-day plan</a>
+      <a href="#deal" data-view="deal">Deal checker</a>
+      <a href="#budget" data-view="budget">Budget</a>
+      <a href="#score" data-view="score">Scorecard</a>
+      <a href="#playbook" data-view="playbook">Playbook</a>
+      <a href="#team" data-view="team" id="teamLink" hidden>Team<span class="badge" id="onlineBadge" hidden>0</span></a>
+    </nav>
+    <details class="looks" id="looks"><summary>Design</summary><div class="look-menu" id="lookMenu" role="group" aria-label="Choose a design"></div></details>
+    <button type="button" class="me" id="meBtn" aria-label="Change your name"><span class="av" id="meAv">?</span><span><span id="meName">You</span> <span class="lvl" id="access">checking…</span></span></button>
+  </div>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section class="page" id="view-home">
+    <div class="hero">
+      <div class="hero-copy">
+        <h1 id="heroTitle">Buy it on clearance. Sell it on Amazon.</h1>
+        <p>This is the home base for a 90-day online arbitrage launch: what to do this week, whether a deal is worth buying, and how the numbers are tracking.</p>
+        <div class="start">
+          <label for="startDate">Day 1</label>
+          <input type="date" id="startDate" data-edit>
+          <span class="muted small" id="dayLabel"></span>
+        </div>
+      </div>
+      <div class="stickers" aria-label="Current deal from the deal checker">
+        <div class="tagcard">
+          <div class="k">Sells on Amazon for</div>
+          <div class="amz" id="hSell">$0</div>
+          <div class="name" id="hName"></div>
+          <div class="math">
+            <span>Amazon fees</span><b id="hFees">$0</b>
+            <span>Your cost after cash back</span><b id="hCost">$0</b>
+          </div>
+        </div>
+        <div class="sticker"><span class="s1">Clearance</span><span class="s2" id="hBuy">$0</span><span class="s3">at the store</span></div>
+        <div class="keep" id="hKeepBox"><span>You keep</span><b id="hKeep">$0</b></div>
+      </div>
+    </div>
+
+    <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Source on clearance</span><span>Check the numbers</span><span>Prep and label</span><span>Ship to Amazon</span><span>Get paid</span><span>Reinvest</span><span>Source on clearance</span><span>Check the numbers</span><span>Prep and label</span><span>Ship to Amazon</span><span>Get paid</span><span>Reinvest</span></div></div>
+
+    <div class="panel nextup" id="nextUp"></div>
+
+    <div class="row-gap">
+      <div class="week-legend"><h2 id="homeWeekTitle">Week 1</h2><a href="#plan" class="small" style="align-self:flex-end">See the whole plan</a></div>
+      <div class="weeks" id="weeks"></div>
+    </div>
+
+    <div class="home-grid">
+      <div class="panel pad row-gap">
+        <div><h3 id="thisWeekName">This week</h3><p class="muted small" id="thisWeekGoal"></p></div>
+        <div id="thisWeekTasks"></div>
+      </div>
+      <div class="panel">
+        <div class="stats">
+          <div class="stat"><b id="sPct">0%</b><span>of tasks done</span></div>
+          <div class="stat"><b id="sDays">90</b><span>days left in the run</span></div>
+          <div class="stat"><b id="sUnits">0</b><span>units sold</span></div>
+          <div class="stat"><b id="sSales">$0</b><span>sales this month</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLAN -->
+  <section class="page" id="view-plan" hidden>
+    <div class="page-head"><h2>The 90-day guide</h2><p id="planIntro">Thirteen weeks in three phases. Open any task to see how long it takes, what it costs, the exact steps, and a tip. Tick the box when it's done, and everyone you work with sees your progress and who did it.</p></div>
+    <div class="guide-tools">
+      <div class="search"><label for="gSearch" class="sr">Search the guide</label><input type="search" id="gSearch" placeholder="Search the guide, like “receipt” or “ungate”" autocomplete="off"></div>
+      <button type="button" class="btn ghost" id="openAll">Open every guide</button><button type="button" class="btn ghost" id="closeAll">Close them all</button>
+    </div>
+    <p class="muted small" id="gCount" hidden></p>
+    <div id="months"></div>
+  </section>
+
+  <!-- DEAL -->
+  <section class="page" id="view-deal" hidden>
+    <div class="page-head"><h2>Should I buy it?</h2><p>Enter the store price and the Amazon Buy Box price. The fee defaults are typical for a small, light item. Copy the exact FBA fee from SellerAmp when you have it. Your current deal also shows on the home page.</p></div>
+    <div class="deal">
+      <form class="panel pad form" id="dealForm" autocomplete="off">
+        <div class="field wide"><label for="dName">Product</label><input type="text" id="dName" value="Example: 3-pack kitchen sponges"></div>
+        <div class="field"><label for="dCost">Store price ($)</label><input type="number" id="dCost" step="0.01" min="0" value="8.99"></div>
+        <div class="field"><label for="dSell">Amazon Buy Box ($)</label><input type="number" id="dSell" step="0.01" min="0" value="21.99"></div>
+        <div class="field"><label for="dRef">Referral fee (%)</label><input type="number" id="dRef" step="0.1" min="0" value="15"><span class="hint">15% in most categories</span></div>
+        <div class="field"><label for="dFba">FBA fee ($)</label><input type="number" id="dFba" step="0.01" min="0" value="3.86"><span class="hint">From SellerAmp or Amazon's Revenue Calculator</span></div>
+        <div class="field"><label for="dShip">Shipping to Amazon + prep ($ per unit)</label><input type="number" id="dShip" step="0.01" min="0" value="0.60"></div>
+        <div class="field"><label for="dCb">Cash back + gift-card discount (%)</label><input type="number" id="dCb" step="0.5" min="0" value="5"></div>
+        <div class="checks" id="dealChecks"><h3 style="font-size:16px;margin-bottom:4px">Before you buy, confirm:</h3></div>
+      </form>
+      <div class="receipt" aria-live="polite">
+        <div class="receipt-head"><div style="min-width:0"><div class="muted small">Deal</div><div id="vName" style="font-weight:700;overflow-wrap:anywhere"></div></div><span class="verdict buy" id="verdict">Buy</span></div>
+        <div class="lines" id="vLines"></div>
+        <div class="figs">
+          <div><b id="vRoi">0%</b><span>Return on cost</span></div>
+          <div><b id="vMax">$0</b><span>Most you should pay</span></div>
+        </div>
+        <div class="reasons" id="vReasons"></div>
+      </div>
+    </div>
+
+    <div class="row-gap" id="savedDeals">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
+        <div><h3>Saved deals</h3><p class="muted small" id="dealsIntro">Deals you and your team saved from the checker. Click a product name to load it back into the checker.</p></div>
+        <button type="button" class="btn" id="saveDeal" data-edit>Save this deal</button>
+      </div>
+      <div class="dfilter seg" role="group" aria-label="Show deals"><button type="button" data-df="all" aria-pressed="true">All</button><button type="button" data-df="idea">To decide</button><button type="button" data-df="bought">Bought</button><button type="button" data-df="passed">Passed</button></div>
+      <div class="panel tbl"><table><thead><tr><th>Product</th><th class="amt">Buy</th><th class="amt">Sell</th><th class="amt">Profit</th><th class="amt">ROI</th><th>Verdict</th><th>Saved by</th><th>Status</th><th><span class="sr">Remove</span></th></tr></thead><tbody id="dealRows"></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- BUDGET -->
+  <section class="page" id="view-budget" hidden>
+    <div class="page-head"><h2>Budget for the first 90 days</h2><p id="budgetIntro">Most of the money goes into inventory, and you get it back as items sell. Switch tiers to compare, and log what you actually spend so you both know what’s left.</p></div>
+    <div class="panel pad row-gap">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
+        <div class="seg" role="group" aria-label="Budget tier"><button type="button" data-tier="lean" data-edit>Lean</button><button type="button" data-tier="rec" data-edit>Recommended</button></div>
+        <div style="font-family:var(--display);font-weight:800;font-size:30px" id="bTotal">$0</div>
+      </div>
+      <div class="alloc" id="alloc"></div>
+      <div class="legend" id="legend"></div>
+      <div class="meter" style="height:8px"><i id="bMeter"></i></div>
+      <p class="small" id="bSpent" style="font-weight:600"></p>
+    </div>
+    <div class="panel tbl"><table><thead><tr><th>Item</th><th>When</th><th class="amt">Planned</th><th class="amt">Spent so far</th><th class="amt">Left</th></tr></thead><tbody id="bRows"></tbody></table></div>
+    <p class="muted small" style="max-width:70ch">A Texas LLC (about $300) is optional, so wait until sales are steady. Amazon pays out every 14 days, so keep the buffer and never use rent or tuition money for inventory.</p>
+  </section>
+
+  <!-- SCORE -->
+  <section class="page" id="view-score" hidden>
+    <div class="page-head"><h2>Scorecard</h2><p id="scoreIntro">Enter your real numbers from Seller Central once a week. The tick mark on each bar is the target for your next checkpoint.</p></div>
+    <div class="panel" id="scoreList"></div>
+  </section>
+
+  <!-- PLAYBOOK -->
+  <section class="page" id="view-playbook" hidden>
+    <div class="page-head"><h2>How sellers scale</h2><p>Gathered from Amazon seller surveys, scaling interviews, and the three most-viewed 2026 Amazon-selling videos on YouTube. Every creator studied sells a course or coaching, so treat their income claims as advertising.</p></div>
+
+    <div class="row-gap">
+      <h3>The usual path up, by monthly sales</h3>
+      <div class="panel ladder" id="ladder"></div>
+      <p class="muted small">In Jungle Scout's 2024 survey, 31% of sellers made under $500 a month and 7% made $50k or more. The average margin was 21%.</p>
+    </div>
+
+    <div class="row-gap">
+      <h3>Five ways to grow, compared</h3>
+      <div class="panel tbl"><table><thead><tr><th>Path</th><th>When it fits you</th><th>Money needed</th><th>Typical net margin</th><th>Main risk</th><th>Who uses it</th></tr></thead><tbody id="paths"></tbody></table></div>
+    </div>
+
+    <div class="row-gap">
+      <h3>When to buy what</h3>
+      <div class="cal" id="cal"></div>
+      <div class="seasons">
+        <p class="small"><b>Late December to January</b>Post-holiday clearance is one of the best buying windows. Buy items that sell all year.</p>
+        <p class="small"><b>June to August</b>Back-to-school. Start buying Q4 toys and gifts in July.</p>
+        <p class="small"><b>September to October</b>Get Q4 stock checked in before warehouses get backed up.</p>
+        <p class="small"><b>November to December</b>Highest sales of the year. Hold your price and restock what sells.</p>
+      </div>
+    </div>
+
+    <div class="row-gap">
+      <h3>Notes from the top three videos</h3>
+      <div class="videos" id="videos"></div>
+    </div>
+  </section>
+
+  <!-- TEAM (owners only) -->
+  <section class="page" id="view-team" hidden>
+    <div class="page-head"><h2>Team</h2><p>Who's on the site right now, everyone who has opened it, and what they did. Only you and other Editors can see this page.</p></div>
+    <div class="team-top">
+      <div class="row-gap">
+        <h3>Online now</h3>
+        <div class="panel people" id="onlineList"><p class="empty">Connecting…</p></div>
+      </div>
+      <div class="row-gap">
+        <h3>Recent activity</h3>
+        <div class="panel feed" id="feed"><p class="empty">No visits logged yet.</p></div>
+      </div>
+    </div>
+    <div class="row-gap">
+      <h3>Everyone who has visited</h3>
+      <div class="panel tbl"><table><thead><tr><th>Name</th><th>Status</th><th>First visit</th><th class="amt">Visits</th><th>Last seen on</th><th>Last thing they did</th></tr></thead><tbody id="visitorRows"><tr><td colspan="6" class="muted">No one yet.</td></tr></tbody></table></div>
+      <p class="muted small">Click a row to see that person's recent sessions. People you share as Viewer show up under Online now while the site is open, but their visits aren't saved, because view-only access can't save anything.</p>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal" id="nameModal" hidden>
+    <form class="modal-card" id="nameForm" aria-labelledby="nameTitle">
+      <h2 id="nameTitle" style="font-size:30px">Who's working on this?</h2>
+      <p>Your name shows next to the tasks you check off, so everyone knows who did what.</p>
+      <label for="nameInput">Your name</label>
+      <input id="nameInput" maxlength="40" autocomplete="name" required>
+      <p class="privacy">The people who own this site can see your name and when you visit.</p>
+      <div style="display:flex;gap:10px;justify-content:flex-end"><button type="button" class="btn ghost" id="nameCancel" hidden>Cancel</button><button class="btn" id="nameSave">Continue</button></div>
+    </form>
+  </div>
+
+  <footer class="foot">
+    <span><span class="dot" id="saveDot"></span><span id="saveText">Connecting…</span></span>
+    <span>Fees and prices are estimates as of December 2026. Check current fees in Seller Central.</span>
+  </footer>
+</main>
+
+<script>window.FBA_PUBLIC=true;</script>
+<script>
+(function(){
+"use strict";
+var PUBLIC=window.FBA_PUBLIC===true;
+var MONTHS=[
+ {name:"Month 1",title:"Setup and first buys",goal:"An approved account and your first 15–25 units checked in at Amazon.",weeks:[
+  {w:1,title:"Paperwork",tasks:["Open a separate business checking account and card","Apply for a Texas sales tax permit (Comptroller, free)","Sign up for Seller Central, Professional plan. Do it now, since verification takes 1–3 weeks","Build your tracking spreadsheet: date, item, ASIN, store, cost, units, price, fees, profit, ROI"]},
+  {w:2,title:"Learn the tools",tasks:["Watch Seller University's FBA basics videos","Install SellerAmp and Keepa, then analyze 50 products without buying any","Learn to read a Keepa chart: rank drops and how stable the Buy Box price is","List 10 ungated categories you can sell in today"]},
+  {w:3,title:"First test buy",tasks:["Spend $150–$300 on 5–8 products that pass the deal checker","Buy only 2–5 units of each","Save every receipt as a PDF","Buy prep supplies: label printer, scale, poly bags, boxes"]},
+  {w:4,title:"First shipment",tasks:["Create the shipment in Send to Amazon","Label, bag and box each item following Amazon's prep rules","Ship it with Amazon's partnered carrier and track check-in","Write down what went wrong or took too long"]}]},
+ {name:"Month 2",title:"First sales and refinement",goal:"20+ units sold, a weekly sourcing routine, and $500–$800 of stock at Amazon or on the way.",weeks:[
+  {w:5,title:"Watch first sales",tasks:["Check prices every day and match the Buy Box only above your minimum profit","Note which items sold fast and which ones sat"]},
+  {w:6,title:"Build the routine",tasks:["Block out fixed sourcing hours each week","Stack savings on every buy: cash-back portal, discounted gift cards, store coupons","Set up a faster lead source (Keepa Product Finder or SellerAmp)"]},
+  {w:7,title:"Second buy",tasks:["Rebuy your winners if the numbers still work","Add 10–15 new products and spend $400–$800","Send your second shipment"]},
+  {w:8,title:"First review",tasks:["Compare actual profit with what you expected for each item","Lower the price on or remove anything that sat 30+ days","Apply to get ungated in one category"]}]},
+ {name:"Month 3",title:"Scale and prepare for wholesale",goal:"$1,000+/month in sales, 50+ total units sold, and a short list of wholesale suppliers.",weeks:[
+  {w:9,title:"Scale what works",tasks:["Reinvest all profit, growing inventory to $1,000–$2,000 at cost","Move to one shipment every two weeks"]},
+  {w:10,title:"Replens",tasks:["Build a list of replens, products you can rebuy again and again"]},
+  {w:11,title:"Save time",tasks:["Turn on Amazon's free Automate Pricing tool","Time each step and cut the slowest one"]},
+  {w:12,title:"Wholesale prep",tasks:["List 20 brands your replens come from","Find each brand's authorized distributors","Draft a short email introducing yourself to suppliers"]},
+  {w:13,title:"90-day review",tasks:["Total your sales, profit, average ROI and hours","Decide whether to keep going with arbitrage, add wholesale, or stop","Set goals for the next 90 days"]}]}
+];
+// How-to guide for every task, keyed by week and position in that week
+var L_SELL="https://sell.amazon.com/", L_SC="https://sellercentral.amazon.com/", L_KEEPA="https://keepa.com/", L_SAS="https://selleramp.com/";
+var GUIDE={
+ w1t0:{time:"1 hour",cost:"$0",steps:["Pick a free business checking account. A local credit union or an online business bank works.","As a sole owner you can open it with your SSN and photo ID. You don't need an LLC yet.","Order the debit card, and pick one credit card with cash back to use only for inventory.","Write the account and card in your spreadsheet so every purchase and payout is traceable."],tip:"Never mix personal spending in this account. At tax time it's your whole bookkeeping.",links:[]},
+ w1t1:{time:"30 minutes, plus a few days' wait",cost:"Free",steps:["Go to the Texas Comptroller's sales tax permit page and start the online application.","Choose a sole proprietorship, enter your SSN and home address, and describe the business as online retail (electronic shopping).","When the permit arrives, fill out Texas resale certificate form 01-339 with your permit number.","Give that certificate to stores' tax-exempt programs (Walmart and Target both have one) so you stop paying sales tax on inventory."],tip:"Amazon collects and pays sales tax on your Amazon sales in Texas. You still have to file your returns on time, even when you owe $0.",links:[["Texas sales tax permit","https://comptroller.texas.gov/taxes/permit/"],["Resale certificate form 01-339","https://comptroller.texas.gov/forms/01-339.pdf"]]},
+ w1t2:{time:"1 hour, plus 1–3 weeks of verification",cost:"$39.99/month",steps:["Go to sell.amazon.com, click Sign up, and choose the Professional plan.","Have ready: photo ID, a bank or credit card statement with your address, a phone, a credit card, and your new business bank account.","Enter your legal name and address exactly as they appear on your ID and statement.","Book the short video call with Amazon and show the same ID you uploaded."],tip:"Mismatched names or addresses cause most delays. Never open a second seller account, because Amazon bans linked accounts.",links:[["Sign up on Amazon",L_SELL]]},
+ w1t3:{time:"45 minutes",cost:"Free",steps:["Make a Google Sheet with columns: date, item, ASIN, store, cost per unit, units, Amazon price, fees per unit, profit per unit, ROI, receipt link.","Profit per unit = Amazon price − fees − cost. ROI = profit ÷ cost.","Add one tab per month so totals stay easy to read.","Fill in one test row from the Deal checker to make sure the formulas work."],tip:"Link each row to its receipt PDF. If Amazon ever asks for proof, it takes you minutes instead of days.",links:[]},
+ w2t0:{time:"About 3 hours",cost:"Free",steps:["In Seller Central, open Learn (Seller University).","Watch the videos on FBA basics, Send to Amazon, packaging and prep requirements, and restricted products.","Write down anything that affects how you buy, like hazmat items or expiration-date rules."],tip:"Watch at 1.5x speed and take notes in your spreadsheet's notes tab.",links:[["Seller Central",L_SC]]},
+ w2t1:{time:"5–6 hours across the week",cost:"Free trials",steps:["Install the SellerAmp SAS browser extension (14-day free trial) and the Keepa extension.","Open a retail clearance page, such as Walmart or Target, and pick an item.","Find the exact same item on Amazon: same size, count and color.","Enter the store price as cost in SellerAmp. Note the profit, ROI, sales rank and any restriction warning.","Write \"buy\" or \"pass\" and the reason in your sheet. Repeat until you've done 50."],tip:"Most items will be a pass. That's normal, and it's the point of the exercise.",links:[["SellerAmp",L_SAS],["Keepa",L_KEEPA]]},
+ w2t2:{time:"1 hour",cost:"Free",steps:["Open any product's Keepa chart and set it to 90 days.","The green line is sales rank. Each sharp drop is roughly one sale, so count the drops.","The pink line is the Buy Box price. You want it fairly flat, not crashing.","The orange shaded area is Amazon selling the item itself. Large orange areas mean Amazon takes most of the sales."],tip:"Steady drops over 90 days beat one big spike. A spike is usually a one-time event.",links:[["Keepa",L_KEEPA]]},
+ w2t3:{time:"1 hour",cost:"Free",steps:["In Seller Central go to Catalog, then Add products, and search an ASIN.","If it shows Sell this product, you're allowed. If it shows Apply to sell, it's gated.","Check 10 categories, like Home & Kitchen, Toys, Office, Sports, Pet and Tools.","List the open ones in your sheet. That's your hunting ground for now."],tip:"Some brands stay gated even inside an open category, so check each brand once.",links:[["Seller Central",L_SC]]},
+ w3t0:{time:"3–4 hours",cost:"$150–$300",steps:["Pick 5–8 items that pass every check in the Deal checker.","Spread them across at least 3 categories, so one mistake doesn't sink the test.","Buy through a cash-back portal, using your business card."],tip:"If you can't find 5 passing items yet, buy fewer. Never relax the 30% ROI rule just to spend money.",links:[]},
+ w3t1:{time:"Part of the buy",cost:"Included",steps:["Buy 2–5 units of each item, not more.","Prefer stores with easy returns, so a mistake can go back."],tip:"Small quantities show you how fast each item really sells before you risk more.",links:[]},
+ w3t2:{time:"10 minutes per order",cost:"Free",steps:["Save the order confirmation or receipt as a PDF.","It must show the store, your name and address, the item, and the quantity.","Name files like 2026-12-15_Walmart_Sponges.pdf in a Receipts folder for each month."],tip:"Amazon can ask for invoices for anything you sold in the last year. Missing receipts are the most common reason accounts get suspended.",links:[]},
+ w3t3:{time:"30 minutes",cost:"About $150",steps:["Thermal label printer (Rollo or Munbyn, about $80–150) and 2.25 × 1.25 inch labels for barcodes.","Shipping scale (about $25).","Clear poly bags, 1.5 mil or thicker, printed with a suffocation warning.","Medium boxes and a tape gun."],tip:"Home Depot medium moving boxes are cheap and fit most Amazon size limits.",links:[]},
+ w4t0:{time:"1 hour",cost:"Free",steps:["In Seller Central go to Send to Amazon and add each product and quantity.","Choose that you will prep and label the items yourself.","Enter how many boxes, what's in each, and each box's weight and size.","Pick Amazon's partnered carrier (UPS) and print the box labels."],tip:"Amazon may split your shipment across several warehouses. Compare the placement options, because the cheapest-looking one isn't always the cheapest.",links:[["Seller Central",L_SC]]},
+ w4t1:{time:"1–2 hours",cost:"Supplies",steps:["Print an Amazon barcode label for every unit and cover the original barcode.","Bag anything loose, fragile or in pieces, and tape bag openings shut.","Pack boxes under 50 lb, with no side longer than 25 inches.","Stick each box label on top, away from seams."],tip:"One wrong barcode can mix your item with someone else's. Double-check the first few units.",links:[]},
+ w4t2:{time:"15 minutes, then 1–2 weeks",cost:"Partnered UPS rate",steps:["Drop the boxes at a UPS store or schedule a pickup.","Watch the shipment go from Shipped to Receiving to Closed in Seller Central.","When it closes, compare the units received with what you sent."],tip:"If units are missing, open a case within the window Seller Central shows. Your packing notes are your proof.",links:[]},
+ w4t3:{time:"20 minutes",cost:"Free",steps:["Write down how long each step took: sourcing, buying, prep and shipping.","Note anything you'd do differently, like box size or labeling order.","Work out your real shipping cost per unit and update the Deal checker default."],tip:"This short review is what makes shipment two twice as fast.",links:[]},
+ w5t0:{time:"10 minutes a day",cost:"Free",steps:["Check each listing's Buy Box price every day for the first two weeks.","Match it only if you still make at least $3 and 30% ROI.","If someone undercuts far below that, wait. Low sellers often sell out within days."],tip:"FBA offers usually win the Buy Box against merchant-fulfilled sellers even at a slightly higher price.",links:[]},
+ w5t1:{time:"20 minutes",cost:"Free",steps:["Open Reports, then Business Reports, then Detail Page Sales and Traffic by Child Item.","Write down units sold for each item in your sheet.","Tag each item as a fast seller (sold out within 14 days) or slow (still sitting)."],tip:"Fast sellers are your first candidates for products to rebuy every month.",links:[]},
+ w6t0:{time:"10 minutes",cost:"Free",steps:["Block 3 sessions on your calendar, for example Tuesday and Thursday 7–9 pm and Saturday 9–12.","Give each block one job: sourcing, buying or prep.","Treat the blocks like a class you can't skip."],tip:"Consistency beats long weekend binges. Lots of short sessions keep your leads fresh.",links:[]},
+ w6t1:{time:"5 minutes per order",cost:"Saves 5–15%",steps:["Start at a cash-back portal like Rakuten or TopCashback, then click through to the store.","Pay with a discounted gift card if one is available, usually 3–10% off.","Add any store coupon or promo code.","Pay the rest with your cash-back credit card."],tip:"Add a savings column to your sheet. Stacking often turns a pass into a buy.",links:[]},
+ w6t2:{time:"1–2 hours setup",cost:"About $21/month for Keepa",steps:["In Keepa Product Finder, filter for: sales rank under 100k, Amazon out of stock, 3 or more FBA offers, price $15–60.","Save the filter and check it each session.","Also try reverse sourcing: open a seller's storefront from one of your winning listings and look through their other products."],tip:"Reverse sourcing is free, and it's one of the best-reviewed lead methods in seller videos.",links:[["Keepa",L_KEEPA]]},
+ w7t0:{time:"1 hour",cost:"Varies",steps:["For each fast seller, check the price and seller count again in SellerAmp.","If it still passes, buy about twice the last quantity.","Log the rebuy in your sheet."],tip:"A product you rebuy is a product you don't have to find again.",links:[]},
+ w7t1:{time:"5–6 hours",cost:"$400–$800",steps:["Find 10–15 new items that pass every check.","Don't put more than 20% of this buy into any one product.","Keep saving every receipt."],tip:"Use the clearance calendar on the Playbook page to time your buying.",links:[]},
+ w7t2:{time:"2 hours",cost:"Shipping",steps:["Repeat the shipment steps from week 4.","Apply what you learned in your week 4 review.","Track it until it closes and check the received counts."],tip:"Time yourself. It should be noticeably faster than the first shipment.",links:[]},
+ w8t0:{time:"1 hour",cost:"Free",steps:["In Seller Central open Payments, then Reports Repository, and download a date range report.","Add up what you actually made on each item after all fees.","Compare that with what SellerAmp predicted when you bought it."],tip:"If the real numbers are lower, raise your shipping and prep defaults in the Deal checker.",links:[]},
+ w8t1:{time:"30 minutes",cost:"Small fees",steps:["Find items that haven't sold in 30+ days.","Lower the price in steps of about 5%, but never below cost plus fees.","If it still won't sell, create a removal order or switch it to shipping it yourself."],tip:"Money stuck in slow stock is money you can't use for fast stock.",links:[]},
+ w8t2:{time:"1–2 hours",cost:"About $100–300 for an invoice",steps:["Pick a gated category you want, such as Grocery or Beauty.","Search a product in Add products and click Apply to sell.","Buy at least 10 units from an authorized distributor, not a retail store, with your name and address on the invoice.","Upload the invoice and wait for the decision."],tip:"Retail receipts are usually rejected. Some brands also unlock on their own once you have sales history.",links:[["Seller Central",L_SC]]},
+ w9t0:{time:"Ongoing",cost:"Your profits",steps:["Leave payouts in the business account instead of withdrawing them.","Grow inventory to $1,000–$2,000 at cost.","Watch your Inventory Performance score and storage limits in Seller Central."],tip:"Compounding the first few months of profit is what grows the business.",links:[]},
+ w9t1:{time:"Plan once",cost:"Free",steps:["Buy in two-week batches.","Send smaller, faster shipments rather than one big monthly box.","Put prep days on your calendar."],tip:"Fresh stock sells faster and costs less in storage fees.",links:[]},
+ w10t0:{time:"1 hour",cost:"Free",steps:["Pick items that sold 5+ units a month at a steady price, with 3–10 sellers.","Make a replens tab: ASIN, where to buy, most you'll pay, how many to reorder.","Check the list at the start of each sourcing session."],tip:"Experienced sellers get most of their profit from products they rebuy, not one-off finds.",links:[]},
+ w11t0:{time:"30 minutes",cost:"Free",steps:["In Seller Central go to Pricing, then Automate Pricing, and create a Buy Box rule.","For each product, set the minimum price to cost + fees + $3.","Set the maximum price to about 1.5x your normal price."],tip:"The minimum price is your safety net. Never leave it blank.",links:[["Seller Central",L_SC]]},
+ w11t1:{time:"1 week of tracking",cost:"Free",steps:["Time each step for one week: sourcing, buying, prep, shipping and admin.","Find the slowest one.","Fix it: batch your labeling, buy pre-cut boxes, or price out a prep center at about $1–2 per unit."],tip:"Your hours are the business's biggest cost early on.",links:[]},
+ w12t0:{time:"1 hour",cost:"Free",steps:["From your replens, write down 20 brands you sell.","Note each brand's best-selling products and monthly sales.","Remove brands that sell directly on Amazon themselves."],tip:"Brands you already sell well are the easiest wholesale pitch.",links:[]},
+ w12t1:{time:"2–3 hours",cost:"Free",steps:["Check each brand's website for Become a retailer, Wholesale or Where to buy.","Email or call the brand and ask who its authorized distributors are.","Get a free EIN from the IRS. Most suppliers ask for one along with your resale certificate."],tip:"Expect only 2–3% to say yes at first. It's a numbers game.",links:[["Apply for an EIN (IRS)","https://www.irs.gov/businesses/small-businesses-self-employed/apply-for-an-employer-identification-number-ein-online"]]},
+ w12t2:{time:"30 minutes",cost:"Free",steps:["Subject line: Wholesale account request from an Amazon seller.","Keep it to three short paragraphs: who you are, how many of their products you've sold, and that you respect their minimum advertised prices.","Ask for their wholesale application and minimum order.","Attach or offer your resale certificate."],tip:"Short, honest and specific gets replies. Don't overstate your size.",links:[]},
+ w13t0:{time:"1 hour",cost:"Free",steps:["Add up sales, profit after all fees, average ROI and total hours from your sheet.","Divide profit by hours to get your real hourly rate.","Fill in the Scorecard page with the final numbers."],tip:"Profit per hour is the number that decides whether this is worth your time.",links:[]},
+ w13t1:{time:"30 minutes",cost:"Free",steps:["If ROI is 30%+ and your hourly rate beats your other options, scale up.","If wholesale brands replied, add wholesale alongside arbitrage.","If not, decide what to fix, or whether to stop."],tip:"Decide from the numbers, not how you feel that week.",links:[]},
+ w13t2:{time:"30 minutes",cost:"Free",steps:["Set 3 targets for the next 90 days: monthly sales, ROI and weekly hours.","Pick one new skill to add, such as wholesale, a virtual assistant or a new category.","Update this plan's Day 1 date for the next run."],tip:"Write targets as numbers, not wishes.",links:[]}
+};
+var openGuides={},forceOpen=false;
+document.addEventListener("click",function(e){var t=e.target;if(!t||!t.id)return;if(t.id==="openAll"||t.id==="closeAll"){var o=t.id==="openAll";document.querySelectorAll("#months details.g").forEach(function(d){d.open=o;if(o)openGuides[d.dataset.gid]=true;else delete openGuides[d.dataset.gid]})}});
+var DEAL_CHECKS=[["rank","Keepa shows steady sales (the rank drops several times a month)"],["amz","Amazon isn't selling it, or rarely wins the Buy Box"],["gate","SellerAmp shows no restriction, hazmat or IP warning"],["sellers","There are 3–10 FBA sellers on the listing"],["receipt","You'll get a receipt or invoice that shows the item and quantity"]];
+var BUDGET=[
+ {k:"inv",name:"Starting inventory",when:"Recurring",lean:500,rec:1500,note:"Money you get back as items sell",color:"#2B4C7E"},
+ {k:"tools",name:"Seller Central Pro, SellerAmp and Keepa",when:"Monthly, 3 months",lean:180,rec:243,note:"Pro $39.99/mo, SellerAmp about $20/mo, Keepa about $21/mo (Recommended tier only)",color:"#5E7FA8"},
+ {k:"prep",name:"Prep supplies",when:"One-time",lean:150,rec:150,note:"Label printer, scale, poly bags, boxes, tape",color:"#8C96A3"},
+ {k:"ship",name:"Shipping to Amazon",when:"Recurring",lean:70,rec:150,note:"Partnered carrier, roughly $0.30–$1 per lb",color:"#C98B2B"},
+ {k:"buf",name:"Buffer for mistakes and returns",when:"Reserve",lean:50,rec:150,note:"About 10% of inventory",color:"#C2342F"},
+ {k:"tax",name:"Texas sales tax permit",when:"One-time",lean:0,rec:0,note:"Free, and lets you buy inventory tax-free",color:"#2F855A"}
+];
+var METRICS=[{k:"units",how:"Seller Central: Reports, then Business Reports. Add up units ordered since Day 1.",name:"Units sold, total",t:[5,20,50],fmt:"n"},{k:"sales",how:"Seller Central home page: the Sales card, set to this month.",name:"Sales this month",t:[150,500,1000],fmt:"$"},{k:"roi",how:"Your tracking sheet: total profit divided by total cost, times 100.",name:"Average ROI",t:[25,25,30],fmt:"%"},{k:"inv",how:"Your tracking sheet: what you paid for every unit not yet sold.",name:"Inventory at cost",t:[300,800,1500],fmt:"$"},{k:"listings",how:"Seller Central: Inventory, then Manage All Inventory, filtered to Active.",name:"Products listed",t:[8,25,30],fmt:"n"}];
+var LADDER=[
+ {lvl:"$0 to $1k",sub:"Learn",items:["Source everything yourself with small test buys","Use month 1 for account history and getting ungated, not profit","Goal: prove your buying rules make money"]},
+ {lvl:"$1k to $10k",sub:"Unlock",items:["Get ungated early. Flips4Miles credits it for his jump from about $3k to $30k a month","Reverse sourcing: when an item works, study the other sellers' storefronts","Fixed sourcing hours, stacked cash back, a lead tool"]},
+ {lvl:"$10k to $50k",sub:"Replens and credit",items:["Build a base of replens you rebuy every month","Use business credit only once your rules are proven, and pay it in full","First virtual assistant at about 20–50 products"]},
+ {lvl:"$50k to $100k",sub:"Outsource",items:["Two virtual assistants (sourcing and admin), a prep center and a repricer","About $50–60k a month of inventory spend at $100k a month in sales","Start contacting wholesale brands. Expect only 2–3% to say yes"]},
+ {lvl:"$100k and up",sub:"Wholesale",items:["Wholesale becomes your main supply, at about 12–13% net margin","Amazon Lending through partners, about 10–36% APR","Optional: a private-label brand paid for with reselling profits"]}
+];
+var PATHS=[
+ {name:"Online arbitrage and replens",fit:"Now",cap:"Under $2k to start",margin:"15–20%",risk:"Thin margins, authenticity complaints",who:"Flips4Miles grew from about $1k to $300k a month in about a year"},
+ {name:"Ungating",fit:"Now",cap:"One 10-unit distributor invoice",margin:"Opens better categories",risk:"Approval can be denied or revoked",who:"Flips4Miles, ardakuruns, Seller Labs"},
+ {name:"Arbitrage with outsourcing",fit:"At $30k a month",cap:"$50–60k a month of inventory",margin:"10–15%",risk:"Managing people",who:"A $100k-a-month operation broken down by 7figsaykho"},
+ {name:"Wholesale",fit:"After proven replens",cap:"$2k–$10k+ per order",margin:"12–13%",risk:"Buy Box fights, suppliers cutting you off",who:"Jatz Naran; Trent Dyrsmid reached $100k a month in 5 months"},
+ {name:"Private label",fit:"Later",cap:"$5k–$15k+, 3–6 months to first sale",margin:"Highest when it works",risk:"Ad costs, demand risk, cash gap",who:"Travis Marziani (niche brand plus TikTok Shop)"}
+];
+var VIDEOS=[
+ {title:"Beginners Guide To Amazon FBA In 2026",who:"Jatz Naran, about 296k views, UK-based",url:"https://www.youtube.com/watch?v=bbr7lGNXr_w",take:"Teaches all three models, then pushes wholesale as the gold mine.",notes:["Four checks: sales rank under 100k, 3 or more FBA sellers, no Amazon on the listing, ROI of 30% or more","His own LEGO example only reached 21.6% ROI and failed the test, which is why you do the math every time","First orders of 10–50 units. Label items yourself","Sells coaching, so his view that arbitrage can't scale is partly a pitch"]},
+ {title:"Is Amazon FBA Still Worth Starting In 2026?",who:"Travis Marziani, about 150k views",url:"https://www.youtube.com/watch?v=L4R6W03feLE",take:"Worth it if you build a niche brand. Still calls arbitrage a good way to learn.",notes:["Shows about $927k a year in sales from a branded product, with Amazon fees at about 28% of sales","Uses TikTok Shop affiliates to send buyers to his Amazon listings","Says arbitrage trades time for money and wholesale is easy for others to copy","About a quarter of the video pitches his paid program"]},
+ {title:"How To Start Amazon FBA In 2026 (Step-By-Step)",who:"ardakuruns, about 100k views",url:"https://www.youtube.com/watch?v=aDBvZIM8nkM",take:"Online arbitrage first. He says he scaled it to about $300k a month before moving to wholesale.",notes:["Tools cost about $80 a month. Start with at least $1,000","Month 1 is for account history and ungating, such as a 10-unit Target invoice","Reverse sourcing through rival sellers' storefronts in SellerAmp","Skip his multiple-store-accounts tip, which can break store rules. He gives no ROI rule, so use 30%"]}
+];
+
+function todayISO(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+var DEFAULTS={start:todayISO(),checks:{},kpi:{},tier:"lean",spent:{}};
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function merge(d){var s=clone(DEFAULTS);if(d&&typeof d==="object"){if(typeof d.start==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d.start))s.start=d.start;if(d.checks&&typeof d.checks==="object")s.checks=Object.assign({},d.checks);if(d.kpi&&typeof d.kpi==="object")s.kpi=Object.assign({},d.kpi);if(d.tier==="rec"||d.tier==="lean")s.tier=d.tier;if(d.spent&&typeof d.spent==="object")s.spent=Object.assign({},d.spent)}return s}
+var state=clone(DEFAULTS);
+
+// access: "pending" until the store answers; "edit", "view" or "local"
+var mode="pending", docRef=null, writing=false, dirty=false, timer=null;
+var $=function(id){return document.getElementById(id)};
+var me={id:null,name:"",admin:false};
+try{me.name=localStorage.getItem("fba-name")||""}catch(e){}
+function initials(n){n=(n||"").trim();if(!n)return "?";var p=n.split(/\s+/);return ((p[0][0]||"")+(p.length>1?p[p.length-1][0]:"")).toUpperCase()}
+var PALETTE=["#2B4C7E","#2F855A","#B7791F","#C2342F","#6B46C1","#0E7C86","#9C4221","#4A5568"];
+function colorFor(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return PALETTE[h%PALETTE.length]}
+var PAGE_NAMES={home:"Home",plan:"90-day plan",deal:"Deal checker",budget:"Budget",score:"Scorecard",playbook:"Playbook",team:"Team"};
+function ago(ts){if(!ts)return "never";var s=Math.round((Date.now()-ts)/1000);if(s<60)return "just now";var m=Math.round(s/60);if(m<60)return m+" min ago";var h=Math.round(m/60);if(h<24)return h+" hr ago";var d=Math.round(h/24);return d===1?"yesterday":d+" days ago"}
+function when(ts){var d=new Date(ts);return d.toLocaleDateString("en-US",{month:"short",day:"numeric"})+", "+d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})}
+
+// ---- visit log: each person writes only their own record; only owners read them all ----
+var vRef=null,vData=null,vCan=false,vWriting=false,vDirty=false,vTimer=null,curPage="home";
+function touch(o){
+  if(!vData)return;var now=Date.now(),s=vData.sessions[0];vData.last=now;if(s)s.end=now;
+  if(o.page){vData.page=o.page;if(s&&s.pages[s.pages.length-1]!==o.page){s.pages.push(o.page);if(s.pages.length>30)s.pages.shift()}}
+  if(o.action){vData.action=o.action;if(s){s.actions=s.actions||[];s.actions.push(o.action);if(s.actions.length>20)s.actions.shift()}}
+  if(o.name)vData.name=o.name;
+  saveVisit();
+}
+function saveVisit(){if(!vRef||!vCan)return;vDirty=true;clearTimeout(vTimer);vTimer=setTimeout(flushVisit,1500)}
+async function flushVisit(){if(vWriting||!vDirty)return;vWriting=true;vDirty=false;try{await vRef.set(clone(vData))}catch(e){if(e&&e.code==="invalid_argument")vCan=false}vWriting=false;if(vDirty&&vCan)flushVisit()}
+var started=false;
+function beginSession(){
+  if(started)return;started=true;
+  var now=Date.now(),prev=vData||{};
+  vData={name:me.name,first:prev.first||now,last:now,count:(prev.count||0)+1,page:curPage,action:"Opened the site",sessions:[{start:now,end:now,pages:[curPage],actions:[]}].concat(Array.isArray(prev.sessions)?prev.sessions:[]).slice(0,20)};
+  saveVisit();
+}
+function askName(cancellable){$("nameInput").value=me.name||"";$("nameCancel").hidden=!cancellable;$("nameModal").hidden=false;setTimeout(function(){$("nameInput").focus()},30)}
+$("nameForm").addEventListener("submit",function(e){
+  e.preventDefault();var n=$("nameInput").value.replace(/\s+/g," ").trim().slice(0,40);if(!n)return;
+  var first=!me.name;me.name=n;try{localStorage.setItem("fba-name",n)}catch(er){}
+  $("nameModal").hidden=true;setAccess();sayHere();
+  if(vRef&&!started)beginSession();else touch({name:n,action:first?"Added their name":"Changed their name to "+n});
+});
+$("nameCancel").addEventListener("click",function(){$("nameModal").hidden=true});
+$("meBtn").addEventListener("click",function(){askName(!!me.name)});
+
+// ---- live presence ----
+var room=null,peers=[],visitors=[];
+function sayHere(){if(room)room.presence({n:me.name||"",p:curPage,t:Date.now()}).catch(function(){})}
+function onlineIds(){var ids={};peers.forEach(function(p){if(p.kind==="viewer"&&p.by)ids[p.by]=true});return ids}
+function renderTeam(){
+  if(!me.admin)return;
+  var live={};peers.forEach(function(p){if(p.kind!=="viewer")return;var k=p.by||p.peer;var prevP=live[k];if(!prevP||(p.presence&&p.presence.t||0)>((prevP.presence&&prevP.presence.t)||0))live[k]=p});
+  var list=Object.keys(live).map(function(k){return live[k]});
+  var b=$("onlineBadge");b.textContent=String(list.length);b.hidden=list.length<1;
+  var ol=$("onlineList");ol.textContent="";
+  if(!room){ol.appendChild(el("p",{class:"empty",text:"Live presence isn't available in this view."}))}
+  else if(!list.length){ol.appendChild(el("p",{class:"empty",text:"No one is on the site right now."}))}
+  list.forEach(function(p){var pr=p.presence||{},nm=typeof pr.n==="string"&&pr.n?pr.n.slice(0,40):"Someone who hasn't added a name";
+    var pg=PAGE_NAMES[pr.p]||"Home";
+    ol.appendChild(el("div",{class:"person"},[el("span",{class:"av on",text:initials(pr.n),style:"background:"+colorFor(pr.n||"?")}),el("div",{style:"min-width:0"},[el("div",{class:"who",text:nm+(p.isMe?" (you)":"")}),el("div",{class:"where",text:"Looking at "+pg+(p.guest?". Guest from outside your organization":"")})]),el("span",{class:"tagline live",text:"Online"})]))});
+  var ids=onlineIds();
+  var vs=visitors.slice().sort(function(a,b){return (b.last||0)-(a.last||0)});
+  var rows=$("visitorRows");rows.textContent="";
+  if(!vs.length)rows.appendChild(el("tr",null,[el("td",{colspan:"6",class:"muted",text:"No one has visited yet."})]));
+  vs.forEach(function(v){
+    var on=!!ids[v.id],nm=(typeof v.name==="string"&&v.name)?v.name.slice(0,40):"No name yet";
+    var tr=el("tr",{class:"vrow",tabindex:"0","aria-expanded":"false"},[
+      el("td",null,[el("span",{style:"display:inline-flex;align-items:center;gap:10px;font-weight:700"},[el("span",{class:"av"+(on?" on":""),text:initials(v.name),style:"background:"+colorFor(v.name||"?")}),nm])]),
+      el("td",null,[el("span",{class:"tagline"+(on?" live":""),text:on?"Online now":"Active "+ago(v.last)})]),
+      el("td",{class:"muted",text:v.first?when(v.first):"–"}),
+      el("td",{class:"amt",text:String(v.count||0)}),
+      el("td",{text:PAGE_NAMES[v.page]||"Home"}),
+      el("td",{class:"muted",text:typeof v.action==="string"?v.action.slice(0,120):""})]);
+    var sess=Array.isArray(v.sessions)?v.sessions.slice(0,8):[];
+    var det=el("tr",{class:"vdetail",hidden:""},[el("td",{colspan:"6"},[sess.length?el("ul",null,sess.map(function(s){var pages=(Array.isArray(s.pages)?s.pages:[]).map(function(x){return PAGE_NAMES[x]||"Home"});var mins=Math.max(1,Math.round(((s.end||s.start)-s.start)/60000));return el("li",{text:when(s.start)+" for about "+mins+" min. Viewed "+pages.join(", ")+(s.actions&&s.actions.length?". Did: "+s.actions.slice(-5).join("; "):"")})})):el("span",{text:"No sessions saved."})])]);
+    function tog(){det.hidden=!det.hidden;tr.setAttribute("aria-expanded",String(!det.hidden))}
+    tr.addEventListener("click",tog);tr.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();tog()}});
+    rows.appendChild(tr);rows.appendChild(det);
+  });
+  var items=[];vs.forEach(function(v){(Array.isArray(v.sessions)?v.sessions:[]).forEach(function(s){items.push({v:v,s:s})})});
+  items.sort(function(a,b){return (b.s.end||b.s.start)-(a.s.end||a.s.start)});
+  var fd=$("feed");fd.textContent="";
+  if(!items.length)fd.appendChild(el("p",{class:"empty",text:"No visits logged yet."}));
+  items.slice(0,15).forEach(function(it){var nm=(typeof it.v.name==="string"&&it.v.name)?it.v.name.slice(0,40):"Someone";var pages=(Array.isArray(it.s.pages)?it.s.pages:[]).map(function(x){return PAGE_NAMES[x]||"Home"});var acts=Array.isArray(it.s.actions)?it.s.actions:[];
+    fd.appendChild(el("div",{class:"feed-item"},[el("time",{text:ago(it.s.end||it.s.start)}),el("span",null,[el("b",{text:nm}),document.createTextNode(acts.length?" "+acts[acts.length-1].charAt(0).toLowerCase()+acts[acts.length-1].slice(1)+(acts.length>1?" and "+(acts.length-1)+" more":""):" looked at "+pages.slice(0,4).join(", "))])]))});
+}
+setInterval(function(){if(!document.hidden&&curPage==="team")renderTeam()},60000);
+var $=function(id){return document.getElementById(id)};
+function el(tag,attrs,kids){var n=document.createElement(tag);if(attrs)for(var k in attrs){if(k==="text")n.textContent=attrs[k];else if(k==="class")n.className=attrs[k];else n.setAttribute(k,attrs[k])}(kids||[]).forEach(function(c){if(c!=null)n.appendChild(typeof c==="string"?document.createTextNode(c):c)});return n}
+function money(v,dec){var s=Math.abs(v).toLocaleString("en-US",{minimumFractionDigits:dec||0,maximumFractionDigits:dec||0});return (v<0?"−$":"$")+s}
+function canEdit(){return mode==="edit"||mode==="local"}
+function setAccess(){
+  var a=$("access");
+  a.textContent=mode==="edit"?(me.admin?"· owner":"· can edit"):mode==="view"?"· view only":mode==="local"?(PUBLIC?"":"· preview"):"· checking…";
+  $("meName").textContent=me.name||"Add your name";
+  $("meAv").textContent=initials(me.name);$("meAv").style.background=colorFor(me.name||"?");
+  $("teamLink").hidden=!me.admin;
+  if(typeof moveInd==="function")moveInd();
+  document.body.classList.toggle("locked",!canEdit());
+  document.querySelectorAll("[data-edit]").forEach(function(n){n.disabled=!canEdit()});
+}
+function setSave(on,t){$("saveDot").className="dot"+(on?" on":"");$("saveText").textContent=t}
+function persist(){
+  if(mode==="local"){try{localStorage.setItem("fba-manifest",JSON.stringify(state))}catch(e){}return}
+  if(mode!=="edit"||!docRef)return;
+  dirty=true;clearTimeout(timer);timer=setTimeout(flush,600);setSave(false,"Saving…");
+}
+async function flush(){
+  if(writing||!dirty)return;writing=true;dirty=false;
+  try{await docRef.set(clone(state));setSave(true,"All changes saved")}
+  catch(e){
+    if(e&&e.code==="invalid_argument"){mode="view";setAccess();renderAll();setSave(false,"You have view-only access, so that change wasn't saved")}
+    else if(e&&e.code==="unavailable"){dirty=true;setTimeout(flush,1500+Math.random()*1500)}
+    else{setSave(false,"Couldn't save. Your next change will try again")}
+  }
+  writing=false;if(dirty&&mode==="edit")flush();
+}
+
+function dayNum(){var p=state.start.split("-").map(Number);var s=new Date(p[0],p[1]-1,p[2]);var t=new Date();t.setHours(0,0,0,0);return Math.floor((t-s)/864e5)+1}
+function curWeek(){var d=dayNum();return d<1?0:Math.min(13,Math.ceil(d/7))}
+function tid(w,i){return "w"+w+"t"+i}
+function allWeeks(){var a=[];MONTHS.forEach(function(m){m.weeks.forEach(function(w){a.push({m:m,wk:w})})});return a}
+function doneIn(wk){return wk.tasks.filter(function(_,i){return state.checks[tid(wk.w,i)]}).length}
+function taskRow(wk,i){
+  var id=tid(wk.w,i),c=state.checks[id],cb=el("input",{type:"checkbox",id:"cb-"+id,"data-edit":""});cb.checked=!!c;cb.disabled=!canEdit();
+  cb.addEventListener("change",function(){if(!canEdit()){cb.checked=!cb.checked;return}if(cb.checked){state.checks[id]={by:(me.name||"Someone").slice(0,40),at:Date.now()};touch({action:"Checked off “"+wk.tasks[i]+"”"});toast(mode==="edit"?"Marked done. Everyone on the team can see it.":"Marked done. Saved in this browser.")}else{delete state.checks[id];touch({action:"Unchecked “"+wk.tasks[i]+"”"});toast("Marked not done.")}lastToggled=cb.checked?id:null;persist();renderAll();lastToggled=null});
+  if(lastToggled===id&&c)cb.classList.add("pop");
+  var meta=c&&typeof c==="object"&&typeof c.by==="string"?el("span",{class:"task-meta",text:"Done by "+c.by.slice(0,40)+(c.at?", "+new Date(c.at).toLocaleDateString("en-US",{month:"short",day:"numeric"}):"")}):null;
+  var g=GUIDE[id];
+  if(!g)return el("label",{class:"task",for:"cb-"+id},[cb,el("span",null,[wk.tasks[i],meta])]);
+  cb.setAttribute("aria-label","Mark done: "+wk.tasks[i]);
+  var body=el("div",{class:"g-body"},[
+    el("div",{class:"g-facts"},[el("span",null,[el("b",{text:"Time "}),g.time]),el("span",null,[el("b",{text:"Cost "}),g.cost])]),
+    el("ol",{class:"g-steps"},g.steps.map(function(s){return el("li",{text:s})})),
+    el("p",{class:"g-tip"},[el("b",{text:"Tip: "}),g.tip]),
+    g.links.length?el("p",{class:"g-links"},g.links.map(function(l){return el("a",{href:l[1],target:"_blank",rel:"noopener",text:l[0]})})):null
+  ]);
+  var det=el("details",{class:"g","data-gid":id},[el("summary",null,[el("span",{class:"g-title"+(c?" done":"")},[wk.tasks[i],meta]),el("span",{class:"g-more",text:"How to"})]),body]);
+  if(openGuides[id]||forceOpen){det.open=true;det._init=true}
+  det.addEventListener("toggle",function(){if(det._init){det._init=false;return}if(forceOpen)return;det.classList.toggle("anim",det.open);if(det.open)openGuides[id]=true;else delete openGuides[id]});
+  return el("div",{class:"guide-row"},[el("div",{class:"g-check"},[cb]),det]);
+}
+
+function renderHome(){
+  var d=dayNum(),cw=curWeek(),all=allWeeks(),total=0,done=0;
+  all.forEach(function(x){total+=x.wk.tasks.length;done+=doneIn(x.wk)});
+  if(document.activeElement!==$("startDate"))$("startDate").value=state.start;
+  $("dayLabel").textContent=d<1?"Starts in "+(1-d)+" day"+(1-d===1?"":"s"):d>90?"Day "+d+". The 90 days are done.":"Today is day "+d+" of 90";
+  $("sPct").textContent=Math.round(done/total*100)+"%";
+  $("sDays").textContent=Math.max(0,Math.min(90,91-Math.max(d,1)));
+  $("sUnits").textContent=(Number(state.kpi.units)||0).toLocaleString("en-US");
+  $("sSales").textContent=money(Number(state.kpi.sales)||0);
+  var box=$("weeks");box.textContent="";
+  all.forEach(function(x){var n=x.wk.tasks.length,k=doneIn(x.wk);
+    var b=el("button",{type:"button",class:"wk"+(x.wk.w===cw?" now":"")+(k===n?" done":""),"aria-label":"Week "+x.wk.w+", "+k+" of "+n+" tasks done"},[el("i",{class:"f",style:"height:"+(k/n*100)+"%;--i:"+(x.wk.w-1)}),el("span",{text:String(x.wk.w)})]);
+    b.addEventListener("click",function(){location.hash="plan";setTimeout(function(){var t=$("week-"+x.wk.w);if(t)t.scrollIntoView({block:"start"})},0)});box.appendChild(b)});
+  var show=all.find(function(x){return x.wk.w===Math.max(1,cw)});
+  $("homeWeekTitle").textContent=cw<1?"Your run starts soon":"Week "+cw+" of 13";
+  $("thisWeekName").textContent=(cw<1?"Week 1: ":"This week: ")+show.wk.title;
+  $("thisWeekGoal").textContent=show.m.name+" goal: "+show.m.goal;
+  var tl=$("thisWeekTasks");tl.textContent="";show.wk.tasks.forEach(function(_,i){tl.appendChild(taskRow(show.wk,i))});
+  renderNext();
+}
+function guideText(id,title){var g=GUIDE[id];return (title+" "+(g?g.steps.join(" ")+" "+g.tip+" "+g.time+" "+g.cost:"")).toLowerCase()}
+function renderPlan(){
+  var cw=curWeek(),box=$("months"),q=($("gSearch").value||"").trim().toLowerCase(),hits=0;box.textContent="";
+  MONTHS.forEach(function(m){
+    var n=0,k=0;m.weeks.forEach(function(w){n+=w.tasks.length;k+=doneIn(w)});
+    var jump=el("nav",{class:"jump","aria-label":m.name+" weeks"});
+    var list=el("div",{class:"week-list"}),shown=0;
+    m.weeks.forEach(function(w){
+      var idx=w.tasks.map(function(_,i){return i}).filter(function(i){return !q||guideText(tid(w.w,i),w.tasks[i]).indexOf(q)>=0});
+      var wd=doneIn(w),a=el("a",{href:"#plan",class:(w.w===cw?"now ":"")+(wd===w.tasks.length?"full":"")},[el("span",{text:"Week "+w.w+": "+w.title}),el("span",{text:wd+"/"+w.tasks.length})]);
+      a.addEventListener("click",function(e){e.preventDefault();var t=$("week-"+w.w);if(t)t.scrollIntoView({block:"start",behavior:reduced()?"auto":"smooth"})});
+      jump.appendChild(a);
+      if(!idx.length)return;shown++;hits+=idx.length;
+      var h=el("h3",{text:w.title});if(w.w===cw)h.appendChild(el("span",{class:"now-chip",text:"This week"}));
+      var tasks=el("div");forceOpen=!!q;idx.forEach(function(i){tasks.appendChild(taskRow(w,i))});forceOpen=false;
+      list.appendChild(el("div",{class:"panel week"+(w.w===cw?" is-now":""),id:"week-"+w.w,style:"scroll-margin-top:84px"},[el("div",{class:"num",text:String(w.w),"aria-label":"Week "+w.w}),el("div",null,[h,tasks])]));
+    });
+    if(!shown)return;
+    var side=el("div",{class:"month-side"},[el("p",{class:"muted",text:m.name,style:"font-weight:600"}),el("h3",{text:m.title,style:"font-size:24px"}),el("p",{class:"small muted",text:m.goal}),el("span",{class:"count small",text:k+" of "+n+" tasks done"}),el("div",{class:"meter"},[el("i",{style:"width:"+(k/n*100)+"%"})]),q?null:jump]);
+    box.appendChild(el("div",{class:"month"},[side,list]));
+  });
+  var gc=$("gCount");gc.hidden=!q;gc.textContent=hits?hits+" task"+(hits===1?"":"s")+" match “"+q+"”":"Nothing matches “"+q+"”. Try a shorter word.";
+}
+function reduced(){return matchMedia("(prefers-reduced-motion: reduce)").matches}
+$("gSearch").addEventListener("input",function(){renderPlan()});
+var toastT=null;
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("show")},2400)}
+function nextTask(){var cw=Math.max(1,curWeek()),best=null;allWeeks().some(function(x){if(x.wk.w>Math.max(cw,1)&&best)return true;for(var i=0;i<x.wk.tasks.length;i++){if(!state.checks[tid(x.wk.w,i)]){best={wk:x.wk,m:x.m,i:i};return true}}return false});return best}
+function goToGuide(id,w){openGuides[id]=true;$("gSearch").value="";if(location.hash!=="#plan")location.hash="plan";else renderPlan();setTimeout(function(){renderPlan();var d=document.querySelector('details[data-gid="'+id+'"]');var t=d?d.closest(".guide-row"):$("week-"+w);if(t)t.scrollIntoView({block:"center",behavior:reduced()?"auto":"smooth"})},60)}
+function renderNext(){
+  var n=nextTask(),box=$("nextUp");box.textContent="";
+  if(!n){box.appendChild(el("div",null,[el("p",{class:"nu-label",text:"Next up"}),el("h3",{text:"Every task is done."}),el("p",{class:"nu-step",text:"Fill in the Scorecard with your final numbers, then set Day 1 for your next 90 days."})]));box.appendChild(el("div",{class:"nu-actions"},[el("a",{class:"btn",href:"#score",text:"Open the scorecard",style:"text-decoration:none"})]));return}
+  var id=tid(n.wk.w,n.i),g=GUIDE[id]||{steps:[],time:"",cost:""};
+  var behind=n.wk.w<curWeek();
+  box.appendChild(el("div",{style:"min-width:0"},[el("p",{class:"nu-label",text:(behind?"Catch up from week ":"Next up, week ")+n.wk.w+": "+n.wk.title}),el("h3",{text:n.wk.tasks[n.i]}),el("p",{class:"nu-step",text:(g.time?g.time+". ":"")+(g.cost?g.cost+". ":"")+(g.steps[0]?"First step: "+g.steps[0]:"")})]));
+  var go=el("button",{type:"button",class:"btn","data-magnetic":"",text:"Open the guide"});go.addEventListener("click",function(){goToGuide(id,n.wk.w)});
+  box.appendChild(el("div",{class:"nu-actions"},[go]));
+}
+
+// deal checker (calculator; stays in this browser)
+var dealOk={};
+DEAL_CHECKS.forEach(function(p){var cb=el("input",{type:"checkbox",id:"dc-"+p[0]});cb.checked=true;dealOk[p[0]]=true;cb.addEventListener("change",function(){dealOk[p[0]]=cb.checked;renderDeal()});$("dealChecks").appendChild(el("label",{class:"task",for:"dc-"+p[0]},[cb,el("span",{text:p[1]})]))});
+try{var sd=JSON.parse(localStorage.getItem("fba-deal")||"null");if(sd)["dName","dCost","dSell","dRef","dFba","dShip","dCb"].forEach(function(k){if(typeof sd[k]==="string")$(k).value=sd[k]})}catch(e){}
+function num(id){var x=parseFloat($(id).value);return isFinite(x)?x:0}
+function renderDeal(){
+  var cost=num("dCost"),sell=num("dSell"),ref=num("dRef")/100,fba=num("dFba"),ship=num("dShip"),cb=Math.min(num("dCb"),99)/100;
+  var net=cost*(1-cb),refFee=sell*ref,payout=sell-refFee-fba-ship,profit=payout-net,roi=net>0?profit/net:0;
+  var maxNet=Math.min(payout-3,payout/1.3),maxCost=maxNet/(1-cb);
+  var name=$("dName").value||"Untitled product";
+  $("vName").textContent=name;
+  var L=$("vLines");L.textContent="";
+  [["Amazon price",money(sell,2)],["Referral fee",money(-refFee,2)],["FBA fee",money(-fba,2)],["Shipping and prep",money(-ship,2)],["Your cost after cash back",money(-net,2)]].forEach(function(r){L.appendChild(el("span",{text:r[0]}));L.appendChild(el("span",{class:"amt",text:r[1]}))});
+  L.appendChild(el("span",{class:"tot",text:"Profit per unit"}));L.appendChild(el("span",{class:"tot amt",text:money(profit,2),style:"color:"+(profit>=3?"var(--good)":"var(--bad)")}));
+  $("vRoi").textContent=Math.round(roi*100)+"%";$("vRoi").style.color=roi>=.3?"var(--good)":"var(--bad)";
+  $("vMax").textContent=maxCost>0?money(maxCost,2):"Nothing";
+  var reasons=[[profit>=3,profit>=3?"Profit clears the $3 minimum":"Profit is under the $3 minimum"],[roi>=.3,roi>=.3?"ROI clears the 30% minimum":"ROI is under the 30% minimum"]];
+  DEAL_CHECKS.forEach(function(p){if(!dealOk[p[0]])reasons.push([false,"Not confirmed: "+p[1].charAt(0).toLowerCase()+p[1].slice(1)])});
+  var nums=profit>=3&&roi>=.3,checks=DEAL_CHECKS.every(function(p){return dealOk[p[0]]}),v=$("verdict");
+  if(nums&&checks){v.textContent="Buy";v.className="verdict buy"}else if(nums||(profit>=2&&roi>=.2)){v.textContent="Close";v.className="verdict close"}else{v.textContent="Pass";v.className="verdict pass"}
+  lastDeal={name:name.slice(0,80),cost:cost,sell:sell,ref:num("dRef"),fba:fba,ship:ship,cb:num("dCb"),profit:Math.round(profit*100)/100,roi:Math.round(roi*100),verdict:v.className.indexOf("buy")>=0?"buy":v.className.indexOf("close")>=0?"close":"pass"};
+  if(prevVerdict!==null&&prevVerdict!==lastDeal.verdict&&!reduced()){stampCls="stamp-"+lastDeal.verdict;stampUntil=Date.now()+560;void v.offsetWidth;var rc=document.querySelector(".receipt");if(lastDeal.verdict==="buy"&&rc){rc.classList.remove("shake");void rc.offsetWidth;rc.classList.add("shake");setTimeout(function(){rc.classList.remove("shake")},600)}}
+  if(stampCls&&Date.now()<stampUntil)v.classList.add(stampCls);
+  prevVerdict=lastDeal.verdict;
+  var R=$("vReasons");R.textContent="";reasons.forEach(function(r){R.appendChild(el("div",{class:"reason "+(r[0]?"ok":"bad")},[el("i"),el("span",{text:r[1]})]))});
+  $("hSell").textContent=money(sell,2);$("hBuy").textContent=money(cost,2);$("hName").textContent=name;
+  $("hFees").textContent=money(-(refFee+fba+ship),2);$("hCost").textContent=money(-net,2);
+  $("hKeep").textContent=money(profit,2);$("hKeepBox").className="keep"+(profit<0?" loss":"");
+}
+$("dealForm").addEventListener("input",function(){renderDeal();try{var o={};["dName","dCost","dSell","dRef","dFba","dShip","dCb"].forEach(function(k){o[k]=$(k).value});localStorage.setItem("fba-deal",JSON.stringify(o))}catch(e){}});
+$("dealForm").addEventListener("submit",function(e){e.preventDefault()});
+
+// ---- shared saved deals ----
+var prevVerdict=null,stampCls="",stampUntil=0,lastToggled=null;
+var lastDeal=null,dealsColl=null,deals=[],dfilter="all";
+var STATUS={idea:"To decide",bought:"Bought",passed:"Passed"},VERD={buy:"Buy",close:"Close",pass:"Pass"};
+function saveLocalDeals(){try{localStorage.setItem("fba-deals",JSON.stringify(deals.slice(0,200)))}catch(e){}}
+$("saveDeal").addEventListener("click",async function(){
+  if(!canEdit()||!lastDeal)return;
+  var d=Object.assign({},lastDeal,{by:(me.name||"Someone").slice(0,40),at:Date.now(),status:"idea"});
+  if(dealsColl){try{await dealsColl.add(d)}catch(e){toast(e&&e.code==="quota_exceeded"?"The deal list is full. Remove old deals first.":"Couldn't save the deal. Try again.");return}}
+  else{d.id="l"+Date.now();deals.unshift(d);saveLocalDeals();renderDeals()}
+  toast("Saved to the deal list.");touch({action:"Saved the deal “"+d.name+"”"});
+});
+document.querySelectorAll(".dfilter button").forEach(function(b){b.addEventListener("click",function(){dfilter=b.dataset.df;document.querySelectorAll(".dfilter button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});renderDeals()})});
+function loadDeal(d){[["dName","name"],["dCost","cost"],["dSell","sell"],["dRef","ref"],["dFba","fba"],["dShip","ship"],["dCb","cb"]].forEach(function(p){if(d[p[1]]!==undefined)$(p[0]).value=String(d[p[1]]).slice(0,80)});$("dealForm").dispatchEvent(new Event("input"));window.scrollTo({top:0,behavior:reduced()?"auto":"smooth"});toast("Loaded into the checker.")}
+async function setDealStatus(d,st){if(dealsColl){try{await dealsColl.doc(d.id).update({status:st})}catch(e){toast("Couldn't update the deal.")}}else{d.status=st;saveLocalDeals();renderDeals()}touch({action:"Marked “"+String(d.name).slice(0,60)+"” as "+STATUS[st].toLowerCase()})}
+async function removeDeal(d){if(dealsColl){try{await dealsColl.doc(d.id).delete()}catch(e){toast("Couldn't remove the deal.");return}}else{deals=deals.filter(function(x){return x!==d});saveLocalDeals();renderDeals()}toast("Deal removed.");touch({action:"Removed the deal “"+String(d.name).slice(0,60)+"”"})}
+function renderDeals(){
+  var rows=$("dealRows");rows.textContent="";
+  var list=deals.filter(function(d){return dfilter==="all"||(d.status||"idea")===dfilter});
+  if(!list.length){rows.appendChild(el("tr",null,[el("td",{colspan:"9",class:"muted",text:deals.length?"No deals with this status.":"No saved deals yet. Check a product above, then click Save this deal."})]));return}
+  list.forEach(function(d){
+    var nm=el("button",{type:"button",class:"dname",text:String(d.name||"Untitled").slice(0,80)});nm.addEventListener("click",function(){loadDeal(d)});
+    var sel=el("select",{class:"dstatus","aria-label":"Status of "+String(d.name||"deal").slice(0,60)});Object.keys(STATUS).forEach(function(k){var o=el("option",{value:k,text:STATUS[k]});if((d.status||"idea")===k)o.selected=true;sel.appendChild(o)});sel.disabled=!canEdit();
+    sel.addEventListener("change",function(){setDealStatus(d,sel.value)});
+    var x=el("button",{type:"button",class:"dx","aria-label":"Remove "+String(d.name||"deal").slice(0,60),text:"×"});x.disabled=!canEdit();var armed=false;
+    x.addEventListener("click",function(){if(!armed){armed=true;x.textContent="Remove?";x.classList.add("confirm");setTimeout(function(){armed=false;x.textContent="×";x.classList.remove("confirm")},3000);return}removeDeal(d)});
+    var v=VERD[d.verdict]?d.verdict:"pass",profit=Number(d.profit)||0;
+    rows.appendChild(el("tr",null,[el("td",null,[nm]),el("td",{class:"amt",text:money(Number(d.cost)||0,2)}),el("td",{class:"amt",text:money(Number(d.sell)||0,2)}),el("td",{class:"amt",text:money(profit,2),style:"color:"+(profit>=3?"var(--good)":"var(--bad)")}),el("td",{class:"amt",text:(Number(d.roi)||0)+"%"}),el("td",null,[el("span",{class:"vpill "+v,text:VERD[v]})]),el("td",{class:"muted small",text:String(d.by||"Someone").slice(0,40)+(d.at?", "+new Date(d.at).toLocaleDateString("en-US",{month:"short",day:"numeric"}):"")}),el("td",null,[sel]),el("td",null,[x])]));
+  });
+}
+
+function renderBudget(){
+  var t=state.tier,total=BUDGET.reduce(function(s,x){return s+x[t]},0);
+  document.querySelectorAll(".seg button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.tier===t))});
+  $("bTotal").textContent=money(total);
+  var a=$("alloc"),lg=$("legend");a.textContent="";lg.textContent="";
+  BUDGET.forEach(function(x){if(!x[t])return;var p=x[t]/total*100;var s=el("div",{style:"width:"+p+"%;background:"+x.color,title:x.name+": "+money(x[t])});if(p>8)s.textContent=Math.round(p)+"%";a.appendChild(s);lg.appendChild(el("span",null,[el("i",{style:"background:"+x.color}),x.name+", "+money(x[t])]))});
+  var rows=$("bRows"),f=document.activeElement&&document.activeElement.id,spentTotal=0;
+  if(!rows.dataset.built){rows.textContent="";
+    BUDGET.forEach(function(x){
+      var inp=el("input",{type:"number",min:"0",step:"1",id:"sp-"+x.k,"data-edit":"",placeholder:"0","aria-label":"Spent so far on "+x.name,style:"width:96px;text-align:right"});
+      inp.addEventListener("input",function(){if(!canEdit())return;if(inp.value==="")delete state.spent[x.k];else state.spent[x.k]=Math.max(0,Number(inp.value));persist();renderBudget()});
+      inp.addEventListener("change",function(){if(canEdit())touch({action:"Logged spending on "+x.name.toLowerCase()})});
+      rows.appendChild(el("tr",null,[el("td",null,[el("div",{text:x.name,style:"font-weight:600"}),el("div",{class:"note",text:x.note})]),el("td",{class:"muted",text:x.when}),el("td",{class:"amt",id:"pl-"+x.k}),el("td",{class:"amt"},[inp]),el("td",{class:"amt",id:"lf-"+x.k})]));
+    });
+    rows.appendChild(el("tr",{class:"total"},[el("td",{text:"Total for the first 90 days"}),el("td"),el("td",{class:"amt",id:"plT"}),el("td",{class:"amt",id:"spT"}),el("td",{class:"amt",id:"lfT"})]));
+    rows.dataset.built="1";
+  }
+  BUDGET.forEach(function(x){var sp=Number(state.spent[x.k])||0;spentTotal+=sp;var inp=$("sp-"+x.k);inp.disabled=!canEdit();if(f!=="sp-"+x.k)inp.value=state.spent[x.k]===undefined?"":state.spent[x.k];$("pl-"+x.k).textContent=money(x[t]);var lf=x[t]-sp,c=$("lf-"+x.k);c.textContent=money(lf);c.style.color=lf<0?"var(--bad)":"var(--ink-2)"});
+  $("plT").textContent=money(total);$("spT").textContent=money(spentTotal);var lt=total-spentTotal;$("lfT").textContent=money(lt);$("lfT").style.color=lt<0?"var(--bad)":"";
+  $("bSpent").textContent="Spent so far: "+money(spentTotal)+" of "+money(total)+(total?" ("+Math.round(spentTotal/total*100)+"%)":"")+(lt<0?". Over budget by "+money(-lt)+".":"");
+  $("bMeter").style.width=Math.min(100,total?spentTotal/total*100:0)+"%";$("bMeter").style.background=lt<0?"var(--bad)":"var(--good)";
+}
+document.querySelectorAll(".seg button").forEach(function(b){b.addEventListener("click",function(){if(!canEdit()||state.tier===b.dataset.tier)return;state.tier=b.dataset.tier;persist();renderBudget();touch({action:"Switched the budget to "+(state.tier==="rec"?"Recommended":"Lean")})})});
+
+function renderScore(){
+  var d=dayNum(),ci=d<=30?0:d<=60?1:2,label=["day 30","day 60","day 90"][ci],box=$("scoreList"),f=document.activeElement&&document.activeElement.id;
+  METRICS.forEach(function(m){
+    var row=$("m-"+m.k);
+    if(!row){
+      var inp=el("input",{type:"number",id:"kpi-"+m.k,min:"0",step:"1","data-edit":"","aria-label":m.name+", your number",placeholder:m.fmt==="$"?"Dollars":m.fmt==="%"?"Percent":"Count"});
+      inp.addEventListener("input",function(){if(!canEdit())return;if(inp.value==="")delete state.kpi[m.k];else state.kpi[m.k]=Number(inp.value);persist();renderHome();renderScore()});
+      inp.addEventListener("change",function(){if(canEdit())touch({action:"Updated "+m.name.toLowerCase()+" on the scorecard"})});
+      row=el("div",{class:"metric",id:"m-"+m.k},[el("div",null,[el("div",{class:"name",text:m.name}),el("div",{class:"tg",id:"tg-"+m.k}),el("div",{class:"how",text:m.how||""})]),inp,el("div",{class:"bullet"},[el("i",{id:"bi-"+m.k}),el("b",{id:"bm-"+m.k})]),el("span",{class:"pill idle",id:"pl-"+m.k})]);
+      box.appendChild(row);
+    }
+    var inp2=$("kpi-"+m.k),val=state.kpi[m.k];inp2.disabled=!canEdit();
+    if(f!=="kpi-"+m.k)inp2.value=val===undefined?"":val;
+    var tg=m.t[ci],fmt=function(x){return m.fmt==="$"?money(x):m.fmt==="%"?x+"%":x.toLocaleString("en-US")};
+    var scale=Math.max(m.t[2],val||0)*1.1;
+    $("bi-"+m.k).style.width=(val===undefined?0:Math.min(100,val/scale*100))+"%";
+    $("bi-"+m.k).style.background=val===undefined?"var(--line)":val>=tg?"var(--good)":val>=tg*.6?"var(--warn)":"var(--bad)";
+    $("bm-"+m.k).style.left="calc("+(tg/scale*100)+"% - 1px)";
+    $("tg-"+m.k).textContent="Target by "+label+": "+fmt(tg);
+    var p=$("pl-"+m.k);
+    if(val===undefined){p.className="pill idle";p.textContent="Not entered"}else if(val>=tg){p.className="pill go";p.textContent="On target"}else if(val>=tg*.6){p.className="pill warn";p.textContent="Close"}else{p.className="pill stop";p.textContent="Behind"}
+  });
+}
+
+function renderPlaybook(){
+  var L=$("ladder");L.textContent="";LADDER.forEach(function(r,i){L.appendChild(el("div",{class:"rung"},[el("span",{class:"step",text:String(i+1)}),el("div",{class:"lvl"},[r.lvl,el("small",{text:r.sub})]),el("ul",null,r.items.map(function(t){return el("li",{text:t})}))]))});
+  var P=$("paths");P.textContent="";PATHS.forEach(function(p){P.appendChild(el("tr",null,[el("td",{text:p.name,style:"font-weight:600"}),el("td",null,[el("span",{class:"fit "+(p.fit==="Now"?"now":"later"),text:p.fit})]),el("td",{text:p.cap}),el("td",{text:p.margin}),el("td",{class:"muted",text:p.risk}),el("td",{class:"muted",text:p.who})]))});
+  var mn=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],peak=[0,6,7,9,10,11],now=new Date().getMonth(),C=$("cal");C.textContent="";
+  mn.forEach(function(n,i){C.appendChild(el("div",{class:"mo"+(peak.indexOf(i)>=0?" peak":"")+(i===now?" now":""),text:n,title:i===now?"This month":""}))});
+  var V=$("videos");V.textContent="";VIDEOS.forEach(function(v){V.appendChild(el("article",{class:"panel pad vid"},[el("a",{href:v.url,target:"_blank",rel:"noopener",text:v.title}),el("p",{class:"muted small",text:v.who}),el("p",{class:"take",text:v.take}),el("ul",null,v.notes.map(function(t){return el("li",{text:t})}))]))});
+}
+
+// design switcher: each person picks their own look; the board data stays shared
+var LOOKS=[
+ {id:"clearance",name:"Clearance aisle",desc:"Price stickers and receipts",sw:"linear-gradient(135deg,#F5F6F8 50%,#FFD23F 50%)"},
+ {id:"receipt",name:"Receipt roll",desc:"Black-and-white thermal paper",sw:"repeating-linear-gradient(0deg,#fff 0 5px,#111317 5px 6px)"},
+ {id:"warehouse",name:"Warehouse floor",desc:"Dark concrete and hazard stripes",sw:"repeating-linear-gradient(-45deg,#FFC400 0 6px,#1B1D20 6px 12px)"},
+ {id:"chart",name:"Price chart",desc:"Navy chart grid, orange price line",sw:"linear-gradient(160deg,#0C1A28 55%,#FF8A3D 55% 62%,#0C1A28 62%)"},
+ {id:"box",name:"Shipping box",desc:"Kraft cardboard and red stamps",sw:"linear-gradient(135deg,#C49B72 50%,#C8102E 50%)"},
+ {id:"notebook",name:"Study notebook",desc:"Graph paper and highlighters",sw:"linear-gradient(135deg,#F3F7FC 50%,#FFE45C 50%)"}
+];
+function applyLook(id){if(!LOOKS.some(function(l){return l.id===id}))id="clearance";if(id==="clearance")document.body.removeAttribute("data-look");else document.body.setAttribute("data-look",id);document.querySelectorAll("#lookMenu button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.look===id))})}
+LOOKS.forEach(function(l){var b=el("button",{type:"button","data-look":l.id},[el("span",{class:"sw",style:"background:"+l.sw}),el("span",null,[l.name,el("small",{text:l.desc})])]);b.addEventListener("click",function(){applyLook(l.id);try{localStorage.setItem("fba-look",l.id)}catch(e){}$("looks").open=false});$("lookMenu").appendChild(b)});
+var savedLook="clearance";try{savedLook=localStorage.getItem("fba-look")||"clearance"}catch(e){}
+applyLook(savedLook);
+document.addEventListener("click",function(e){var d=$("looks");if(d.open&&!d.contains(e.target))d.open=false});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")$("looks").open=false});
+
+var VIEWS=["home","plan","deal","budget","score","playbook","team"];
+function route(){var h=(location.hash||"").slice(1);if(VIEWS.indexOf(h)<0||(h==="team"&&!me.admin))h="home";if(h!==curPage){curPage=h;touch({page:h});sayHere()}if(h==="team")renderTeam();VIEWS.forEach(function(v){$("view-"+v).hidden=v!==h});document.querySelectorAll(".nav a").forEach(function(a){if(a.dataset.view===h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});window.scrollTo(0,0)}
+window.addEventListener("hashchange",function(){route()});
+var _route=route;route=function(){_route();moveInd();reveal(curPage)};
+$("startDate").addEventListener("change",function(){if(!canEdit()||!$("startDate").value)return;state.start=$("startDate").value;persist();renderAll();touch({action:"Set Day 1 to "+state.start})});
+
+function publicCopy(){
+  if(!PUBLIC)return;document.body.classList.add("public");if(!me.name)me.name="You";
+  $("planIntro").textContent="Thirteen weeks in three phases. Open any task to see how long it takes, what it costs, the exact steps, and a tip. Tick the box when it\u2019s done. Your progress saves in this browser, so go at your own pace.";
+  $("dealsIntro").textContent="Deals you saved from the checker, kept in this browser. Click a product name to load it back into the checker.";
+  $("budgetIntro").textContent="Most of the money goes into inventory, and you get it back as items sell. Switch tiers to compare, and log what you actually spend to see what\u2019s left.";
+}
+function renderAll(){renderHome();renderPlan();renderBudget();renderScore();renderDeals();setAccess()}
+// ---- motion: reveal once, hero intro, nav indicator, pointer depth, magnetic button ----
+var RM=reduced();
+if(!RM)document.documentElement.classList.add("motion");
+(function(){var h=$("heroTitle");if(!h)return;var txt=h.textContent;h.setAttribute("aria-label",txt);h.textContent="";txt.split(" ").forEach(function(w,i){h.appendChild(el("span",{class:"hw","aria-hidden":"true"},[el("span",{style:"--w:"+i,text:w})]));h.appendChild(document.createTextNode(" "))})})();
+var REVEAL_SEL=".page-head,.guide-tools,.month-side,.week,.panel,.rung,.vid,.cal,.seasons,.marquee,.row-gap>h3";
+var revealed={};
+var rio=(!RM&&"IntersectionObserver" in window)?new IntersectionObserver(function(es){var i=0;es.forEach(function(e){if(!e.isIntersecting)return;var t=e.target;t.style.setProperty("--d",Math.min(i++,6)*70+"ms");t.classList.add("r-in");rio.unobserve(t);setTimeout(function(){t.classList.remove("r-wait","r-in");t.style.removeProperty("--d")},1500)})},{rootMargin:"0px 0px -8% 0px",threshold:0.06}):null;
+function reveal(view){if(!rio||revealed[view])return;revealed[view]=true;var scope=$("view-"+view);if(!scope)return;scope.querySelectorAll(REVEAL_SEL).forEach(function(e){if(e.closest(".hero"))return;if(e.parentElement&&e.parentElement.closest(".r-wait"))return;e.classList.add("r-wait");rio.observe(e)})}
+function moveInd(){var nav=document.querySelector(".nav");if(!nav)return;var a=nav.querySelector('a[aria-current="page"]');var ind=nav.querySelector(".nav-ind");if(!ind){ind=el("span",{class:"nav-ind","aria-hidden":"true"});nav.insertBefore(ind,nav.firstChild)}if(!a||!a.offsetWidth){nav.classList.remove("has-ind");return}ind.style.width=a.offsetWidth+"px";ind.style.transform="translateX("+a.offsetLeft+"px)";nav.classList.add("has-ind")}
+window.addEventListener("resize",function(){moveInd()});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(moveInd);
+function countUp(node,to,fmt,dur,delay){if(RM||!node||!isFinite(to)||to<=0)return;var t0=null;setTimeout(function(){function step(t){if(t0===null)t0=t;var k=Math.min(1,(t-t0)/dur),e=1-Math.pow(2,-10*k);node.textContent=fmt(k>=1?to:to*e);if(k<1)requestAnimationFrame(step)}requestAnimationFrame(step)},delay||0)}
+if(!RM&&matchMedia("(hover:hover) and (pointer:fine)").matches){
+  var hero=document.querySelector(".hero"),stk=document.querySelector(".stickers"),tx=0,ty=0,cx=0,cy=0,raf=0;
+  function tickDepth(){cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;stk.style.setProperty("--px",cx.toFixed(3));stk.style.setProperty("--py",cy.toFixed(3));if(Math.abs(tx-cx)>.002||Math.abs(ty-cy)>.002)raf=requestAnimationFrame(tickDepth);else raf=0}
+  if(hero&&stk){hero.addEventListener("pointermove",function(e){var b=hero.getBoundingClientRect();tx=((e.clientX-b.left)/b.width-.5)*2;ty=((e.clientY-b.top)/b.height-.5)*2;if(!raf)raf=requestAnimationFrame(tickDepth)});hero.addEventListener("pointerleave",function(){tx=0;ty=0;if(!raf)raf=requestAnimationFrame(tickDepth)})}
+  document.addEventListener("pointermove",function(e){var b=e.target&&e.target.closest?e.target.closest("[data-magnetic]"):null;document.querySelectorAll("[data-magnetic].mag").forEach(function(m){if(m!==b){m.classList.remove("mag");m.style.translate=""}});if(!b)return;var r=b.getBoundingClientRect();b.classList.add("mag");b.style.translate=((e.clientX-r.left-r.width/2)*.18).toFixed(1)+"px "+((e.clientY-r.top-r.height/2)*.28).toFixed(1)+"px"});
+}
+function playIntro(){if(RM)return;var v=$("view-home");v.classList.add("intro");setTimeout(function(){v.classList.remove("intro")},3000);
+  [["sPct",function(x){return Math.round(x)+"%"}],["sDays",function(x){return String(Math.round(x))}],["sUnits",function(x){return Math.round(x).toLocaleString("en-US")}]].forEach(function(p){var n=$(p[0]),to=parseFloat(String(n.textContent).replace(/[^0-9.]/g,""));countUp(n,to,p[1],900,600)})}
+renderAll();renderDeal();renderPlaybook();route();if(curPage==="home")playIntro();
+
+
+// shared store: everyone with edit access works on one board
+(async function(){
+  var hasClaude=!PUBLIC&&window.claude&&typeof window.claude.use==="function";
+  if(!hasClaude){mode="local";try{var ls=localStorage.getItem("fba-manifest");if(ls)state=merge(JSON.parse(ls));var ld=JSON.parse(localStorage.getItem("fba-deals")||"[]");if(Array.isArray(ld))deals=ld}catch(e){}renderDeals();renderAll();publicCopy();setSave(true,PUBLIC?"Your progress is saved in this browser. Clearing your browser data erases it.":"Preview outside Claude. Changes stay in this browser");return}
+  var db=null;try{db=await window.claude.use("db")}catch(e){}
+  if(!db){mode="view";renderAll();setSave(false,"Sign in with an account that has access to make changes");if(!me.name)askName(false);return}
+  var can=null,user=null;try{user=await window.claude.use("user");if(user){if(typeof user.can==="function")can=await user.can("data.write");if(typeof user.canEdit==="function")me.admin=!!(await user.canEdit());if(typeof user.id==="function")me.id=await user.id()}}catch(e){}
+  mode=can===false?"view":"edit";renderAll();route();
+  dealsColl=db.collection("deals");
+  dealsColl.orderBy("at","desc").limit(200).onSnapshot(function(s){deals=s.docs.map(function(d){var o=Object.assign({},d.data());o.id=d.id;return o});renderDeals()},function(){});
+  // name + visit log
+  if(me.id){
+    vRef=db.doc("visitors/"+me.id);vCan=mode==="edit";
+    try{var vs=await vRef.get();if(vs.exists){var d=vs.data();vData={name:typeof d.name==="string"?d.name:"",first:d.first,count:d.count,sessions:d.sessions};if(!me.name&&vData.name){me.name=vData.name;try{localStorage.setItem("fba-name",me.name)}catch(er){}}}}catch(e){}
+  }
+  if(me.name){if(vRef)beginSession()}else askName(false);
+  setAccess();
+  // owners see everyone's visit records
+  if(me.admin){db.collection("visitors").onSnapshot(function(s){visitors=s.docs.map(function(d){var o=Object.assign({},d.data());o.id=d.id;return o});renderTeam()},function(){})}
+  // live presence
+  try{room=await window.claude.use("room")}catch(e){room=null}
+  if(room){sayHere();room.onPeers(function(ch){peers=ch.peers.slice();renderTeam()},function(){room=null;renderTeam()})}
+  renderTeam();
+  docRef=db.doc("board/state");
+  var wait=setTimeout(function(){setSave(false,"Can't reach the shared board yet. Showing what's on this page")},10000);
+  docRef.onSnapshot(function(snap){
+    if(!snap.metadata.fromCache){clearTimeout(wait)}
+    if(snap.exists&&!snap.metadata.hasPendingWrites){state=merge(snap.data());renderAll()}
+    if(!snap.metadata.hasPendingWrites)setSave(true,mode==="edit"?"All changes saved":"Viewing the shared board");
+  },function(){clearTimeout(wait);setSave(false,"The shared board is unavailable right now")});
+})();
+})();
+</script>
+
+</body>
+</html>
